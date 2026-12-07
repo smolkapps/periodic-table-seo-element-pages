@@ -10,10 +10,13 @@ const hasBuild = existsSync(DIST);
 const d = hasBuild ? describe : describe.skip;
 
 describe("Manus editorial data invariants", () => {
-  it("provides 10 quiz topics and 300 validated four-choice questions", () => {
-    expect(QUIZ_TOPICS).toHaveLength(10);
-    expect(QUIZ_QUESTIONS).toHaveLength(300);
+  it("provides 30 quiz topics and 600 validated four-choice questions", () => {
+    expect(QUIZ_TOPICS).toHaveLength(30);
+    expect(QUIZ_QUESTIONS).toHaveLength(600);
+    const ids = new Set<string>();
     for (const q of QUIZ_QUESTIONS) {
+      expect(ids.has(q.id)).toBe(false);
+      ids.add(q.id);
       expect(q.options).toHaveLength(4);
       expect(q.answer_index).toBeGreaterThanOrEqual(0);
       expect(q.answer_index).toBeLessThan(4);
@@ -22,9 +25,9 @@ describe("Manus editorial data invariants", () => {
     }
   });
 
-  it("provides 20 worksheet units and 12 study guides", () => {
-    expect(WORKSHEET_UNITS).toHaveLength(20);
-    expect(STUDY_GUIDES).toHaveLength(12);
+  it("provides 30 worksheet units and 32 study guides", () => {
+    expect(WORKSHEET_UNITS).toHaveLength(30);
+    expect(STUDY_GUIDES).toHaveLength(32);
     for (const u of WORKSHEET_UNITS) {
       expect(u.levels).toHaveLength(3);
     }
@@ -58,7 +61,7 @@ d("Manus static build output", () => {
     }
   });
 
-  it("emits /worksheets/ and all 20 unit detail pages with real PDFs and LearningResource JSON-LD", () => {
+  it("emits /worksheets/ and all 30 unit detail pages with real PDFs and LearningResource JSON-LD", () => {
     const indexHtml = readFileSync(join(DIST, "worksheets", "index.html"), "utf8");
     expect(indexHtml).toContain("<title>Printable Chemistry Worksheets &amp; Answer Keys | ElementaLearn</title>");
     expect(indexHtml).toContain('<link rel="canonical" href="https://elementalearn.com/worksheets/"');
@@ -72,9 +75,15 @@ d("Manus static build output", () => {
       expect(existsSync(join(DIST, unit.a4_unit_pdf.replace(/^\//, "")))).toBe(true);
       expect(existsSync(join(DIST, unit.letter_unit_pdf.replace(/^\//, "")))).toBe(true);
     }
+
+    for (const paper of ["a4", "us-letter"]) {
+      expect(existsSync(join(DIST, "worksheets", paper, "batch2-students.pdf"))).toBe(true);
+      expect(existsSync(join(DIST, "worksheets", paper, "batch2-keys.pdf"))).toBe(true);
+      expect(existsSync(join(DIST, "worksheets", paper, "batch2-complete-students-then-keys.pdf"))).toBe(true);
+    }
   });
 
-  it("emits /guides/ and all 12 study guide pages with references and JSON-LD", () => {
+  it("emits /guides/ and all 32 study guide pages with references and JSON-LD", () => {
     const indexHtml = readFileSync(join(DIST, "guides", "index.html"), "utf8");
     expect(indexHtml).toContain("<title>Chemistry Study &amp; Teaching Guides | ElementaLearn</title>");
     expect(indexHtml).not.toContain("\u2014");
@@ -86,6 +95,17 @@ d("Manus static build output", () => {
       expect(guideHtml).not.toContain("\u2014");
       expect(guideHtml).not.toContain("### ");
     }
+  });
+
+  it("emits /learn/batch-2/ lesson index and footer link", () => {
+    const batch2Html = readFileSync(join(DIST, "learn", "batch-2", "index.html"), "utf8");
+    expect(batch2Html).toContain('<link rel="canonical" href="https://elementalearn.com/learn/batch-2/"');
+    expect(batch2Html).toContain("U21: Formula detective");
+    expect(batch2Html).toContain("U30: Two spectra, two questions");
+    expect(batch2Html).not.toContain("\u2014");
+
+    const homeHtml = readFileSync(join(DIST, "index.html"), "utf8");
+    expect(homeHtml).toContain('href="/learn/batch-2/"');
   });
 
   it("includes /practice/, /worksheets/, and /guides/ in sitemap and llms.txt, and static HTML in /study/", () => {
@@ -107,7 +127,7 @@ d("Manus static build output", () => {
     expect(studyHtml).toContain('href="/worksheets/"');
   });
 
-  it("emits all 10 /practice/<topic>/ pages with 5 visible questions and Quiz JSON-LD", () => {
+  it("emits all 30 /practice/<topic>/ pages with 5 visible questions and Quiz JSON-LD", () => {
     for (const topic of QUIZ_TOPICS) {
       const topicHtml = readFileSync(join(DIST, "practice", topic.id, "index.html"), "utf8");
       expect(topicHtml).toContain(`<link rel="canonical" href="https://elementalearn.com/practice/${topic.id}/"`);

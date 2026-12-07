@@ -3,6 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import { absUrl } from "../../config";
 import {
+  BATCH2_MASTER_WORKSHEET_PACKS,
   MASTER_WORKSHEET_PACKS,
   WORKSHEET_SOURCES,
   WORKSHEET_TOPICS,
@@ -10,9 +11,12 @@ import {
 } from "../../lib/worksheets";
 import { breadcrumbList } from "../../lib/breadcrumbs";
 
+const batch1Topics = WORKSHEET_TOPICS.filter((g) => g.units.some((u) => u.number <= 20));
+const batch2Topics = WORKSHEET_TOPICS.filter((g) => g.units.some((u) => u.number >= 21));
+
 const title = "Printable Chemistry Worksheets & Answer Keys";
 const description =
-  "Choose printable chemistry worksheets by topic and difficulty, with separate answer keys and A4 or US Letter student sheets. No account required.";
+  "Choose printable chemistry worksheets across 30 units by topic and difficulty, with separate answer keys and A4 or US Letter student sheets. No account required.";
 const canonical = absUrl("worksheets/");
 
 const collectionLd = {
@@ -47,13 +51,16 @@ const breadcrumbs = breadcrumbList([
     <div class="hero-copy">
       <h1>{title}</h1>
       <p>
-        20 chemistry units covering 10 topics, each with Foundation, Apply, and
-        Challenge sheets (60 student pages and 60 separate answer keys in both A4
-        and US Letter). Free to print with no account required.
+        {WORKSHEET_UNITS.length} chemistry units (U01–U20 foundational periodic
+        table units and U21–U30 formulas, stoichiometry, bonding, structure, and
+        spectra), each with Foundation, Apply, and Challenge sheets (90 student
+        pages and 90 separate answer keys in both A4 and US Letter). Free to
+        print with no account required.
       </p>
       <div class="study-actions">
         <a class="icon-btn study-primary" href="#full-packs">Download full packs</a>
-        <a class="icon-btn" href="#unit-catalog">Browse all 20 units</a>
+        <a class="icon-btn" href="#batch2-catalog">Batch 2 units (U21–U30)</a>
+        <a class="icon-btn" href="#unit-catalog">Batch 1 units (U01–U20)</a>
         <a class="icon-btn" href="/guides/">Teacher &amp; student guides</a>
         <a class="icon-btn" href="/practice/">Online practice quizzes</a>
       </div>
@@ -74,23 +81,26 @@ const breadcrumbs = breadcrumbList([
 
     <section id="full-packs" class="practice-section" aria-labelledby="packs-heading">
       <h2 id="packs-heading">Complete packs &amp; teacher guides</h2>
+      <h3>Batch 1: Periodic table &amp; atomic structure (U01–U20)</h3>
       <div class="pack-grid">
         {
           MASTER_WORKSHEET_PACKS.map((pack) => (
             <article class="info-card">
-              <h3>{pack.label}</h3>
+              <h4>{pack.label}</h4>
               <ul class="pdf-links">
                 <li>
-                  <a href={pack.studentsPdf}>Student sheets only (60 pages, no keys)</a>
+                  <a href={pack.studentsPdf}>Student sheets only ({pack.pageCount} pages, no keys)</a>
                 </li>
                 <li>
-                  <a href={pack.keysPdf}>Separate answer keys (60 pages)</a>
+                  <a href={pack.keysPdf}>Separate answer keys ({pack.pageCount} pages)</a>
                 </li>
+                {pack.teacherGuidePdf && (
+                  <li>
+                    <a href={pack.teacherGuidePdf}>Teacher guide (scope, sequence &amp; sources)</a>
+                  </li>
+                )}
                 <li>
-                  <a href={pack.teacherGuidePdf}>Teacher guide (scope, sequence &amp; sources)</a>
-                </li>
-                <li>
-                  <a href={pack.completePdf}>Complete pack (60 student + 60 key pages)</a>
+                  <a href={pack.completePdf}>Complete pack ({pack.pageCount} student + {pack.pageCount} key pages)</a>
                 </li>
               </ul>
               <p class="card-meta">By-level packs (20 pages each):</p>
@@ -107,12 +117,95 @@ const breadcrumbs = breadcrumbList([
           ))
         }
       </div>
+
+      <h3 style="margin-top: var(--space-l);">Batch 2: Formulas, stoichiometry, structure &amp; spectra (U21–U30)</h3>
+      <div class="pack-grid">
+        {
+          BATCH2_MASTER_WORKSHEET_PACKS.map((pack) => (
+            <article class="info-card">
+              <h4>{pack.label}</h4>
+              <ul class="pdf-links">
+                <li>
+                  <a href={pack.studentsPdf}>Batch 2 student sheets only ({pack.pageCount} pages, no keys)</a>
+                </li>
+                <li>
+                  <a href={pack.keysPdf}>Batch 2 separate answer keys ({pack.pageCount} pages)</a>
+                </li>
+                <li>
+                  <a href={pack.completePdf}>Batch 2 complete pack ({pack.pageCount} student + {pack.pageCount} key pages)</a>
+                </li>
+              </ul>
+              <p class="card-meta">By-level packs (10 pages each) · <a href="/learn/batch-2/">Lesson sequence</a>:</p>
+              <div class="level-links">
+                {pack.byLevel.map((lvl) => (
+                  <span>
+                    <strong>{lvl.level}:</strong>{" "}
+                    <a href={lvl.students}>Students</a> ·{" "}
+                    <a href={lvl.keys}>Keys</a>
+                  </span>
+                ))}
+              </div>
+            </article>
+          ))
+        }
+      </div>
     </section>
 
     <section id="unit-catalog" class="practice-section" aria-labelledby="catalog-heading">
-      <h2 id="catalog-heading">All 20 worksheet units by topic</h2>
+      <h2 id="catalog-heading">Batch 1 worksheet units (U01–U20)</h2>
       {
-        WORKSHEET_TOPICS.map((group) => (
+        batch1Topics.map((group) => (
+          <div class="topic-block">
+            <h3>{group.label}</h3>
+            <div class="ws-grid">
+              {group.units.map((unit) => (
+                <article class="info-card">
+                  <div class="sample-head">
+                    <span class="tag-pill">{unit.code}</span>
+                    <span class="sample-id">
+                      {unit.levels.length} levels · {unit.levels.reduce((acc, l) => acc + l.questions.length, 0)} tasks
+                    </span>
+                  </div>
+                  <h4>
+                    <a href={`/worksheets/${unit.slug}/`}>{unit.title}</a>
+                  </h4>
+                  <ul class="ws-focus-list">
+                    {unit.levels.map((lvl) => (
+                      <li>
+                        <strong>{lvl.label}:</strong> {lvl.focus}
+                      </li>
+                    ))}
+                  </ul>
+                  <p class="card-meta">
+                    Paper sizes: A4 &amp; US Letter · Pages 1-3 student, pages 4-6 key
+                  </p>
+                  <div class="card-actions">
+                    <a class="icon-btn" href={`/worksheets/${unit.slug}/`}>
+                      Unit details &amp; tasks →
+                    </a>
+                    <a class="icon-btn" href={unit.a4_unit_pdf}>
+                      A4 PDF
+                    </a>
+                    <a class="icon-btn" href={unit.letter_unit_pdf}>
+                      US Letter PDF
+                    </a>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        ))
+      }
+    </section>
+
+    <section id="batch2-catalog" class="practice-section" aria-labelledby="b2-catalog-heading">
+      <h2 id="b2-catalog-heading">Batch 2 worksheet units (U21–U30)</h2>
+      <p class="note-muted">
+        Ten compound, stoichiometry, geometry, polarity, solid-state, redox, and spectrum units.
+        See the <a href="/learn/batch-2/">Batch 2 lesson sequence</a> for paired guides.
+      </p>
+      {
+        batch2Topics.map((group) => (
           <div class="topic-block">
             <h3>{group.label}</h3>
             <div class="ws-grid">

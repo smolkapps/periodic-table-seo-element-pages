@@ -1,0 +1,6 @@
+--- a/elementalearn.com.html
++++ b/elementalearn.com.html
+@@ -16,2 +16,3 @@
+ © 2025 Smolk Apps. Built by <a href="https://www.smolkin.org">Michael Smolkin</a>.
++<a href="/learn/batch-2/">Chemistry lessons and worksheet units</a>.
+           Reference sources: <a href="https://iupac.org/what-we-do/periodic-table-of-elements/">IUPAC</a>

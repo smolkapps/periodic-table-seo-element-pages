@@ -19,6 +19,11 @@ interface Props {
 
 const { guide } = Astro.props;
 const canonical = absUrl(`guides/${guide.slug}/`);
+const elementSlugs =
+  guide.related_element_slugs && guide.related_element_slugs.length > 0
+    ? guide.related_element_slugs
+    : [guide.related_element_slug];
+const practiceTopics = guide.related_practice_topics ?? [];
 
 const articleLd = {
   "@context": "https://schema.org",
@@ -69,13 +74,24 @@ const breadcrumbs = breadcrumbList([
     <section class="practice-section" aria-labelledby="guide-links-heading">
       <h2 id="guide-links-heading">Paired reference &amp; worksheet</h2>
       <div class="toolbar">
-        <a class="icon-btn" href={`/element/${guide.related_element_slug}/`}>
-          Element reference: {guide.related_element_slug} →
-        </a>
+        {
+          elementSlugs.map((slug) => (
+            <a class="icon-btn" href={`/element/${slug}/`}>
+              Element reference: {slug} →
+            </a>
+          ))
+        }
         <a class="icon-btn" href={`/worksheets/${guide.related_worksheet_slug}/`}>
           Worksheet {guide.related_worksheet_code} details &amp; PDFs
         </a>
-        <a class="icon-btn" href="/practice/">Practice quizzes</a>
+        {
+          practiceTopics.map((topic) => (
+            <a class="icon-btn" href={`/practice/${topic.id}/`}>
+              Practice: {topic.label}
+            </a>
+          ))
+        }
+        <a class="icon-btn" href="/practice/">All practice quizzes</a>
         <a class="icon-btn" href="/guides/">All study guides</a>
       </div>
     </section>

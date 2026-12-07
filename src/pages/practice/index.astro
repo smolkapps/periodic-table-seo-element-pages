@@ -6,9 +6,12 @@ import { QUIZ_LEVELS, QUIZ_QUESTIONS, quizStatsByTopic } from "../../lib/quiz";
 import { breadcrumbList } from "../../lib/breadcrumbs";
 
 const topicStats = quizStatsByTopic();
+const batch1Topics = topicStats.filter((t) => t.meta.batch === 1);
+const batch2Topics = topicStats.filter((t) => t.meta.batch === 2);
+
 const title = "Periodic Table Practice Quizzes";
 const description =
-  "Practise element names, electron configurations and periodic trends. Choose a level, see explanations and keep progress on your own device.";
+  "Practise element names, electron configurations, periodic trends, formulas, stoichiometry, bonding, redox, and spectra. Choose a level, see explanations and keep progress on your own device.";
 const canonical = absUrl("practice/");
 
 const collectionLd = {
@@ -86,16 +89,49 @@ const breadcrumbs = breadcrumbList([
     <section class="practice-section" aria-labelledby="topics-heading">
       <h2 id="topics-heading">Choose a practice topic</h2>
       <p class="note-muted">
-        Each topic includes 30 curated questions (10 per level) with scientific
-        explanations and dated reference links, plus interactive element-focused rounds.
+        {batch1Topics.length} foundational topics (30 questions each, 10 per level)
+        and {batch2Topics.length} compound, stoichiometry, structure, and spectra topics
+        (15 questions each, 5 per level), all with scientific explanations and dated
+        reference links.
       </p>
+
+      <h3>Batch 1: Periodic table &amp; atomic structure ({batch1Topics.length} topics · 300 Qs)</h3>
       <div class="practice-grid">
         {
-          topicStats.map((topic) => (
+          batch1Topics.map((topic) => (
             <article class="info-card">
-              <h3>
+              <h4>
                 <a href={`/practice/${topic.id}/`}>{topic.label}</a>
-              </h3>
+              </h4>
+              <p class="card-meta">
+                {topic.total} questions · {topic.counts.easy} beginner ·{" "}
+                {topic.counts.standard} intermediate · {topic.counts.hard} challenge
+              </p>
+              <p class="card-meta">{topic.meta.intro}</p>
+              <div class="card-actions">
+                <a class="icon-btn" href={`/practice/${topic.id}/`}>
+                  5 sample questions →
+                </a>
+                <a
+                  class="icon-btn"
+                  href={`/study/#/practice?topic=${topic.id}&difficulty=easy`}
+                >
+                  Interactive drill
+                </a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+
+      <h3 style="margin-top: var(--space-l);">Batch 2: Formulas, reactions, bonding &amp; spectra ({batch2Topics.length} topics · 300 Qs)</h3>
+      <div class="practice-grid">
+        {
+          batch2Topics.map((topic) => (
+            <article class="info-card">
+              <h4>
+                <a href={`/practice/${topic.id}/`}>{topic.label}</a>
+              </h4>
               <p class="card-meta">
                 {topic.total} questions · {topic.counts.easy} beginner ·{" "}
                 {topic.counts.standard} intermediate · {topic.counts.hard} challenge

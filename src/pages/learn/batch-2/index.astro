@@ -1,0 +1,107 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import { absUrl } from "../../../config";
+import { WORKSHEET_UNITS, practiceTopicsForWorksheet } from "../../../lib/worksheets";
+import { QUIZ_TOPICS } from "../../../lib/quiz";
+import { breadcrumbList } from "../../../lib/breadcrumbs";
+
+const batch2Units = WORKSHEET_UNITS.filter((u) => u.number >= 21);
+const topicLabels = new Map(QUIZ_TOPICS.map((t) => [t.id, t.label]));
+
+const title = "Chemistry lessons: batch 2";
+const description =
+  "Ten paired chemistry units (U21 to U30), twenty study guides, printable A4 and US Letter worksheets, and 300 follow-on practice questions covering formulas, stoichiometry, bonding, solids, redox, and spectra.";
+const canonical = absUrl("learn/batch-2/");
+
+const collectionLd = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: title,
+  description,
+  url: canonical,
+  isAccessibleForFree: true,
+  mainEntity: {
+    "@type": "ItemList",
+    numberOfItems: batch2Units.length,
+    itemListElement: batch2Units.map((u, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      url: absUrl(`worksheets/${u.slug}/`),
+      name: `${u.code}: ${u.title}`,
+    })),
+  },
+};
+
+const breadcrumbs = breadcrumbList([
+  { name: "Home", url: absUrl() },
+  { name: "Guides", url: absUrl("guides/") },
+  { name: "Batch 2 lessons", url: canonical },
+]);
+---
+
+<BaseLayout title={title} description={description} jsonLd={[collectionLd, breadcrumbs]}>
+  <div class="container">
+    <Breadcrumbs
+      items={[
+        { name: "Home", href: "/" },
+        { name: "Guides", href: "/guides/" },
+        { name: "Batch 2 lessons" },
+      ]}
+    />
+
+    <div class="hero-copy">
+      <h1>{title}</h1>
+      <p>
+        Choose a worksheet unit from U21 to U30. Read either companion guide or
+        use both in the order shown, then reinforce the unit with its printable
+        A4 or US Letter sheets and matching online practice topics.
+      </p>
+      <div class="study-actions">
+        <a class="icon-btn study-primary" href="/worksheets/#batch2-catalog">Browse U21–U30 worksheets</a>
+        <a class="icon-btn" href="/guides/#batch-2-guides">Read guides 13–32</a>
+        <a class="icon-btn" href="/practice/">30 practice topics (600 Qs)</a>
+        <a class="icon-btn" href="/worksheets/a4/batch2-students.pdf">Batch 2 A4 student pack</a>
+      </div>
+    </div>
+
+    <div class="practice-grid">
+      {
+        batch2Units.map((unit) => {
+          const topics = practiceTopicsForWorksheet(unit);
+          return (
+            <article class="info-card">
+              <div class="sample-head">
+                <span class="tag-pill">{unit.code}</span>
+                <span class="sample-id">{unit.topic}</span>
+              </div>
+              <h2>
+                <a href={`/worksheets/${unit.slug}/`}>{unit.code}: {unit.title}</a>
+              </h2>
+              <p class="card-meta">{unit.objective}</p>
+              <ul class="pdf-links">
+                {unit.related_guides.map((guide) => (
+                  <li>
+                    <a href={`/guides/${guide.slug}/`}>{guide.title}</a>
+                  </li>
+                ))}
+                <li>
+                  <a href={`/worksheets/${unit.slug}/`}>Student and teacher worksheet versions ({unit.code})</a>
+                </li>
+              </ul>
+              <div class="card-actions">
+                {topics.map((topicId) => (
+                  <a class="icon-btn" href={`/practice/${topicId}/`}>
+                    Quiz: {topicLabels.get(topicId) ?? topicId}
+                  </a>
+                ))}
+                <a class="icon-btn" href={unit.a4_unit_pdf}>A4 PDF</a>
+                <a class="icon-btn" href={unit.letter_unit_pdf}>US Letter PDF</a>
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+  </div>
+</BaseLayout>

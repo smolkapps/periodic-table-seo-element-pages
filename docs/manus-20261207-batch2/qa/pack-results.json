@@ -1,0 +1,80 @@
+{
+  "questions": 300,
+  "comparison_counts": {
+    "across": 90000,
+    "within wave 2": 44850
+  },
+  "exact_matches": {
+    "across": 0,
+    "within wave 2": 0
+  },
+  "max_char": {
+    "across": [
+      0.4880952380952381,
+      [
+        "ELQ-019",
+        "ELQ-363"
+      ]
+    ],
+    "within wave 2": [
+      0.45038167938931295,
+      [
+        "ELQ-457",
+        "ELQ-465"
+      ]
+    ]
+  },
+  "max_word": {
+    "across": [
+      0.5,
+      [
+        "ELQ-151",
+        "ELQ-438"
+      ]
+    ],
+    "within wave 2": [
+      0.5882352941176471,
+      [
+        "ELQ-546",
+        "ELQ-547"
+      ]
+    ]
+  },
+  "flagged_pairs": [
+    {
+      "scope": "within wave 2",
+      "ids": [
+        "ELQ-546",
+        "ELQ-547"
+      ],
+      "char3_Jaccard": 0.4222,
+      "word_Jaccard": 0.5882,
+      "sequence_ratio": 0.2336
+    }
+  ],
+  "article_body_words": {
+    "13-subscripts": 968,
+    "14-charge-neutral": 907,
+    "15-molar-mass": 1002,
+    "16-counting-entities": 1063,
+    "17-mass-percent": 976,
+    "18-empirical": 913,
+    "19-balance": 934,
+    "20-mole-ratios": 913,
+    "21-limiting": 1012,
+    "22-yield": 1000,
+    "23-lewis": 927,
+    "24-vsepr": 1006,
+    "25-dipoles": 1014,
+    "26-attractions": 1019,
+    "27-solids": 1011,
+    "28-networks": 993,
+    "29-oxidation": 905,
+    "30-half-reactions": 919,
+    "31-light": 932,
+    "32-mass-peaks": 987
+  },
+  "worksheet_units": 10,
+  "worksheet_versions": 30,
+  "worksheet_tasks": 90
+}

@@ -34,6 +34,153 @@
       "url": "https://openstax.org/books/chemistry-2e/pages/6-5-periodic-variations-in-element-properties",
       "supports": "Covalent radius data in Table 6.2, rounded first ionization energies from Figure 6.33, successive energies from Table 6.3, trend explanations and isoelectronic size ordering.",
       "accessed": "2026-12-06"
+    },
+    {
+      "id": "CF",
+      "title": "2.4 Chemical Formulas - Chemistry 2e | OpenStax",
+      "url": "https://openstax.org/books/chemistry-2e/pages/2-4-chemical-formulas",
+      "supports": "Subscripts, molecular and empirical formulas, representations",
+      "accessed": "2026-12-06"
+    },
+    {
+      "id": "IC",
+      "title": "2.6 Ionic and Molecular Compounds - Chemistry 2e | OpenStax",
+      "url": "https://openstax.org/books/chemistry-2e/pages/2-6-molecular-and-ionic-compounds",
+      "supports": "Formula units, monatomic and polyatomic ions, charge balance",
+      "accessed": "2026-12-06"
+    },
+    {
+      "id": "MM",
+      "title": "3.1 Formula Mass and the Mole Concept - Chemistry 2e | OpenStax",
+      "url": "https://openstax.org/books/chemistry-2e/pages/3-1-formula-mass-and-the-mole-concept",
+      "supports": "Formula mass, molar mass, counting entities and the mole",
+      "accessed": "2026-12-06"
+    },
+    {
+      "id": "PC",
+      "title": "3.2 Determining Empirical and Molecular Formulas - Chemistry 2e | OpenStax",
+      "url": "https://openstax.org/books/chemistry-2e/pages/3-2-determining-empirical-and-molecular-formulas",
+      "supports": "Mass percent, mass to mole ratios, empirical and molecular formulas",
+      "accessed": "2026-12-06"
+    },
+    {
+      "id": "BE",
+      "title": "4.1 Writing and Balancing Chemical Equations - Chemistry 2e | OpenStax",
+      "url": "https://openstax.org/books/chemistry-2e/pages/4-1-writing-and-balancing-chemical-equations",
+      "supports": "Coefficients, atom conservation and interpretation of equations",
+      "accessed": "2026-12-06"
+    },
+    {
+      "id": "ST",
+      "title": "4.3 Reaction Stoichiometry - Chemistry 2e | OpenStax",
+      "url": "https://openstax.org/books/chemistry-2e/pages/4-3-reaction-stoichiometry",
+      "supports": "Stoichiometric factors and amount calculations",
+      "accessed": "2026-12-06"
+    },
+    {
+      "id": "RY",
+      "title": "4.4 Reaction Yields - Chemistry 2e | OpenStax",
+      "url": "https://openstax.org/books/chemistry-2e/pages/4-4-reaction-yields",
+      "supports": "Limiting reactant, theoretical yield and percent yield",
+      "accessed": "2026-12-06"
+    },
+    {
+      "id": "LS",
+      "title": "7.3 Lewis Symbols and Structures - Chemistry 2e | OpenStax",
+      "url": "https://openstax.org/books/chemistry-2e/pages/7-3-lewis-symbols-and-structures",
+      "supports": "Valence budgets, bonding pairs, multiple bonds and lone pairs",
+      "accessed": "2026-12-06"
+    },
+    {
+      "id": "VS",
+      "title": "7.6 Molecular Structure and Polarity - Chemistry 2e | OpenStax",
+      "url": "https://openstax.org/books/chemistry-2e/pages/7-6-molecular-structure-and-polarity",
+      "supports": "Electron domains, shape and vector addition of bond dipoles",
+      "accessed": "2026-12-06"
+    },
+    {
+      "id": "CB",
+      "title": "7.2 Covalent Bonding - Chemistry 2e | OpenStax",
+      "url": "https://openstax.org/books/chemistry-2e/pages/7-2-covalent-bonding",
+      "supports": "Electronegativity, unequal sharing, partial charges",
+      "accessed": "2026-12-06"
+    },
+    {
+      "id": "IF",
+      "title": "10.1 Intermolecular Forces - Chemistry 2e | OpenStax",
+      "url": "https://openstax.org/books/chemistry-2e/pages/10-1-intermolecular-forces",
+      "supports": "Dispersion, dipole interactions and hydrogen bonding",
+      "accessed": "2026-12-06"
+    },
+    {
+      "id": "SS",
+      "title": "10.5 The Solid State of Matter - Chemistry 2e | OpenStax",
+      "url": "https://openstax.org/books/chemistry-2e/pages/10-5-the-solid-state-of-matter",
+      "supports": "Ionic and metallic conduction, molecular and network solids, carbon structures",
+      "accessed": "2026-12-06"
+    },
+    {
+      "id": "RX",
+      "title": "4.2 Classifying Chemical Reactions - Chemistry 2e | OpenStax",
+      "url": "https://openstax.org/books/chemistry-2e/pages/4-2-classifying-chemical-reactions",
+      "supports": "Oxidation states, reduction and oxidation, transfer and conservation",
+      "accessed": "2026-12-06"
+    },
+    {
+      "id": "HR",
+      "title": "17.1 Review of Redox Chemistry - Chemistry 2e | OpenStax",
+      "url": "https://openstax.org/books/chemistry-2e/pages/17-1-review-of-redox-chemistry",
+      "supports": "Balanced half-reactions and electron cancellation",
+      "accessed": "2026-12-06"
+    },
+    {
+      "id": "EM",
+      "title": "6.1 Electromagnetic Energy - Chemistry 2e | OpenStax",
+      "url": "https://openstax.org/books/chemistry-2e/pages/6-1-electromagnetic-energy",
+      "supports": "Line spectra, photon energy, frequency and wavelength",
+      "accessed": "2026-12-06"
+    },
+    {
+      "id": "BO",
+      "title": "6.2 The Bohr Model - Chemistry 2e | OpenStax",
+      "url": "https://openstax.org/books/chemistry-2e/pages/6-2-the-bohr-model",
+      "supports": "Energy levels, emission and absorption, hydrogen model limitations",
+      "accessed": "2026-12-06"
+    },
+    {
+      "id": "IS",
+      "title": "2.3 Atomic Structure and Symbolism - Chemistry 2e | OpenStax",
+      "url": "https://openstax.org/books/chemistry-2e/pages/2-3-atomic-structure-and-symbolism",
+      "supports": "Isotopes, mass spectra, intensities and weighted averages",
+      "accessed": "2026-12-06"
+    },
+    {
+      "id": "AW",
+      "title": "Abridged Standard Atomic Weights | Commission on Isotopic Abundances and Atomic Weights",
+      "url": "https://www.ciaaw.org/abridged-atomic-weights.htm",
+      "supports": "Abridged weights. Classroom molar masses may use rounded inputs.",
+      "accessed": "2026-12-06"
+    },
+    {
+      "id": "NI",
+      "title": "CODATA Value:    Avogadro constant",
+      "url": "https://physics.nist.gov/cgi-bin/cuu/Value?na",
+      "supports": "Avogadro constant, exact number per mole.",
+      "accessed": "2026-12-06"
+    },
+    {
+      "id": "VP",
+      "title": "OpenStax Chemistry 2e: 10.3 Phase Transitions",
+      "url": "https://openstax.org/books/chemistry-2e/pages/10-3-phase-transitions",
+      "supports": "Vapor pressure, boiling under specified external pressure and phase changes.",
+      "accessed": "2026-12-06"
+    },
+    {
+      "id": "MS",
+      "title": "Royal Society of Chemistry: Introduction to Mass Spectrometry",
+      "url": "https://edu.rsc.org/download?ac=12914",
+      "supports": "Ion charge, nominal peak assignments and relative intensities.",
+      "accessed": "2026-12-06"
     }
   ],
   "units": [
@@ -131,7 +278,7 @@
       "related_guides": [
         {
           "slug": "read-an-element-tile",
-          "title": "How to read an element tile: chlorine’s three different numbers"
+          "title": "How to read an element tile: chlorine\u2019s three different numbers"
         }
       ],
       "objective": "Read identity and mass labels without assuming that a table tile names one isotope.",
@@ -212,7 +359,7 @@
           "data": "Candidate cards: Li 3 (G1 P2), Na 11 (G1 P3), K 19 (G1 P4), F 9 (G17 P2), Cl 17 (G17 P3), Ne 10 (G18 P2), Ar 18 (G18 P3). G means group; P means period.",
           "questions": [
             "Draw a grid with groups 1, 17, 18 and periods 2, 3, 4. Place every supplied card. Mark unfilled cells as not supplied, not nonexistent.",
-            "Which candidates share Na’s group? Which share Cl’s period? Explain the different directions.",
+            "Which candidates share Na\u2019s group? Which share Cl\u2019s period? Explain the different directions.",
             "Do these seven cards prove that period 4 contains only K? Explain what evidence is missing."
           ],
           "print_map": {
@@ -436,7 +583,7 @@
       ],
       "objective": "Use several clues to defend a family assignment and identify a misleading clue.",
       "sample_problem": {
-        "prompt": "A mystery card says “period 2, one outer electron.” A partner places it with helium because both atoms are small. Which clue is more useful?",
+        "prompt": "A mystery card says \u201cperiod 2, one outer electron.\u201d A partner places it with helium because both atoms are small. Which clue is more useful?",
         "answer": "Under the neutral main-group convention, one outer electron points to lithium in group 1. Size alone does not identify a family."
       },
       "teacher_note": "Ask students to name a clue that rules out their first alternative."
@@ -526,7 +673,7 @@
       ],
       "objective": "Interpret subshell labels and occupancies in a neutral ground-state configuration.",
       "sample_problem": {
-        "prompt": "Read [Ne] 3s² 3p¹. How many electrons come after the core, and which neutral element does the whole notation name?",
+        "prompt": "Read [Ne] 3s\u00b2 3p\u00b9. How many electrons come after the core, and which neutral element does the whole notation name?",
         "answer": "Three electrons follow the ten-electron neon core. The total is thirteen, so the neutral atom is aluminium."
       },
       "teacher_note": "Have students circle the core once. Counting it again is a common source of an inflated total."
@@ -572,7 +719,7 @@
         {
           "code": "A",
           "label": "Apply",
-          "focus": "Use Hund’s rule in orbital boxes.",
+          "focus": "Use Hund\u2019s rule in orbital boxes.",
           "data": "For equal-energy p orbitals, put one electron in each with parallel spins before pairing. Each orbital holds at most two electrons with opposite spins. N: [He] 2s^2 2p^3; O: [He] 2s^2 2p^4.",
           "questions": [
             "Draw three 2p boxes for N and fill them with arrows. Count unpaired electrons.",
@@ -968,7 +1115,7 @@
       ],
       "objective": "Use electron configuration to explain an exception to a general energy trend.",
       "sample_problem": {
-        "prompt": "Magnesium precedes aluminium in period 3. Why is simply saying “farther right” not enough to predict their first ionization energies?",
+        "prompt": "Magnesium precedes aluminium in period 3. Why is simply saying \u201cfarther right\u201d not enough to predict their first ionization energies?",
         "answer": "Aluminium loses a 3p electron, while magnesium loses a 3s electron. The first ionization energy of aluminium is lower in this pair."
       },
       "teacher_note": "Score the identification of the electron removed separately from the direction of the comparison."
@@ -1059,7 +1206,7 @@
       "objective": "Derive ionic charge from proton and electron counts and preserve the element identity.",
       "sample_problem": {
         "prompt": "A particle card lists 13 protons and 10 electrons. Write its symbol with charge.",
-        "answer": "Al³⁺. Thirteen protons identify aluminium and three more protons than electrons give charge 3+."
+        "answer": "Al\u00b3\u207a. Thirteen protons identify aluminium and three more protons than electrons give charge 3+."
       },
       "teacher_note": "Have the class label both counts before doing the subtraction, so the sign has a physical meaning."
     },
@@ -1151,7 +1298,7 @@
       "objective": "Compare species that share an electron count without confusing their nuclei.",
       "sample_problem": {
         "prompt": "A fluoride ion and a sodium ion both have ten electrons. Must the two particles be the same element?",
-        "answer": "No. F⁻ has nine protons and Na⁺ has eleven. Equal electron counts do not imply identical nuclei."
+        "answer": "No. F\u207b has nine protons and Na\u207a has eleven. Equal electron counts do not imply identical nuclei."
       },
       "teacher_note": "Ask learners to underline the single piece of information that determines the element."
     },
@@ -1227,7 +1374,7 @@
           "questions": [
             "Can X be uniquely identified? Give two candidate species that satisfy its clue.",
             "Determine Y uniquely and explain why the added charge clue resolves the ambiguity.",
-            "Determine W’s element. Is its charge determined? State one additional datum that would determine charge."
+            "Determine W\u2019s element. Is its charge determined? State one additional datum that would determine charge."
           ],
           "print_map": {
             "sheet_id": "U13-C",
@@ -1716,7 +1863,7 @@
       "objective": "Track which quantities change when a paper model gains an electron or a neutron.",
       "sample_problem": {
         "prompt": "Start with neutral carbon-12. In separate paper models, add a neutron to one and an electron to the other. Which change alters mass number?",
-        "answer": "Only the added neutron changes the mass number, to 13. The extra electron instead gives a charge of 1−. Both models still have six protons."
+        "answer": "Only the added neutron changes the mass number, to 13. The extra electron instead gives a charge of 1\u2212. Both models still have six protons."
       },
       "teacher_note": "Draw two independent before-and-after rows so students do not accidentally apply both changes to one card."
     },
@@ -1765,7 +1912,7 @@
           "data": "Z values: Mg12, Al13. Cards: P Mg-24 neutral; Q Mg-25 with charge 2+; R Mg-26 neutral; S Al-25 neutral. Isotope names give mass numbers, not exact masses in u.",
           "questions": [
             "Find protons, neutrons and electrons for P and Q.",
-            "Which three cards are isotopes of the same element? Does Q’s charge exclude it from that set?",
+            "Which three cards are isotopes of the same element? Does Q\u2019s charge exclude it from that set?",
             "Q and S both have A=25. Explain why that does not make them the same isotope."
           ],
           "print_map": {
@@ -1781,7 +1928,7 @@
           "code": "C",
           "label": "Challenge",
           "focus": "Classify relations between nuclide records.",
-          "data": "Records: A 6p 8n 6e; B 7p 7n 7e; C 6p 7n 6e; D 6p 8n 4e. Isotopes share Z but differ in neutron number. An ion’s charge does not change its nuclide.",
+          "data": "Records: A 6p 8n 6e; B 7p 7n 7e; C 6p 7n 6e; D 6p 8n 4e. Isotopes share Z but differ in neutron number. An ion\u2019s charge does not change its nuclide.",
           "questions": [
             "Name the nuclides of A, B, C and D and state their charges.",
             "Which pairs contain different isotopes of the same element? Which pair contains the same nuclide in different charge states?",
@@ -1891,9 +2038,1181 @@
       "objective": "Calculate a mixture mean and distinguish a sample average from an individual atom.",
       "sample_problem": {
         "prompt": "In an invented model, one atom has mass 10 u and three have mass 14 u. What is the mean, and does any card carry that mass?",
-        "answer": "The mean is (10 + 14 + 14 + 14) ÷ 4 = 13 u. No card has that mass. The numbers describe an invented mixture, not a measured natural sample."
+        "answer": "The mean is (10 + 14 + 14 + 14) \u00f7 4 = 13 u. No card has that mass. The numbers describe an invented mixture, not a measured natural sample."
       },
       "teacher_note": "Ask which way the mean moves if one heavy card is replaced by a light card before doing the arithmetic."
+    },
+    {
+      "number": 21,
+      "code": "U21",
+      "slug": "u21-formula-detective",
+      "title": "Formula detective",
+      "topic": "Reading chemical formulas and ionic formulas",
+      "topic_slug": "reading-chemical-formulas",
+      "related_practice_topics": [
+        "reading-chemical-formulas",
+        "ionic-formulas"
+      ],
+      "pack_group": "batch2",
+      "a4_unit_pdf": "/worksheets/a4/units/U21-students-and-keys.pdf",
+      "letter_unit_pdf": "/worksheets/us-letter/units/U21-students-and-keys.pdf",
+      "objective": "Expand grouped chemical formulas and balance ionic charges without altering polyatomic ions.",
+      "sample_problem": {
+        "prompt": "Which element is repeated in CO2? Give its count per molecule.",
+        "answer": "Oxygen: 2 atoms. The subscript is beside O, not C."
+      },
+      "teacher_note": "Ask learners to mark the scope of each subscript or parenthesis before multiplying, and treat a missing parenthesis on a polyatomic ion as incomplete notation.",
+      "sources": [
+        {
+          "id": "CF",
+          "title": "2.4 Chemical Formulas - Chemistry 2e | OpenStax",
+          "url": "https://openstax.org/books/chemistry-2e/pages/2-4-chemical-formulas",
+          "supports": "Subscripts, molecular and empirical formulas, representations",
+          "accessed": "2026-12-06"
+        },
+        {
+          "id": "IC",
+          "title": "2.6 Ionic and Molecular Compounds - Chemistry 2e | OpenStax",
+          "url": "https://openstax.org/books/chemistry-2e/pages/2-6-molecular-and-ionic-compounds",
+          "supports": "Formula units, monatomic and polyatomic ions, charge balance",
+          "accessed": "2026-12-06"
+        },
+        {
+          "id": "BE",
+          "title": "4.1 Writing and Balancing Chemical Equations - Chemistry 2e | OpenStax",
+          "url": "https://openstax.org/books/chemistry-2e/pages/4-1-writing-and-balancing-chemical-equations",
+          "supports": "Coefficients, atom conservation and interpretation of equations",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "levels": [
+        {
+          "code": "F",
+          "label": "Foundation",
+          "focus": "Read subscripts without changing their scope.",
+          "data": "Formula cards: CO2, MgCl2, Ca(OH)2. An omitted subscript is one; parentheses group atoms before multiplication.",
+          "questions": [
+            "Which element is repeated in CO2? Give its count per molecule.",
+            "In MgCl2 identify the positive and negative ions, given Mg2+ and Cl\u2212. Why is the formula neutral?",
+            "Write an expanded word inventory for the hydroxide card."
+          ],
+          "print_map": {
+            "sheet_id": "U21-F",
+            "student_pdf_page": 1,
+            "key_pdf_page": 1,
+            "per_unit_student_page": 1,
+            "per_unit_key_page": 4,
+            "by_level_page": 1
+          }
+        },
+        {
+          "code": "A",
+          "label": "Apply",
+          "focus": "Build a neutral formula without altering an ion.",
+          "data": "Use aluminium Al3+, calcium Ca2+, oxide O2\u2212 and nitrate NO3\u2212. Keep polyatomic ions intact.",
+          "questions": [
+            "Construct the smallest neutral formula for aluminium oxide. Show the two signed subtotals.",
+            "Balance calcium with nitrate. Explain the placement of the parentheses.",
+            "How many oxygen atoms do three calcium nitrate formula units represent?"
+          ],
+          "print_map": {
+            "sheet_id": "U21-A",
+            "student_pdf_page": 2,
+            "key_pdf_page": 2,
+            "per_unit_student_page": 2,
+            "per_unit_key_page": 5,
+            "by_level_page": 1
+          }
+        },
+        {
+          "code": "C",
+          "label": "Challenge",
+          "focus": "Decide which conclusions a formula-unit diagram warrants.",
+          "data": "A model crystal contains only X3+ and Y2\u2212 ions. An artist boxes groups of two X and three Y. The boxes are a counting device, not particle boundaries.",
+          "questions": [
+            "Does each box balance charge? Show both signs in a single sum.",
+            "A region contains 16 X ions and exactly the matching number of Y ions. How many Y ions are there?",
+            "Does counting neutral boxes show that the solid contains isolated molecules? State what else you need."
+          ],
+          "print_map": {
+            "sheet_id": "U21-C",
+            "student_pdf_page": 3,
+            "key_pdf_page": 3,
+            "per_unit_student_page": 3,
+            "per_unit_key_page": 6,
+            "by_level_page": 1
+          }
+        }
+      ],
+      "related_guides": [
+        {
+          "slug": "subscripts",
+          "title": "What does the little number belong to?"
+        },
+        {
+          "slug": "charge-neutral",
+          "title": "Build a salt that does not owe a charge"
+        }
+      ]
+    },
+    {
+      "number": 22,
+      "code": "U22",
+      "slug": "u22-from-the-balance-to-particles",
+      "title": "From the balance to particles",
+      "topic": "Molar mass and counting entities",
+      "topic_slug": "molar-mass",
+      "related_practice_topics": [
+        "molar-mass",
+        "counting-entities"
+      ],
+      "pack_group": "batch2",
+      "a4_unit_pdf": "/worksheets/a4/units/U22-students-and-keys.pdf",
+      "letter_unit_pdf": "/worksheets/us-letter/units/U22-students-and-keys.pdf",
+      "objective": "Carry a named entity from a gram mass to moles and particle counts using formula-specific molar mass.",
+      "sample_problem": {
+        "prompt": "A magnesium strip has mass 12 g. Find its amount, showing the cancelling unit.",
+        "answer": "12 g divided by 24 g/mol gives 0.50 mol Mg atoms; grams cancel."
+      },
+      "teacher_note": "Require the named entity (atoms, molecules, or formula units) at each conversion step so learners separate substance identity from the Avogadro constant.",
+      "sources": [
+        {
+          "id": "MM",
+          "title": "3.1 Formula Mass and the Mole Concept - Chemistry 2e | OpenStax",
+          "url": "https://openstax.org/books/chemistry-2e/pages/3-1-formula-mass-and-the-mole-concept",
+          "supports": "Formula mass, molar mass, counting entities and the mole",
+          "accessed": "2026-12-06"
+        },
+        {
+          "id": "AW",
+          "title": "Abridged Standard Atomic Weights | Commission on Isotopic Abundances and Atomic Weights",
+          "url": "https://www.ciaaw.org/abridged-atomic-weights.htm",
+          "supports": "Abridged weights. Classroom molar masses may use rounded inputs.",
+          "accessed": "2026-12-06"
+        },
+        {
+          "id": "NI",
+          "title": "CODATA Value:    Avogadro constant",
+          "url": "https://physics.nist.gov/cgi-bin/cuu/Value?na",
+          "supports": "Avogadro constant, exact number per mole.",
+          "accessed": "2026-12-06"
+        },
+        {
+          "id": "CF",
+          "title": "2.4 Chemical Formulas - Chemistry 2e | OpenStax",
+          "url": "https://openstax.org/books/chemistry-2e/pages/2-4-chemical-formulas",
+          "supports": "Subscripts, molecular and empirical formulas, representations",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "levels": [
+        {
+          "code": "F",
+          "label": "Foundation",
+          "focus": "Use grams per mole in both directions.",
+          "data": "Working molar masses rounded for this sheet: Mg 24 g/mol, O2 32 g/mol. The samples are hypothetical, pure and of ordinary isotope composition.",
+          "questions": [
+            "A magnesium strip has mass 12 g. Find its amount, showing the cancelling unit.",
+            "What mass would 0.25 mol O2 have?",
+            "Is a mole of O2 the same count of atoms as a mole of Mg? Name what each mole counts."
+          ],
+          "print_map": {
+            "sheet_id": "U22-F",
+            "student_pdf_page": 4,
+            "key_pdf_page": 4,
+            "per_unit_student_page": 1,
+            "per_unit_key_page": 4,
+            "by_level_page": 2
+          }
+        },
+        {
+          "code": "A",
+          "label": "Apply",
+          "focus": "Carry a named entity through two conversions.",
+          "data": "For this model use CO2 at 44 g/mol and the rounded Avogadro constant 6.02 \u00d7 10^23 per mole. A sample has mass 11 g.",
+          "questions": [
+            "Calculate moles of CO2 molecules before converting to any other entity.",
+            "Find the oxygen atom amount in this sample. Show the formula factor.",
+            "How many oxygen atoms is this, using the stated constant? Give scientific notation."
+          ],
+          "print_map": {
+            "sheet_id": "U22-A",
+            "student_pdf_page": 5,
+            "key_pdf_page": 5,
+            "per_unit_student_page": 2,
+            "per_unit_key_page": 5,
+            "by_level_page": 2
+          }
+        },
+        {
+          "code": "C",
+          "label": "Challenge",
+          "focus": "Spot a quantity that a balance cannot identify on its own.",
+          "data": "Hypothetical samples: P is 16 g O2; Q is 22 g CO2. Use O2 at 32 g/mol and CO2 at 44 g/mol.",
+          "questions": [
+            "Which contains more molecules? Calculate both amounts and explain.",
+            "Which contains more atoms of all kinds? Calculate the two atom amounts.",
+            "Could someone reach the molecule-count result using only the two mass readings, with no identities or molar masses? Explain."
+          ],
+          "print_map": {
+            "sheet_id": "U22-C",
+            "student_pdf_page": 6,
+            "key_pdf_page": 6,
+            "per_unit_student_page": 3,
+            "per_unit_key_page": 6,
+            "by_level_page": 2
+          }
+        }
+      ],
+      "related_guides": [
+        {
+          "slug": "molar-mass",
+          "title": "Weigh the formula, not just the symbols"
+        },
+        {
+          "slug": "counting-entities",
+          "title": "A mole of what, exactly?"
+        }
+      ]
+    },
+    {
+      "number": 23,
+      "code": "U23",
+      "slug": "u23-two-ways-to-describe-composition",
+      "title": "Two ways to describe composition",
+      "topic": "Mass composition and empirical and molecular formulas",
+      "topic_slug": "mass-composition",
+      "related_practice_topics": [
+        "mass-composition",
+        "empirical-and-molecular-formulas"
+      ],
+      "pack_group": "batch2",
+      "a4_unit_pdf": "/worksheets/a4/units/U23-students-and-keys.pdf",
+      "letter_unit_pdf": "/worksheets/us-letter/units/U23-students-and-keys.pdf",
+      "objective": "Separate mass fraction from atom ratio, recover an empirical formula, and test molecular size against molar mass.",
+      "sample_problem": {
+        "prompt": "Find the total sample mass.",
+        "answer": "16 g. Include both element contributions in the whole."
+      },
+      "teacher_note": "Have learners compare atom ratios against mass percentages early so they notice why light elements can dominate atom count without dominating mass.",
+      "sources": [
+        {
+          "id": "PC",
+          "title": "3.2 Determining Empirical and Molecular Formulas - Chemistry 2e | OpenStax",
+          "url": "https://openstax.org/books/chemistry-2e/pages/3-2-determining-empirical-and-molecular-formulas",
+          "supports": "Mass percent, mass to mole ratios, empirical and molecular formulas",
+          "accessed": "2026-12-06"
+        },
+        {
+          "id": "MM",
+          "title": "3.1 Formula Mass and the Mole Concept - Chemistry 2e | OpenStax",
+          "url": "https://openstax.org/books/chemistry-2e/pages/3-1-formula-mass-and-the-mole-concept",
+          "supports": "Formula mass, molar mass, counting entities and the mole",
+          "accessed": "2026-12-06"
+        },
+        {
+          "id": "AW",
+          "title": "Abridged Standard Atomic Weights | Commission on Isotopic Abundances and Atomic Weights",
+          "url": "https://www.ciaaw.org/abridged-atomic-weights.htm",
+          "supports": "Abridged weights. Classroom molar masses may use rounded inputs.",
+          "accessed": "2026-12-06"
+        },
+        {
+          "id": "CF",
+          "title": "2.4 Chemical Formulas - Chemistry 2e | OpenStax",
+          "url": "https://openstax.org/books/chemistry-2e/pages/2-4-chemical-formulas",
+          "supports": "Subscripts, molecular and empirical formulas, representations",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "levels": [
+        {
+          "code": "F",
+          "label": "Foundation",
+          "focus": "Distinguish mass fraction from an atom count.",
+          "data": "A hypothetical dry sample of compound X contains 4 g A and 12 g B, and nothing else. These are model components, not real element symbols to look up.",
+          "questions": [
+            "Find the total sample mass.",
+            "Find A's percentage by mass.",
+            "Does more B by mass prove more B atoms? Specify what information is missing."
+          ],
+          "print_map": {
+            "sheet_id": "U23-F",
+            "student_pdf_page": 7,
+            "key_pdf_page": 7,
+            "per_unit_student_page": 1,
+            "per_unit_key_page": 4,
+            "by_level_page": 3
+          }
+        },
+        {
+          "code": "A",
+          "label": "Apply",
+          "focus": "Recover an empirical ratio from component masses.",
+          "data": "Model analysis of a pure compound: 6 g carbon, 1 g hydrogen, 8 g oxygen. For this sheet use C 12, H 1 and O 16 g/mol.",
+          "questions": [
+            "Convert each mass to moles of the element's atoms.",
+            "Normalize to the smallest amount. Write the empirical formula.",
+            "Could the actual molecules be bigger? Give a formula compatible with the ratio."
+          ],
+          "print_map": {
+            "sheet_id": "U23-A",
+            "student_pdf_page": 8,
+            "key_pdf_page": 8,
+            "per_unit_student_page": 2,
+            "per_unit_key_page": 5,
+            "by_level_page": 3
+          }
+        },
+        {
+          "code": "C",
+          "label": "Challenge",
+          "focus": "Check formula size against an independent mass measurement.",
+          "data": "An empirical formula is CH2O. A separate measurement gives molecular molar mass 90 g/mol. Use C 12, H 1, O 16 g/mol throughout this model.",
+          "questions": [
+            "Find the mass per mole of empirical units.",
+            "Recover the molecular formula, with a multiplier justified in units.",
+            "A partner claims multiplying the formula triples the carbon mass percent. Test the claim numerically."
+          ],
+          "print_map": {
+            "sheet_id": "U23-C",
+            "student_pdf_page": 9,
+            "key_pdf_page": 9,
+            "per_unit_student_page": 3,
+            "per_unit_key_page": 6,
+            "by_level_page": 3
+          }
+        }
+      ],
+      "related_guides": [
+        {
+          "slug": "mass-percent",
+          "title": "Which element accounts for the mass?"
+        },
+        {
+          "slug": "empirical",
+          "title": "Recover a formula from a ratio"
+        }
+      ]
+    },
+    {
+      "number": 24,
+      "code": "U24",
+      "slug": "u24-the-reaction-ledger",
+      "title": "The reaction ledger",
+      "topic": "Balancing equations and stoichiometric factors",
+      "topic_slug": "balancing-equations",
+      "related_practice_topics": [
+        "balancing-equations",
+        "stoichiometric-factors"
+      ],
+      "pack_group": "batch2",
+      "a4_unit_pdf": "/worksheets/a4/units/U24-students-and-keys.pdf",
+      "letter_unit_pdf": "/worksheets/us-letter/units/U24-students-and-keys.pdf",
+      "objective": "Conserve every atom row using leading coefficients only, then use mole ratios to connect reactant and product amounts.",
+      "sample_problem": {
+        "prompt": "With all coefficients equal to one, which element fails the conservation test? Explain.",
+        "answer": "Oxygen. There are 2 oxygen positions on the left but 1 on the right. The magnesium row already matches."
+      },
+      "teacher_note": "Watch for learners changing subscripts to balance an equation or comparing gram masses directly instead of converting through moles.",
+      "sources": [
+        {
+          "id": "BE",
+          "title": "4.1 Writing and Balancing Chemical Equations - Chemistry 2e | OpenStax",
+          "url": "https://openstax.org/books/chemistry-2e/pages/4-1-writing-and-balancing-chemical-equations",
+          "supports": "Coefficients, atom conservation and interpretation of equations",
+          "accessed": "2026-12-06"
+        },
+        {
+          "id": "ST",
+          "title": "4.3 Reaction Stoichiometry - Chemistry 2e | OpenStax",
+          "url": "https://openstax.org/books/chemistry-2e/pages/4-3-reaction-stoichiometry",
+          "supports": "Stoichiometric factors and amount calculations",
+          "accessed": "2026-12-06"
+        },
+        {
+          "id": "MM",
+          "title": "3.1 Formula Mass and the Mole Concept - Chemistry 2e | OpenStax",
+          "url": "https://openstax.org/books/chemistry-2e/pages/3-1-formula-mass-and-the-mole-concept",
+          "supports": "Formula mass, molar mass, counting entities and the mole",
+          "accessed": "2026-12-06"
+        },
+        {
+          "id": "AW",
+          "title": "Abridged Standard Atomic Weights | Commission on Isotopic Abundances and Atomic Weights",
+          "url": "https://www.ciaaw.org/abridged-atomic-weights.htm",
+          "supports": "Abridged weights. Classroom molar masses may use rounded inputs.",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "levels": [
+        {
+          "code": "F",
+          "label": "Foundation",
+          "focus": "Balance atom rows before using a reaction ratio.",
+          "data": "Paper equation: Mg + O2 \u2192 MgO. Do not change any chemical formula. A coefficient multiplies its entire formula.",
+          "questions": [
+            "With all coefficients equal to one, which element fails the conservation test? Explain.",
+            "Write the equation in its lowest whole-number coefficients.",
+            "Why not make the product MgO2 instead of adding coefficients?"
+          ],
+          "print_map": {
+            "sheet_id": "U24-F",
+            "student_pdf_page": 10,
+            "key_pdf_page": 10,
+            "per_unit_student_page": 1,
+            "per_unit_key_page": 4,
+            "by_level_page": 4
+          }
+        },
+        {
+          "code": "A",
+          "label": "Apply",
+          "focus": "Convert through moles rather than equating gram amounts.",
+          "data": "CaCO3 \u2192 CaO + CO2. Assume complete decomposition, no other reactions. Use 100 g/mol for CaCO3, 56 g/mol for CaO and 44 g/mol for CO2. Start with 25 g CaCO3.",
+          "questions": [
+            "Find the reacting amount of CaCO3 and the amount of CO2 formed.",
+            "Calculate the CO2 mass.",
+            "Find the CaO mass, then use mass conservation as a separate check."
+          ],
+          "print_map": {
+            "sheet_id": "U24-A",
+            "student_pdf_page": 11,
+            "key_pdf_page": 11,
+            "per_unit_student_page": 2,
+            "per_unit_key_page": 5,
+            "by_level_page": 4
+          }
+        },
+        {
+          "code": "C",
+          "label": "Challenge",
+          "focus": "Audit coefficients against mass and atom conservation.",
+          "data": "Model: 4 Al + 3 O2 \u2192 2 Al2O3. All amounts below are molar changes in this reaction. Use rounded masses Al 27, O2 32 and Al2O3 102 g/mol.",
+          "questions": [
+            "For 0.60 mol O2 consumed, how many moles of Al are needed? Place Al in the numerator of your factor.",
+            "What product mass would form from that oxygen with enough aluminium?",
+            "A partner treats the coefficient ratio 4:3 as a mass ratio. Refute it using one complete stoichiometric batch."
+          ],
+          "print_map": {
+            "sheet_id": "U24-C",
+            "student_pdf_page": 12,
+            "key_pdf_page": 12,
+            "per_unit_student_page": 3,
+            "per_unit_key_page": 6,
+            "by_level_page": 4
+          }
+        }
+      ],
+      "related_guides": [
+        {
+          "slug": "balance",
+          "title": "Repair an equation without changing a substance"
+        },
+        {
+          "slug": "mole-ratios",
+          "title": "Read a reaction in moles, not grams"
+        }
+      ]
+    },
+    {
+      "number": 25,
+      "code": "U25",
+      "slug": "u25-what-can-the-reaction-deliver",
+      "title": "What can the reaction deliver?",
+      "topic": "Limiting reactants and reaction yield",
+      "topic_slug": "limiting-reactants",
+      "related_practice_topics": [
+        "limiting-reactants",
+        "reaction-yield"
+      ],
+      "pack_group": "batch2",
+      "a4_unit_pdf": "/worksheets/a4/units/U25-students-and-keys.pdf",
+      "letter_unit_pdf": "/worksheets/us-letter/units/U25-students-and-keys.pdf",
+      "objective": "Identify the limiting reactant from product capacity and keep sample purity, theoretical yield, and percent recovery distinct.",
+      "sample_problem": {
+        "prompt": "How many complete groups can each pile support on its own?",
+        "answer": "A can supply 5 groups and B can supply 7. Each group needs both resources."
+      },
+      "teacher_note": "Ask learners to state which denominator they chose for percent yield and why the limiting reactant is not always the reactant with the smaller starting mass.",
+      "sources": [
+        {
+          "id": "RY",
+          "title": "4.4 Reaction Yields - Chemistry 2e | OpenStax",
+          "url": "https://openstax.org/books/chemistry-2e/pages/4-4-reaction-yields",
+          "supports": "Limiting reactant, theoretical yield and percent yield",
+          "accessed": "2026-12-06"
+        },
+        {
+          "id": "ST",
+          "title": "4.3 Reaction Stoichiometry - Chemistry 2e | OpenStax",
+          "url": "https://openstax.org/books/chemistry-2e/pages/4-3-reaction-stoichiometry",
+          "supports": "Stoichiometric factors and amount calculations",
+          "accessed": "2026-12-06"
+        },
+        {
+          "id": "PC",
+          "title": "3.2 Determining Empirical and Molecular Formulas - Chemistry 2e | OpenStax",
+          "url": "https://openstax.org/books/chemistry-2e/pages/3-2-determining-empirical-and-molecular-formulas",
+          "supports": "Mass percent, mass to mole ratios, empirical and molecular formulas",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "levels": [
+        {
+          "code": "F",
+          "label": "Foundation",
+          "focus": "Find the limiting supply by counting complete sets.",
+          "data": "Paper model: 2 A + B \u2192 A2B. Start with 10 A tokens and 7 B tokens; keep tokens whole. No other products form.",
+          "questions": [
+            "How many complete groups can each pile support on its own?",
+            "Which pile limits the number of product groups? Give that number.",
+            "After all possible groups are formed, what remains unused?"
+          ],
+          "print_map": {
+            "sheet_id": "U25-F",
+            "student_pdf_page": 13,
+            "key_pdf_page": 13,
+            "per_unit_student_page": 1,
+            "per_unit_key_page": 4,
+            "by_level_page": 5
+          }
+        },
+        {
+          "code": "A",
+          "label": "Apply",
+          "focus": "Separate product capacity from actual recovery.",
+          "data": "Model: N2 + 3 H2 \u2192 2 NH3. A paper ledger starts with 1.0 mol N2 and 2.4 mol H2. Only the written reaction occurs.",
+          "questions": [
+            "Calculate the possible NH3 amount from each supply considered separately.",
+            "Choose the theoretical amount and identify the excess reactant.",
+            "If 1.2 mol pure NH3 is recovered, what percentage of that theoretical amount is recovered?"
+          ],
+          "print_map": {
+            "sheet_id": "U25-A",
+            "student_pdf_page": 14,
+            "key_pdf_page": 14,
+            "per_unit_student_page": 2,
+            "per_unit_key_page": 5,
+            "by_level_page": 5
+          }
+        },
+        {
+          "code": "C",
+          "label": "Challenge",
+          "focus": "Separate purity, theoretical yield and recovery.",
+          "data": "Theory predicts 18 g of pure target. A hypothetical recovered solid weighs 20 g and is 72% target by mass. The remaining material is not target compound.",
+          "questions": [
+            "If all recovered material were mistaken for target, what apparent yield would be reported? Round to one decimal place.",
+            "Correct the measured mass for purity and calculate target yield.",
+            "Does the corrected yield prove that the unrecovered fraction never formed? Give a different explanation consistent with the data."
+          ],
+          "print_map": {
+            "sheet_id": "U25-C",
+            "student_pdf_page": 15,
+            "key_pdf_page": 15,
+            "per_unit_student_page": 3,
+            "per_unit_key_page": 6,
+            "by_level_page": 5
+          }
+        }
+      ],
+      "related_guides": [
+        {
+          "slug": "limiting",
+          "title": "Which pile runs out first?"
+        },
+        {
+          "slug": "yield",
+          "title": "A small yield is not a small percentage until you choose a denominator"
+        }
+      ]
+    },
+    {
+      "number": 26,
+      "code": "U26",
+      "slug": "u26-from-a-flat-sketch-to-a-shape",
+      "title": "From a flat sketch to a shape",
+      "topic": "Lewis structures and molecular geometry",
+      "topic_slug": "lewis-structures",
+      "related_practice_topics": [
+        "lewis-structures",
+        "molecular-geometry"
+      ],
+      "pack_group": "batch2",
+      "a4_unit_pdf": "/worksheets/a4/units/U26-students-and-keys.pdf",
+      "letter_unit_pdf": "/worksheets/us-letter/units/U26-students-and-keys.pdf",
+      "objective": "Close a valence-electron budget in a Lewis sketch and distinguish electron-domain geometry from molecular shape.",
+      "sample_problem": {
+        "prompt": "How many valence electrons are available? Show what each element contributes.",
+        "answer": "8 electrons. Hydrogen contributes twice because two H atoms are present."
+      },
+      "teacher_note": "Have students count both bonding and nonbonding central domains before naming the molecular geometry, and treat multiple bonds as one electron domain.",
+      "sources": [
+        {
+          "id": "LS",
+          "title": "7.3 Lewis Symbols and Structures - Chemistry 2e | OpenStax",
+          "url": "https://openstax.org/books/chemistry-2e/pages/7-3-lewis-symbols-and-structures",
+          "supports": "Valence budgets, bonding pairs, multiple bonds and lone pairs",
+          "accessed": "2026-12-06"
+        },
+        {
+          "id": "VS",
+          "title": "7.6 Molecular Structure and Polarity - Chemistry 2e | OpenStax",
+          "url": "https://openstax.org/books/chemistry-2e/pages/7-6-molecular-structure-and-polarity",
+          "supports": "Electron domains, shape and vector addition of bond dipoles",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "levels": [
+        {
+          "code": "F",
+          "label": "Foundation",
+          "focus": "Keep bonding and nonbonding pairs in one budget.",
+          "data": "Model molecule: H2O. Neutral H contributes one valence electron and O contributes six. Represent a shared pair by a single line.",
+          "questions": [
+            "How many valence electrons are available? Show what each element contributes.",
+            "Draw the two O to H single bonds. How many electrons are not yet placed?",
+            "Why does a flat H to O to H sketch with no lone-pair marks give an incomplete account?"
+          ],
+          "print_map": {
+            "sheet_id": "U26-F",
+            "student_pdf_page": 16,
+            "key_pdf_page": 16,
+            "per_unit_student_page": 1,
+            "per_unit_key_page": 4,
+            "by_level_page": 6
+          }
+        },
+        {
+          "code": "A",
+          "label": "Apply",
+          "focus": "Name a shape only after counting all central domains.",
+          "data": "Compare NH3 and CH4. Use valence contributions N 5, C 4, H 1. Each bond here is a single bond. The simple VSEPR model puts four domains tetrahedrally.",
+          "questions": [
+            "Compare their total valence budgets and the central lone pairs left after bonding.",
+            "Give the molecular shape for each and explain why the equal budgets do not force equal shapes.",
+            "In a methane photograph, two H labels overlap. Is that evidence for fewer domains? Explain."
+          ],
+          "print_map": {
+            "sheet_id": "U26-A",
+            "student_pdf_page": 17,
+            "key_pdf_page": 17,
+            "per_unit_student_page": 2,
+            "per_unit_key_page": 5,
+            "by_level_page": 6
+          }
+        },
+        {
+          "code": "C",
+          "label": "Challenge",
+          "focus": "Choose the correct level of description for a multiple bond.",
+          "data": "Compare O=C=O and water. Carbon brings four valence electrons, oxygen six, hydrogen one. A multiple bond to one neighbour counts as one VSEPR domain.",
+          "questions": [
+            "For CO2, find the budget and the number of electrons used by the two double bonds.",
+            "Contrast the number of shared pairs around carbon in CO2 with the number of bond directions. Predict the molecular shape.",
+            "Both water and CO2 have two terminal atoms. Explain the different shapes without appealing to how the names are printed."
+          ],
+          "print_map": {
+            "sheet_id": "U26-C",
+            "student_pdf_page": 18,
+            "key_pdf_page": 18,
+            "per_unit_student_page": 3,
+            "per_unit_key_page": 6,
+            "by_level_page": 6
+          }
+        }
+      ],
+      "related_guides": [
+        {
+          "slug": "lewis",
+          "title": "Where did the last electron pair go?"
+        },
+        {
+          "slug": "vsepr",
+          "title": "Hide the lone pairs without losing their effect"
+        }
+      ]
+    },
+    {
+      "number": 27,
+      "code": "U27",
+      "slug": "u27-arrows-within-and-attractions-between",
+      "title": "Arrows within and attractions between",
+      "topic": "Bond and molecular polarity and intermolecular forces",
+      "topic_slug": "bond-and-molecular-polarity",
+      "related_practice_topics": [
+        "bond-and-molecular-polarity",
+        "intermolecular-forces"
+      ],
+      "pack_group": "batch2",
+      "a4_unit_pdf": "/worksheets/a4/units/U27-students-and-keys.pdf",
+      "letter_unit_pdf": "/worksheets/us-letter/units/U27-students-and-keys.pdf",
+      "objective": "Combine directional bond dipoles in 3D geometry and link molecular polarity and size to boiling behavior.",
+      "sample_problem": {
+        "prompt": "Mark the partial charge at each end of one HF molecule and justify it.",
+        "answer": "F is partially negative and H partially positive. The electron density is displaced toward F, not completely transferred to make two free ions."
+      },
+      "teacher_note": "Check that learners identify what separates when a molecular liquid boils (intermolecular attractions, not covalent bonds within molecules).",
+      "sources": [
+        {
+          "id": "CB",
+          "title": "7.2 Covalent Bonding - Chemistry 2e | OpenStax",
+          "url": "https://openstax.org/books/chemistry-2e/pages/7-2-covalent-bonding",
+          "supports": "Electronegativity, unequal sharing, partial charges",
+          "accessed": "2026-12-06"
+        },
+        {
+          "id": "VS",
+          "title": "7.6 Molecular Structure and Polarity - Chemistry 2e | OpenStax",
+          "url": "https://openstax.org/books/chemistry-2e/pages/7-6-molecular-structure-and-polarity",
+          "supports": "Electron domains, shape and vector addition of bond dipoles",
+          "accessed": "2026-12-06"
+        },
+        {
+          "id": "IF",
+          "title": "10.1 Intermolecular Forces - Chemistry 2e | OpenStax",
+          "url": "https://openstax.org/books/chemistry-2e/pages/10-1-intermolecular-forces",
+          "supports": "Dispersion, dipole interactions and hydrogen bonding",
+          "accessed": "2026-12-06"
+        },
+        {
+          "id": "VP",
+          "title": "OpenStax Chemistry 2e: 10.3 Phase Transitions",
+          "url": "https://openstax.org/books/chemistry-2e/pages/10-3-phase-transitions",
+          "supports": "Vapor pressure, boiling under specified external pressure and phase changes.",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "levels": [
+        {
+          "code": "F",
+          "label": "Foundation",
+          "focus": "Identify partial charges and specify the two particles involved.",
+          "data": "Consider HF molecules. F attracts the shared bond electrons more strongly than H. Within each molecule the H to F link is covalent. Draw two separate molecules.",
+          "questions": [
+            "Mark the partial charge at each end of one HF molecule and justify it.",
+            "Draw a possible hydrogen-bond contact between the molecules. Name the two ends of that contact.",
+            "Which kind of link remains inside a molecule when molecules separate without reacting?"
+          ],
+          "print_map": {
+            "sheet_id": "U27-F",
+            "student_pdf_page": 19,
+            "key_pdf_page": 19,
+            "per_unit_student_page": 1,
+            "per_unit_key_page": 4,
+            "by_level_page": 7
+          }
+        },
+        {
+          "code": "A",
+          "label": "Apply",
+          "focus": "Add directional contributions instead of counting polar bonds.",
+          "data": "Model bond dipoles in arbitrary units: positive means right, negative means left. Model P: +3 and \u22123. Model Q: +3 and \u22121. These are stipulated arrows, not measured dipole moments.",
+          "questions": [
+            "Find the resultant for P, with a reason for the cancellation.",
+            "Find the resultant and direction for Q. Explain why opposite directions are not sufficient for cancellation.",
+            "Which model captures the cancellation in ideal linear CO2? Why would bending that molecule invalidate the one-axis sum?"
+          ],
+          "print_map": {
+            "sheet_id": "U27-A",
+            "student_pdf_page": 20,
+            "key_pdf_page": 20,
+            "per_unit_student_page": 2,
+            "per_unit_key_page": 5,
+            "by_level_page": 7
+          }
+        },
+        {
+          "code": "C",
+          "label": "Challenge",
+          "focus": "Find what a single force label leaves out.",
+          "data": "Cards: I2 is nonpolar; H2O has polar O to H bonds and lone pairs; Ar is monatomic. Compare bulk samples only at specified external pressure. No measured boiling temperatures are supplied.",
+          "questions": [
+            "Which cards allow dispersion? Name the usual additional attraction between water molecules.",
+            "Someone says water boils when each O to H bond breaks. Draw the before and after particle-level correction.",
+            "Can the mere presence of a permanent dipole rank all three boiling points? Give both a missing comparison and a controlled condition."
+          ],
+          "print_map": {
+            "sheet_id": "U27-C",
+            "student_pdf_page": 21,
+            "key_pdf_page": 21,
+            "per_unit_student_page": 3,
+            "per_unit_key_page": 6,
+            "by_level_page": 7
+          }
+        }
+      ],
+      "related_guides": [
+        {
+          "slug": "dipoles",
+          "title": "When do polar bonds cancel?"
+        },
+        {
+          "slug": "attractions",
+          "title": "What comes apart when a liquid boils?"
+        }
+      ]
+    },
+    {
+      "number": 28,
+      "code": "U28",
+      "slug": "u28-which-structure-fits-the-evidence",
+      "title": "Which structure fits the evidence?",
+      "topic": "Ionic and metallic solids and network and molecular solids",
+      "topic_slug": "ionic-and-metallic-solids",
+      "related_practice_topics": [
+        "ionic-and-metallic-solids",
+        "network-and-molecular-solids"
+      ],
+      "pack_group": "batch2",
+      "a4_unit_pdf": "/worksheets/a4/units/U28-students-and-keys.pdf",
+      "letter_unit_pdf": "/worksheets/us-letter/units/U28-students-and-keys.pdf",
+      "objective": "Match electrical conductivity and melting behavior to mobile charge carriers and bonding networks.",
+      "sample_problem": {
+        "prompt": "For copper, name the particles carrying current and the structural feature that allows it.",
+        "answer": "Delocalized electrons can move through the metal. The copper nuclei do not have to travel down the wire."
+      },
+      "teacher_note": "Prompt learners to name the mobile charge carrier (electrons vs ions) and the phase condition before classifying a solid.",
+      "sources": [
+        {
+          "id": "SS",
+          "title": "10.5 The Solid State of Matter - Chemistry 2e | OpenStax",
+          "url": "https://openstax.org/books/chemistry-2e/pages/10-5-the-solid-state-of-matter",
+          "supports": "Ionic and metallic conduction, molecular and network solids, carbon structures",
+          "accessed": "2026-12-06"
+        },
+        {
+          "id": "IC",
+          "title": "2.6 Ionic and Molecular Compounds - Chemistry 2e | OpenStax",
+          "url": "https://openstax.org/books/chemistry-2e/pages/2-6-molecular-and-ionic-compounds",
+          "supports": "Formula units, monatomic and polyatomic ions, charge balance",
+          "accessed": "2026-12-06"
+        },
+        {
+          "id": "CF",
+          "title": "2.4 Chemical Formulas - Chemistry 2e | OpenStax",
+          "url": "https://openstax.org/books/chemistry-2e/pages/2-4-chemical-formulas",
+          "supports": "Subscripts, molecular and empirical formulas, representations",
+          "accessed": "2026-12-06"
+        },
+        {
+          "id": "IF",
+          "title": "10.1 Intermolecular Forces - Chemistry 2e | OpenStax",
+          "url": "https://openstax.org/books/chemistry-2e/pages/10-1-intermolecular-forces",
+          "supports": "Dispersion, dipole interactions and hydrogen bonding",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "levels": [
+        {
+          "code": "F",
+          "label": "Foundation",
+          "focus": "Choose a carrier before explaining conduction.",
+          "data": "Paper observation cards: copper conducts as a solid. Dry crystalline NaCl is a poor conductor, but molten NaCl conducts. Use the ordinary introductory bulk models.",
+          "questions": [
+            "For copper, name the particles carrying current and the structural feature that allows it.",
+            "Why do fixed charged ions not give the solid salt the same conduction mechanism as copper?",
+            "Explain the change on melting NaCl without changing either element's identity."
+          ],
+          "print_map": {
+            "sheet_id": "U28-F",
+            "student_pdf_page": 22,
+            "key_pdf_page": 22,
+            "per_unit_student_page": 1,
+            "per_unit_key_page": 4,
+            "by_level_page": 8
+          }
+        },
+        {
+          "code": "A",
+          "label": "Apply",
+          "focus": "Separate lattice order from the kind of bonding.",
+          "data": "Three model cards: M is malleable and conducts as a solid; N conducts as a melt but poorly as a crystal; P is a solid of discrete nonpolar molecules. Treat these as ideal class models, not unknown substances to identify uniquely.",
+          "questions": [
+            "Assign a likely structure class to M and N. Cite one discriminating observation for each.",
+            "For P, mark one strong connection and one weaker contact in a sketch of two iodine molecules.",
+            "Does repeating order prove N is an ionic crystal? Give a counterexample to that reasoning."
+          ],
+          "print_map": {
+            "sheet_id": "U28-A",
+            "student_pdf_page": 23,
+            "key_pdf_page": 23,
+            "per_unit_student_page": 2,
+            "per_unit_key_page": 5,
+            "by_level_page": 8
+          }
+        },
+        {
+          "code": "C",
+          "label": "Challenge",
+          "focus": "Audit the boundary of a structural drawing.",
+          "data": "Carbon cards: diamond has a covalent network with four neighbours per atom; graphite has bonded sheets with three neighbours per atom. For arithmetic use an ideal periodic patch with 24 sites in each model, no edges and no defects.",
+          "questions": [
+            "Count distinct nearest-neighbour bonds in the diamond model patch. Why divide the neighbour count by two?",
+            "Repeat the count for in-sheet bonds of graphite and note an interaction excluded from the result.",
+            "Why might the same simple count fail on a small cut-out paper patch? Give one physical property the model can explain qualitatively."
+          ],
+          "print_map": {
+            "sheet_id": "U28-C",
+            "student_pdf_page": 24,
+            "key_pdf_page": 24,
+            "per_unit_student_page": 3,
+            "per_unit_key_page": 6,
+            "by_level_page": 8
+          }
+        }
+      ],
+      "related_guides": [
+        {
+          "slug": "solids",
+          "title": "Follow the charge through a solid"
+        },
+        {
+          "slug": "networks",
+          "title": "One carbon label, two very different solids"
+        }
+      ]
+    },
+    {
+      "number": 29,
+      "code": "U29",
+      "slug": "u29-balance-the-electron-account",
+      "title": "Balance the electron account",
+      "topic": "Oxidation states and half-reaction accounting",
+      "topic_slug": "oxidation-states",
+      "related_practice_topics": [
+        "oxidation-states",
+        "half-reaction-accounting"
+      ],
+      "pack_group": "batch2",
+      "a4_unit_pdf": "/worksheets/a4/units/U29-students-and-keys.pdf",
+      "letter_unit_pdf": "/worksheets/us-letter/units/U29-students-and-keys.pdf",
+      "objective": "Assign oxidation states without confusing them with ionic charges, then balance atoms and electrons across half-reactions.",
+      "sample_problem": {
+        "prompt": "Give the change in oxidation state for zinc and identify oxidation or reduction.",
+        "answer": "Zinc rises from zero to +2, a change of +2. It is oxidized."
+      },
+      "teacher_note": "Check both atom conservation and total charge balance on each half-reaction before combining them to cancel electrons.",
+      "sources": [
+        {
+          "id": "RX",
+          "title": "4.2 Classifying Chemical Reactions - Chemistry 2e | OpenStax",
+          "url": "https://openstax.org/books/chemistry-2e/pages/4-2-classifying-chemical-reactions",
+          "supports": "Oxidation states, reduction and oxidation, transfer and conservation",
+          "accessed": "2026-12-06"
+        },
+        {
+          "id": "HR",
+          "title": "17.1 Review of Redox Chemistry - Chemistry 2e | OpenStax",
+          "url": "https://openstax.org/books/chemistry-2e/pages/17-1-review-of-redox-chemistry",
+          "supports": "Balanced half-reactions and electron cancellation",
+          "accessed": "2026-12-06"
+        },
+        {
+          "id": "BE",
+          "title": "4.1 Writing and Balancing Chemical Equations - Chemistry 2e | OpenStax",
+          "url": "https://openstax.org/books/chemistry-2e/pages/4-1-writing-and-balancing-chemical-equations",
+          "supports": "Coefficients, atom conservation and interpretation of equations",
+          "accessed": "2026-12-06"
+        },
+        {
+          "id": "ST",
+          "title": "4.3 Reaction Stoichiometry - Chemistry 2e | OpenStax",
+          "url": "https://openstax.org/books/chemistry-2e/pages/4-3-reaction-stoichiometry",
+          "supports": "Stoichiometric factors and amount calculations",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "levels": [
+        {
+          "code": "F",
+          "label": "Foundation",
+          "focus": "Track one element through an oxidation-state change.",
+          "data": "Paper equation: Zn + Cu2+ \u2192 Zn2+ + Cu. An uncombined element has oxidation state zero. A monatomic ion's oxidation state equals its charge.",
+          "questions": [
+            "Give the change in oxidation state for zinc and identify oxidation or reduction.",
+            "Give the change for copper and identify its role in the reaction.",
+            "Write the two half-equations and show why no electron should remain in the net equation."
+          ],
+          "print_map": {
+            "sheet_id": "U29-F",
+            "student_pdf_page": 25,
+            "key_pdf_page": 25,
+            "per_unit_student_page": 1,
+            "per_unit_key_page": 4,
+            "by_level_page": 9
+          }
+        },
+        {
+          "code": "A",
+          "label": "Apply",
+          "focus": "Distinguish an ion's total charge from assignments to its atoms.",
+          "data": "For sulfate SO4^2\u2212 and sulfite SO3^2\u2212, use \u22122 per oxygen. In each ion the sum of oxidation states equals the charge on the whole ion.",
+          "questions": [
+            "Find sulfur's assigned oxidation state in sulfate.",
+            "Find sulfur's assigned state in sulfite and compare it with sulfate.",
+            "Does the difference alone give a complete balanced reaction between the two ions? Explain."
+          ],
+          "print_map": {
+            "sheet_id": "U29-A",
+            "student_pdf_page": 26,
+            "key_pdf_page": 26,
+            "per_unit_student_page": 2,
+            "per_unit_key_page": 5,
+            "by_level_page": 9
+          }
+        },
+        {
+          "code": "C",
+          "label": "Challenge",
+          "focus": "Combine electron ledgers without rounding any reaction coefficient.",
+          "data": "Use Al \u2192 Al3+ + 3 e\u2212 and Ag+ + e\u2212 \u2192 Ag. This is symbolic accounting, not a request to carry out a reaction. Use only the written species.",
+          "questions": [
+            "Construct the smallest net equation. State how many reduction steps accompany one oxidation step.",
+            "For 0.40 mol Al consumed, find the transferred electron amount and amount of Ag formed.",
+            "A partner keeps 3 e\u2212 on the product side of the net equation. Use total charge to diagnose the error."
+          ],
+          "print_map": {
+            "sheet_id": "U29-C",
+            "student_pdf_page": 27,
+            "key_pdf_page": 27,
+            "per_unit_student_page": 3,
+            "per_unit_key_page": 6,
+            "by_level_page": 9
+          }
+        }
+      ],
+      "related_guides": [
+        {
+          "slug": "oxidation",
+          "title": "An oxidation number is an accounting choice"
+        },
+        {
+          "slug": "half-reactions",
+          "title": "Make electrons cancel on paper"
+        }
+      ]
+    },
+    {
+      "number": 30,
+      "code": "U30",
+      "slug": "u30-two-spectra-two-questions",
+      "title": "Two spectra, two questions",
+      "topic": "Atomic line spectra and isotope mass spectra",
+      "topic_slug": "atomic-line-spectra",
+      "related_practice_topics": [
+        "atomic-line-spectra",
+        "isotope-mass-spectra"
+      ],
+      "pack_group": "batch2",
+      "a4_unit_pdf": "/worksheets/a4/units/U30-students-and-keys.pdf",
+      "letter_unit_pdf": "/worksheets/us-letter/units/U30-students-and-keys.pdf",
+      "objective": "Read optical transition axes and convert relative ion signals in a mass spectrum into fractional abundances and averages.",
+      "sample_problem": {
+        "prompt": "Which record could directly compare photon energies? Identify the more energetic line without using its brightness.",
+        "answer": "L. The shorter wavelength, 410 nm, corresponds to the higher photon energy in vacuum. Stick height is not the energy of one photon."
+      },
+      "teacher_note": "Remind students to check axis labels and ion charge state first, and note where equal detector response is an explicit classroom assumption.",
+      "sources": [
+        {
+          "id": "EM",
+          "title": "6.1 Electromagnetic Energy - Chemistry 2e | OpenStax",
+          "url": "https://openstax.org/books/chemistry-2e/pages/6-1-electromagnetic-energy",
+          "supports": "Line spectra, photon energy, frequency and wavelength",
+          "accessed": "2026-12-06"
+        },
+        {
+          "id": "BO",
+          "title": "6.2 The Bohr Model - Chemistry 2e | OpenStax",
+          "url": "https://openstax.org/books/chemistry-2e/pages/6-2-the-bohr-model",
+          "supports": "Energy levels, emission and absorption, hydrogen model limitations",
+          "accessed": "2026-12-06"
+        },
+        {
+          "id": "IS",
+          "title": "2.3 Atomic Structure and Symbolism - Chemistry 2e | OpenStax",
+          "url": "https://openstax.org/books/chemistry-2e/pages/2-3-atomic-structure-and-symbolism",
+          "supports": "Isotopes, mass spectra, intensities and weighted averages",
+          "accessed": "2026-12-06"
+        },
+        {
+          "id": "MS",
+          "title": "Royal Society of Chemistry: Introduction to Mass Spectrometry",
+          "url": "https://edu.rsc.org/download?ac=12914",
+          "supports": "Ion charge, nominal peak assignments and relative intensities.",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "levels": [
+        {
+          "code": "F",
+          "label": "Foundation",
+          "focus": "Read axes before assigning a peak.",
+          "data": "Two invented records. L: light intensity versus wavelength; lines at 410 and 620 nm. M: ion signal versus m/z; peaks at 20 and 22. These are model labels, not real element measurements.",
+          "questions": [
+            "Which record could directly compare photon energies? Identify the more energetic line without using its brightness.",
+            "Which record could represent isotope ions? What must be known before reading m/z as nominal atomic mass?",
+            "Does the taller stick in either record necessarily identify a heavier atom? Refer to both axes."
+          ],
+          "print_map": {
+            "sheet_id": "U30-F",
+            "student_pdf_page": 28,
+            "key_pdf_page": 28,
+            "per_unit_student_page": 1,
+            "per_unit_key_page": 4,
+            "by_level_page": 10
+          }
+        },
+        {
+          "code": "A",
+          "label": "Apply",
+          "focus": "Convert relative ion signals to fractions before averaging.",
+          "data": "Hypothetical element X has only two atomic ions in this model, both singly charged. Nominal masses: 40 and 44 u. Equal response; intensities 60 and 20 on a shared scale. Use nominal masses only.",
+          "questions": [
+            "Calculate the percentage of ions in the heavier peak.",
+            "Calculate the model mean and show the units.",
+            "What happens to the mass estimate if both intensities double? Show it."
+          ],
+          "print_map": {
+            "sheet_id": "U30-A",
+            "student_pdf_page": 29,
+            "key_pdf_page": 29,
+            "per_unit_student_page": 2,
+            "per_unit_key_page": 5,
+            "by_level_page": 10
+          }
+        },
+        {
+          "code": "C",
+          "label": "Challenge",
+          "focus": "Test whether a peak assignment is unique.",
+          "data": "Model optical levels: 0, 2 and 7 energy units, with all downward transitions allowed. Separately, an ion detector reports a single peak at m/z 18. These records are not assumed to come from the same substance.",
+          "questions": [
+            "List distinct positive single-photon energy gaps for the optical model.",
+            "Give two distinct positive-ion nominal mass and charge-number pairs consistent with m/z 18.",
+            "Would a match to one optical gap remove the charge ambiguity in the ion record? State what evidence is missing."
+          ],
+          "print_map": {
+            "sheet_id": "U30-C",
+            "student_pdf_page": 30,
+            "key_pdf_page": 30,
+            "per_unit_student_page": 3,
+            "per_unit_key_page": 6,
+            "by_level_page": 10
+          }
+        }
+      ],
+      "related_guides": [
+        {
+          "slug": "light",
+          "title": "Read a line spectrum without guessing a colour"
+        },
+        {
+          "slug": "mass-peaks",
+          "title": "Which isotope makes this peak?"
+        }
+      ]
     }
   ]
 }

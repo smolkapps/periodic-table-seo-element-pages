@@ -2,12 +2,14 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import { absUrl } from "../../config";
-import { STUDY_GUIDES } from "../../lib/guides";
+import { STUDY_GUIDES, guideBatch } from "../../lib/guides";
 import { breadcrumbList } from "../../lib/breadcrumbs";
 
+const batch1Guides = STUDY_GUIDES.filter((g) => guideBatch(g) === 1);
+const batch2Guides = STUDY_GUIDES.filter((g) => guideBatch(g) === 2);
+
 const title = "Chemistry Study & Teaching Guides";
-const description =
-  "Twelve source-cited chemistry guides covering periodic table structure, electron configurations, periodic trends, ions, isotopes, and classroom review.";
+const description = `${STUDY_GUIDES.length} source-cited chemistry guides covering periodic table structure, electron configurations, trends, formulas, stoichiometry, bonding, solids, redox, and spectra.`;
 const canonical = absUrl("guides/");
 
 const collectionLd = {
@@ -42,40 +44,77 @@ const breadcrumbs = breadcrumbList([
     <div class="hero-copy">
       <h1>{title}</h1>
       <p>
-        Worked chemistry explanations and classroom activities for students and
-        teachers. Each guide links directly to a matching element profile and a
-        printable A4 / US Letter worksheet unit.
+        {STUDY_GUIDES.length} worked chemistry explanations and classroom activities
+        for students and teachers. Each guide links directly to matching element
+        profiles and a printable A4 / US Letter worksheet unit.
       </p>
       <div class="study-actions">
-        <a class="icon-btn" href="/oxygen-and-sulfur/">Oxygen &amp; Sulfur group comparison</a>
+        <a class="icon-btn study-primary" href="#batch-2-guides">Batch 2: Formulas, Reactions &amp; Structure (13–32)</a>
+        <a class="icon-btn" href="#batch-1-guides">Batch 1: Periodic Table Foundations (01–12)</a>
+        <a class="icon-btn" href="/learn/batch-2/">Batch 2 lesson sequence</a>
         <a class="icon-btn" href="/worksheets/">Printable worksheets</a>
         <a class="icon-btn" href="/practice/">Practice quizzes</a>
       </div>
     </div>
 
-    <div class="practice-grid">
-      {
-        STUDY_GUIDES.map((guide, idx) => (
-          <article class="info-card">
-            <div class="sample-head">
-              <span class="tag-pill">Guide {String(idx + 1).padStart(2, "0")}</span>
-              <span class="sample-id">Paired with {guide.related_worksheet_code}</span>
-            </div>
-            <h2>
-              <a href={`/guides/${guide.slug}/`}>{guide.title}</a>
-            </h2>
-            <p class="card-meta">{guide.description}</p>
-            <div class="card-actions">
-              <a class="icon-btn" href={`/guides/${guide.slug}/`}>
-                Read guide →
-              </a>
-              <a class="icon-btn" href={`/worksheets/${guide.related_worksheet_slug}/`}>
-                Worksheet {guide.related_worksheet_code}
-              </a>
-            </div>
-          </article>
-        ))
-      }
-    </div>
+    <section id="batch-1-guides" class="practice-section" aria-labelledby="b1-guides-heading">
+      <h2 id="b1-guides-heading">Batch 1: Periodic table &amp; atomic foundations (Guides 01–12)</h2>
+      <div class="practice-grid">
+        {
+          batch1Guides.map((guide, idx) => (
+            <article class="info-card">
+              <div class="sample-head">
+                <span class="tag-pill">Guide {String(idx + 1).padStart(2, "0")}</span>
+                <span class="sample-id">Paired with {guide.related_worksheet_code}</span>
+              </div>
+              <h3>
+                <a href={`/guides/${guide.slug}/`}>{guide.title}</a>
+              </h3>
+              <p class="card-meta">{guide.description}</p>
+              <div class="card-actions">
+                <a class="icon-btn" href={`/guides/${guide.slug}/`}>
+                  Read guide →
+                </a>
+                <a class="icon-btn" href={`/worksheets/${guide.related_worksheet_slug}/`}>
+                  Worksheet {guide.related_worksheet_code}
+                </a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section id="batch-2-guides" class="practice-section" aria-labelledby="b2-guides-heading">
+      <h2 id="b2-guides-heading">Batch 2: Formulas, stoichiometry, structure &amp; spectra (Guides 13–32)</h2>
+      <p class="note-muted">
+        Twenty guides paired two per worksheet across <a href="/learn/batch-2/">U21 to U30</a>,
+        building on the first-wave periodic table foundations.
+      </p>
+      <div class="practice-grid">
+        {
+          batch2Guides.map((guide, idx) => (
+            <article class="info-card">
+              <div class="sample-head">
+                <span class="tag-pill">Guide {String(batch1Guides.length + idx + 1).padStart(2, "0")}</span>
+                <span class="sample-id">Paired with {guide.related_worksheet_code}</span>
+              </div>
+              <h3>
+                <a href={`/guides/${guide.slug}/`}>{guide.title}</a>
+              </h3>
+              <p class="card-meta">{guide.description}</p>
+              <div class="card-actions">
+                <a class="icon-btn" href={`/guides/${guide.slug}/`}>
+                  Read guide →
+                </a>
+                <a class="icon-btn" href={`/worksheets/${guide.related_worksheet_slug}/`}>
+                  Worksheet {guide.related_worksheet_code}
+                </a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </section>
   </div>
 </BaseLayout>

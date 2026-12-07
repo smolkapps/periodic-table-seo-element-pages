@@ -31,6 +31,8 @@ export interface WorksheetUnit {
   title: string;
   topic: string;
   topic_slug: string;
+  related_practice_topics?: string[];
+  pack_group?: "batch1" | "batch2";
   a4_unit_pdf: string;
   letter_unit_pdf: string;
   objective?: string;
@@ -67,34 +69,96 @@ export const WORKSHEET_TOPICS: readonly { slug: string; label: string; units: Wo
   return [...map.values()];
 })();
 
-export const MASTER_WORKSHEET_PACKS = [
+export interface MasterWorksheetPack {
+  id: "a4" | "us-letter";
+  label: string;
+  batchLabel: string;
+  pageCount: number;
+  studentsPdf: string;
+  keysPdf: string;
+  completePdf: string;
+  teacherGuidePdf?: string;
+  byLevel: readonly {
+    level: string;
+    students: string;
+    keys: string;
+    pages: number;
+  }[];
+}
+
+export const MASTER_WORKSHEET_PACKS: readonly MasterWorksheetPack[] = [
   {
     id: "a4",
     label: "A4 (210 × 297 mm)",
+    batchLabel: "Batch 1 (U01–U20)",
+    pageCount: 60,
     studentsPdf: "/worksheets/a4/students.pdf",
     keysPdf: "/worksheets/a4/keys.pdf",
     completePdf: "/worksheets/a4/complete-students-then-keys.pdf",
     teacherGuidePdf: "/worksheets/a4/teacher-guide.pdf",
     byLevel: [
-      { level: "Foundation", students: "/worksheets/a4/by-level/Foundation-students.pdf", keys: "/worksheets/a4/by-level/Foundation-keys.pdf" },
-      { level: "Apply", students: "/worksheets/a4/by-level/Apply-students.pdf", keys: "/worksheets/a4/by-level/Apply-keys.pdf" },
-      { level: "Challenge", students: "/worksheets/a4/by-level/Challenge-students.pdf", keys: "/worksheets/a4/by-level/Challenge-keys.pdf" },
+      { level: "Foundation", students: "/worksheets/a4/by-level/Foundation-students.pdf", keys: "/worksheets/a4/by-level/Foundation-keys.pdf", pages: 20 },
+      { level: "Apply", students: "/worksheets/a4/by-level/Apply-students.pdf", keys: "/worksheets/a4/by-level/Apply-keys.pdf", pages: 20 },
+      { level: "Challenge", students: "/worksheets/a4/by-level/Challenge-students.pdf", keys: "/worksheets/a4/by-level/Challenge-keys.pdf", pages: 20 },
     ],
   },
   {
     id: "us-letter",
     label: "US Letter (8.5 × 11 in)",
+    batchLabel: "Batch 1 (U01–U20)",
+    pageCount: 60,
     studentsPdf: "/worksheets/us-letter/students.pdf",
     keysPdf: "/worksheets/us-letter/keys.pdf",
     completePdf: "/worksheets/us-letter/complete-students-then-keys.pdf",
     teacherGuidePdf: "/worksheets/us-letter/teacher-guide.pdf",
     byLevel: [
-      { level: "Foundation", students: "/worksheets/us-letter/by-level/Foundation-students.pdf", keys: "/worksheets/us-letter/by-level/Foundation-keys.pdf" },
-      { level: "Apply", students: "/worksheets/us-letter/by-level/Apply-students.pdf", keys: "/worksheets/us-letter/by-level/Apply-keys.pdf" },
-      { level: "Challenge", students: "/worksheets/us-letter/by-level/Challenge-students.pdf", keys: "/worksheets/us-letter/by-level/Challenge-keys.pdf" },
+      { level: "Foundation", students: "/worksheets/us-letter/by-level/Foundation-students.pdf", keys: "/worksheets/us-letter/by-level/Foundation-keys.pdf", pages: 20 },
+      { level: "Apply", students: "/worksheets/us-letter/by-level/Apply-students.pdf", keys: "/worksheets/us-letter/by-level/Apply-keys.pdf", pages: 20 },
+      { level: "Challenge", students: "/worksheets/us-letter/by-level/Challenge-students.pdf", keys: "/worksheets/us-letter/by-level/Challenge-keys.pdf", pages: 20 },
     ],
   },
-] as const;
+];
+
+export const BATCH2_MASTER_WORKSHEET_PACKS: readonly MasterWorksheetPack[] = [
+  {
+    id: "a4",
+    label: "A4 (210 × 297 mm)",
+    batchLabel: "Batch 2 (U21–U30)",
+    pageCount: 30,
+    studentsPdf: "/worksheets/a4/batch2-students.pdf",
+    keysPdf: "/worksheets/a4/batch2-keys.pdf",
+    completePdf: "/worksheets/a4/batch2-complete-students-then-keys.pdf",
+    byLevel: [
+      { level: "Foundation", students: "/worksheets/a4/by-level/batch2-Foundation-students.pdf", keys: "/worksheets/a4/by-level/batch2-Foundation-keys.pdf", pages: 10 },
+      { level: "Apply", students: "/worksheets/a4/by-level/batch2-Apply-students.pdf", keys: "/worksheets/a4/by-level/batch2-Apply-keys.pdf", pages: 10 },
+      { level: "Challenge", students: "/worksheets/a4/by-level/batch2-Challenge-students.pdf", keys: "/worksheets/a4/by-level/batch2-Challenge-keys.pdf", pages: 10 },
+    ],
+  },
+  {
+    id: "us-letter",
+    label: "US Letter (8.5 × 11 in)",
+    batchLabel: "Batch 2 (U21–U30)",
+    pageCount: 30,
+    studentsPdf: "/worksheets/us-letter/batch2-students.pdf",
+    keysPdf: "/worksheets/us-letter/batch2-keys.pdf",
+    completePdf: "/worksheets/us-letter/batch2-complete-students-then-keys.pdf",
+    byLevel: [
+      { level: "Foundation", students: "/worksheets/us-letter/by-level/batch2-Foundation-students.pdf", keys: "/worksheets/us-letter/by-level/batch2-Foundation-keys.pdf", pages: 10 },
+      { level: "Apply", students: "/worksheets/us-letter/by-level/batch2-Apply-students.pdf", keys: "/worksheets/us-letter/by-level/batch2-Apply-keys.pdf", pages: 10 },
+      { level: "Challenge", students: "/worksheets/us-letter/by-level/batch2-Challenge-students.pdf", keys: "/worksheets/us-letter/by-level/batch2-Challenge-keys.pdf", pages: 10 },
+    ],
+  },
+];
+
+export function masterPacksForUnit(unitNumber: number): {
+  a4: MasterWorksheetPack;
+  letter: MasterWorksheetPack;
+  isBatch2: boolean;
+} {
+  const isBatch2 = unitNumber >= 21;
+  const packs = isBatch2 ? BATCH2_MASTER_WORKSHEET_PACKS : MASTER_WORKSHEET_PACKS;
+  return { a4: packs[0]!, letter: packs[1]!, isBatch2 };
+}
 
 export function getWorksheetBySlug(slug: string): WorksheetUnit | undefined {
   return WORKSHEET_UNITS.find((u) => u.slug === slug);
@@ -104,4 +168,11 @@ export function getWorksheetBySlug(slug: string): WorksheetUnit | undefined {
 export function practiceTopicIdForWorksheet(topicSlug: string): string {
   if (topicSlug === "ions") return "ions";
   return topicSlug;
+}
+
+export function practiceTopicsForWorksheet(unit: WorksheetUnit): string[] {
+  if (unit.related_practice_topics && unit.related_practice_topics.length > 0) {
+    return unit.related_practice_topics;
+  }
+  return [practiceTopicIdForWorksheet(unit.topic_slug)];
 }

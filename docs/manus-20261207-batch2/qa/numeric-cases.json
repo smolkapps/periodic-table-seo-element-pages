@@ -1,0 +1,1823 @@
+[
+  {
+    "location": "U21-F.1",
+    "printed": "2",
+    "expression": "1+1"
+  },
+  {
+    "location": "U21-F.2",
+    "printed": "0",
+    "expression": "2+2*(-1)"
+  },
+  {
+    "location": "U21-F.3",
+    "printed": "1",
+    "expression": "1"
+  },
+  {
+    "location": "U21-F.3",
+    "printed": "2",
+    "expression": "1*2"
+  },
+  {
+    "location": "U21-F.3",
+    "printed": "2",
+    "expression": "1*2"
+  },
+  {
+    "location": "U21-A.1",
+    "printed": "6",
+    "expression": "2*3"
+  },
+  {
+    "location": "U21-A.1",
+    "printed": "6",
+    "expression": "3*2"
+  },
+  {
+    "location": "U21-A.3",
+    "printed": "18",
+    "expression": "3*2*3"
+  },
+  {
+    "location": "U21-C.1",
+    "printed": "0",
+    "expression": "2*3-3*2"
+  },
+  {
+    "location": "U21-C.2",
+    "printed": "24",
+    "expression": "16*3/2"
+  },
+  {
+    "location": "U22-F.1",
+    "printed": "0.50",
+    "expression": "12/24"
+  },
+  {
+    "location": "U22-F.2",
+    "printed": "8",
+    "expression": "0.25*32"
+  },
+  {
+    "location": "U22-A.1",
+    "printed": "0.25",
+    "expression": "11/44"
+  },
+  {
+    "location": "U22-A.2",
+    "printed": "0.50",
+    "expression": "11/44*2"
+  },
+  {
+    "location": "U22-A.3",
+    "printed": "3.01",
+    "expression": "11/44*2*6.02"
+  },
+  {
+    "location": "U22-C.1",
+    "printed": "0.50",
+    "expression": "16/32"
+  },
+  {
+    "location": "U22-C.1",
+    "printed": "0.50",
+    "expression": "22/44"
+  },
+  {
+    "location": "U22-C.2",
+    "printed": "1.00",
+    "expression": "16/32*2"
+  },
+  {
+    "location": "U22-C.2",
+    "printed": "1.50",
+    "expression": "22/44*3"
+  },
+  {
+    "location": "U23-F.1",
+    "printed": "16",
+    "expression": "4+12"
+  },
+  {
+    "location": "U23-F.2",
+    "printed": "25",
+    "expression": "4/(4+12)*100"
+  },
+  {
+    "location": "U23-A.1",
+    "printed": "0.50",
+    "expression": "6/12"
+  },
+  {
+    "location": "U23-A.1",
+    "printed": "1.00",
+    "expression": "1/1"
+  },
+  {
+    "location": "U23-A.1",
+    "printed": "0.50",
+    "expression": "8/16"
+  },
+  {
+    "location": "U23-A.2",
+    "printed": "1",
+    "expression": "(6/12)/(8/16)"
+  },
+  {
+    "location": "U23-A.2",
+    "printed": "2",
+    "expression": "(1/1)/(8/16)"
+  },
+  {
+    "location": "U23-A.2",
+    "printed": "1",
+    "expression": "(8/16)/(8/16)"
+  },
+  {
+    "location": "U23-C.1",
+    "printed": "30",
+    "expression": "12+2*1+16"
+  },
+  {
+    "location": "U23-C.2",
+    "printed": "3",
+    "expression": "90/(12+2+16)"
+  },
+  {
+    "location": "U23-C.3",
+    "printed": "40",
+    "expression": "12/30*100"
+  },
+  {
+    "location": "U23-C.3",
+    "printed": "40",
+    "expression": "36/90*100"
+  },
+  {
+    "location": "U24-F.1",
+    "printed": "2",
+    "expression": "2*1"
+  },
+  {
+    "location": "U24-F.1",
+    "printed": "1",
+    "expression": "1*1"
+  },
+  {
+    "location": "U24-F.2",
+    "printed": "2",
+    "expression": "2*1"
+  },
+  {
+    "location": "U24-F.2",
+    "printed": "1",
+    "expression": "2/2"
+  },
+  {
+    "location": "U24-F.2",
+    "printed": "2",
+    "expression": "2*1"
+  },
+  {
+    "location": "U24-A.1",
+    "printed": "0.25",
+    "expression": "25/100"
+  },
+  {
+    "location": "U24-A.1",
+    "printed": "0.25",
+    "expression": "25/100*1/1"
+  },
+  {
+    "location": "U24-A.2",
+    "printed": "11",
+    "expression": "25/100*44"
+  },
+  {
+    "location": "U24-A.3",
+    "printed": "14",
+    "expression": "25/100*56"
+  },
+  {
+    "location": "U24-A.3",
+    "printed": "25",
+    "expression": "25/100*(56+44)"
+  },
+  {
+    "location": "U24-C.1",
+    "printed": "0.80",
+    "expression": "0.60*4/3"
+  },
+  {
+    "location": "U24-C.2",
+    "printed": "40.8",
+    "expression": "0.60*2/3*102"
+  },
+  {
+    "location": "U24-C.3",
+    "printed": "108",
+    "expression": "4*27"
+  },
+  {
+    "location": "U24-C.3",
+    "printed": "96",
+    "expression": "3*32"
+  },
+  {
+    "location": "U25-F.1",
+    "printed": "5",
+    "expression": "10/2"
+  },
+  {
+    "location": "U25-F.1",
+    "printed": "7",
+    "expression": "7/1"
+  },
+  {
+    "location": "U25-F.2",
+    "printed": "5",
+    "expression": "min(10//2,7)"
+  },
+  {
+    "location": "U25-F.3",
+    "printed": "2",
+    "expression": "7-min(10//2,7)"
+  },
+  {
+    "location": "U25-F.3",
+    "printed": "0",
+    "expression": "10-2*min(10//2,7)"
+  },
+  {
+    "location": "U25-A.1",
+    "printed": "2.0",
+    "expression": "1*2"
+  },
+  {
+    "location": "U25-A.1",
+    "printed": "1.6",
+    "expression": "2.4*2/3"
+  },
+  {
+    "location": "U25-A.2",
+    "printed": "1.6",
+    "expression": "min(1*2,2.4*2/3)"
+  },
+  {
+    "location": "U25-A.3",
+    "printed": "75",
+    "expression": "1.2/(2.4*2/3)*100"
+  },
+  {
+    "location": "U25-C.1",
+    "printed": "111.1",
+    "expression": "round(20/18*100,1)"
+  },
+  {
+    "location": "U25-C.2",
+    "printed": "14.4",
+    "expression": "20*0.72"
+  },
+  {
+    "location": "U25-C.2",
+    "printed": "80",
+    "expression": "20*0.72/18*100"
+  },
+  {
+    "location": "U26-F.1",
+    "printed": "8",
+    "expression": "2*1+6"
+  },
+  {
+    "location": "U26-F.2",
+    "printed": "4",
+    "expression": "(2*1+6)-2*2"
+  },
+  {
+    "location": "U26-F.2",
+    "printed": "2",
+    "expression": "((2*1+6)-2*2)/2"
+  },
+  {
+    "location": "U26-A.1",
+    "printed": "8",
+    "expression": "5+3"
+  },
+  {
+    "location": "U26-A.1",
+    "printed": "1",
+    "expression": "(5+3-3*2)/2"
+  },
+  {
+    "location": "U26-A.1",
+    "printed": "8",
+    "expression": "4+4"
+  },
+  {
+    "location": "U26-A.1",
+    "printed": "0",
+    "expression": "(4+4-4*2)/2"
+  },
+  {
+    "location": "U26-C.1",
+    "printed": "16",
+    "expression": "4+2*6"
+  },
+  {
+    "location": "U26-C.1",
+    "printed": "8",
+    "expression": "2*2*2"
+  },
+  {
+    "location": "U26-C.2",
+    "printed": "4",
+    "expression": "2*2"
+  },
+  {
+    "location": "U26-C.2",
+    "printed": "2",
+    "expression": "1+1"
+  },
+  {
+    "location": "U27-A.1",
+    "printed": "0",
+    "expression": "3-3"
+  },
+  {
+    "location": "U27-A.2",
+    "printed": "2",
+    "expression": "3-1"
+  },
+  {
+    "location": "U28-C.1",
+    "printed": "48",
+    "expression": "24*4/2"
+  },
+  {
+    "location": "U28-C.2",
+    "printed": "36",
+    "expression": "24*3/2"
+  },
+  {
+    "location": "U29-F.1",
+    "printed": "2",
+    "expression": "2-0"
+  },
+  {
+    "location": "U29-F.2",
+    "printed": "2",
+    "expression": "2-0"
+  },
+  {
+    "location": "U29-F.3",
+    "printed": "0",
+    "expression": "2-2"
+  },
+  {
+    "location": "U29-A.1",
+    "printed": "6",
+    "expression": "-2-4*(-2)"
+  },
+  {
+    "location": "U29-A.2",
+    "printed": "4",
+    "expression": "-2-3*(-2)"
+  },
+  {
+    "location": "U29-A.2",
+    "printed": "2",
+    "expression": "6-4"
+  },
+  {
+    "location": "U29-C.1",
+    "printed": "3",
+    "expression": "3//1"
+  },
+  {
+    "location": "U29-C.2",
+    "printed": "1.20",
+    "expression": "0.40*3"
+  },
+  {
+    "location": "U29-C.2",
+    "printed": "1.20",
+    "expression": "0.40*3/1"
+  },
+  {
+    "location": "U29-C.3",
+    "printed": "3",
+    "expression": "3*1"
+  },
+  {
+    "location": "U29-C.3",
+    "printed": "0",
+    "expression": "3-3"
+  },
+  {
+    "location": "U30-F.1",
+    "printed": "410",
+    "expression": "min(410,620)"
+  },
+  {
+    "location": "U30-A.1",
+    "printed": "25",
+    "expression": "20/(60+20)*100"
+  },
+  {
+    "location": "U30-A.2",
+    "printed": "41",
+    "expression": "(40*60+44*20)/(60+20)"
+  },
+  {
+    "location": "U30-A.3",
+    "printed": "41",
+    "expression": "(40*120+44*40)/(120+40)"
+  },
+  {
+    "location": "U30-C.1",
+    "printed": "2",
+    "expression": "2-0"
+  },
+  {
+    "location": "U30-C.1",
+    "printed": "5",
+    "expression": "7-2"
+  },
+  {
+    "location": "U30-C.1",
+    "printed": "7",
+    "expression": "7-0"
+  },
+  {
+    "location": "U30-C.2",
+    "printed": "18",
+    "expression": "18*1"
+  },
+  {
+    "location": "U30-C.2",
+    "printed": "36",
+    "expression": "18*2"
+  },
+  {
+    "location": "A13",
+    "printed": "1",
+    "expression": "1"
+  },
+  {
+    "location": "A13",
+    "printed": "2",
+    "expression": "1*2"
+  },
+  {
+    "location": "A13",
+    "printed": "2",
+    "expression": "1*2"
+  },
+  {
+    "location": "A13",
+    "printed": "6",
+    "expression": "3*2"
+  },
+  {
+    "location": "A14",
+    "printed": "6",
+    "expression": "2*3"
+  },
+  {
+    "location": "A14",
+    "printed": "6",
+    "expression": "3*2"
+  },
+  {
+    "location": "A14",
+    "printed": "0",
+    "expression": "4*3-6*2"
+  },
+  {
+    "location": "A15",
+    "printed": "32",
+    "expression": "2*16"
+  },
+  {
+    "location": "A15",
+    "printed": "2",
+    "expression": "2*1"
+  },
+  {
+    "location": "A15",
+    "printed": "74",
+    "expression": "40+2*(16+1)"
+  },
+  {
+    "location": "A15",
+    "printed": "0.25",
+    "expression": "18.5/(40+2*(16+1))"
+  },
+  {
+    "location": "A16",
+    "printed": "1.505",
+    "expression": "0.25*6.02"
+  },
+  {
+    "location": "A16",
+    "printed": "0.50",
+    "expression": "0.25*2"
+  },
+  {
+    "location": "A16",
+    "printed": "3.01",
+    "expression": "0.25*2*6.02"
+  },
+  {
+    "location": "A17",
+    "printed": "32",
+    "expression": "2*16"
+  },
+  {
+    "location": "A17",
+    "printed": "44",
+    "expression": "12+2*16"
+  },
+  {
+    "location": "A17",
+    "printed": "27",
+    "expression": "round(12/44*100)"
+  },
+  {
+    "location": "A17",
+    "printed": "73",
+    "expression": "round(32/44*100)"
+  },
+  {
+    "location": "A18",
+    "printed": "0.75",
+    "expression": "9/12"
+  },
+  {
+    "location": "A18",
+    "printed": "1.50",
+    "expression": "1.5/1"
+  },
+  {
+    "location": "A18",
+    "printed": "0.75",
+    "expression": "12/16"
+  },
+  {
+    "location": "A18",
+    "printed": "1",
+    "expression": "(9/12)/(12/16)"
+  },
+  {
+    "location": "A18",
+    "printed": "2",
+    "expression": "(1.5/1)/(12/16)"
+  },
+  {
+    "location": "A18",
+    "printed": "1",
+    "expression": "(12/16)/(12/16)"
+  },
+  {
+    "location": "A18",
+    "printed": "30",
+    "expression": "12+2+16"
+  },
+  {
+    "location": "A18",
+    "printed": "2",
+    "expression": "60/(12+2+16)"
+  },
+  {
+    "location": "A19",
+    "printed": "2",
+    "expression": "2*1"
+  },
+  {
+    "location": "A19",
+    "printed": "2",
+    "expression": "1*2"
+  },
+  {
+    "location": "A19",
+    "printed": "2",
+    "expression": "2*1"
+  },
+  {
+    "location": "A20",
+    "printed": "0.15",
+    "expression": "15/100"
+  },
+  {
+    "location": "A20",
+    "printed": "0.15",
+    "expression": "15/100*1/1"
+  },
+  {
+    "location": "A20",
+    "printed": "6.6",
+    "expression": "15/100*44"
+  },
+  {
+    "location": "A20",
+    "printed": "8.4",
+    "expression": "15/100*56"
+  },
+  {
+    "location": "A20",
+    "printed": "15",
+    "expression": "15/100*(44+56)"
+  },
+  {
+    "location": "A21",
+    "printed": "4",
+    "expression": "2*2"
+  },
+  {
+    "location": "A21",
+    "printed": "2",
+    "expression": "3*2/3"
+  },
+  {
+    "location": "A21",
+    "printed": "1",
+    "expression": "3/3"
+  },
+  {
+    "location": "A21",
+    "printed": "1",
+    "expression": "2-3/3"
+  },
+  {
+    "location": "A22",
+    "printed": "12",
+    "expression": "15*0.8"
+  },
+  {
+    "location": "A22",
+    "printed": "75",
+    "expression": "15*0.8/16*100"
+  },
+  {
+    "location": "A22",
+    "printed": "93.75",
+    "expression": "15/16*100"
+  },
+  {
+    "location": "A23",
+    "printed": "8",
+    "expression": "6+2*1"
+  },
+  {
+    "location": "A23",
+    "printed": "4",
+    "expression": "2*2"
+  },
+  {
+    "location": "A23",
+    "printed": "4",
+    "expression": "6+2-2*2"
+  },
+  {
+    "location": "A23",
+    "printed": "2",
+    "expression": "(6+2-2*2)/2"
+  },
+  {
+    "location": "A24",
+    "printed": "8",
+    "expression": "5+3"
+  },
+  {
+    "location": "A24",
+    "printed": "6",
+    "expression": "3*2"
+  },
+  {
+    "location": "A24",
+    "printed": "1",
+    "expression": "(5+3-6)/2"
+  },
+  {
+    "location": "A24",
+    "printed": "4",
+    "expression": "3+1"
+  },
+  {
+    "location": "A25",
+    "printed": "0",
+    "expression": "3-3"
+  },
+  {
+    "location": "A25",
+    "printed": "2",
+    "expression": "3-1"
+  },
+  {
+    "location": "A28",
+    "printed": "48",
+    "expression": "12*4"
+  },
+  {
+    "location": "A28",
+    "printed": "24",
+    "expression": "12*4/2"
+  },
+  {
+    "location": "A28",
+    "printed": "36",
+    "expression": "12*3"
+  },
+  {
+    "location": "A28",
+    "printed": "18",
+    "expression": "12*3/2"
+  },
+  {
+    "location": "A29",
+    "printed": "4",
+    "expression": "2*2"
+  },
+  {
+    "location": "A29",
+    "printed": "4",
+    "expression": "0-2*(-2)"
+  },
+  {
+    "location": "A29",
+    "printed": "6",
+    "expression": "3*2"
+  },
+  {
+    "location": "A29",
+    "printed": "4",
+    "expression": "-2-3*(-2)"
+  },
+  {
+    "location": "A29",
+    "printed": "8",
+    "expression": "4*2"
+  },
+  {
+    "location": "A30",
+    "printed": "2",
+    "expression": "3-1"
+  },
+  {
+    "location": "A30",
+    "printed": "3",
+    "expression": "3//1"
+  },
+  {
+    "location": "A30",
+    "printed": "3",
+    "expression": "3*1"
+  },
+  {
+    "location": "A30",
+    "printed": "3",
+    "expression": "1*3"
+  },
+  {
+    "location": "A30",
+    "printed": "0.60",
+    "expression": "0.20*3"
+  },
+  {
+    "location": "A31",
+    "printed": "5",
+    "expression": "8-3"
+  },
+  {
+    "location": "A31",
+    "printed": "3",
+    "expression": "3-0"
+  },
+  {
+    "location": "A31",
+    "printed": "8",
+    "expression": "8-0"
+  },
+  {
+    "location": "A32",
+    "printed": "120",
+    "expression": "90+30"
+  },
+  {
+    "location": "A32",
+    "printed": "0.75",
+    "expression": "90/(90+30)"
+  },
+  {
+    "location": "A32",
+    "printed": "0.25",
+    "expression": "30/(90+30)"
+  },
+  {
+    "location": "A32",
+    "printed": "31",
+    "expression": "(30*90+34*30)/(90+30)"
+  },
+  {
+    "location": "A32",
+    "printed": "60",
+    "expression": "30*2"
+  },
+  {
+    "location": "ELQ-302",
+    "expression": "form('CO2','C')",
+    "printed": "1",
+    "token": "One C and two O"
+  },
+  {
+    "location": "ELQ-302",
+    "expression": "form('CO2','O')",
+    "printed": "2",
+    "token": "One C and two O"
+  },
+  {
+    "location": "ELQ-303",
+    "expression": "types('NaHCO3')",
+    "printed": "4",
+    "token": "4"
+  },
+  {
+    "location": "ELQ-304",
+    "expression": "2*form('O2','O')",
+    "printed": "4",
+    "token": "2 O2"
+  },
+  {
+    "location": "ELQ-306",
+    "expression": "3*form('CO2','O')",
+    "printed": "6",
+    "token": "6"
+  },
+  {
+    "location": "ELQ-307",
+    "expression": "form('CH3OCH3','C')",
+    "printed": "2",
+    "token": "C2H6O and CH3OCH3"
+  },
+  {
+    "location": "ELQ-307",
+    "expression": "balance([(1,'C2H6O')],[(1,'CH3OCH3')])",
+    "printed": "1",
+    "token": "C2H6O and CH3OCH3"
+  },
+  {
+    "location": "ELQ-308",
+    "expression": "form('Al2(SO4)3','O')",
+    "printed": "12",
+    "token": "12"
+  },
+  {
+    "location": "ELQ-309",
+    "expression": "form('N2','N')",
+    "printed": "2",
+    "token": "Two joined nitrogen symbols"
+  },
+  {
+    "location": "ELQ-310",
+    "expression": "form('C3H8','C')",
+    "printed": "3",
+    "token": "C3H8"
+  },
+  {
+    "location": "ELQ-310",
+    "expression": "form('C3H8','H')",
+    "printed": "8",
+    "token": "C3H8"
+  },
+  {
+    "location": "ELQ-312",
+    "expression": "form('Ca(HCO3)2','C')/2",
+    "printed": "1",
+    "token": "1:1:3"
+  },
+  {
+    "location": "ELQ-312",
+    "expression": "form('Ca(HCO3)2','H')/2",
+    "printed": "1",
+    "token": "1:1:3"
+  },
+  {
+    "location": "ELQ-312",
+    "expression": "form('Ca(HCO3)2','O')/2",
+    "printed": "3",
+    "token": "1:1:3"
+  },
+  {
+    "location": "ELQ-313",
+    "expression": "form('MgCl2','Cl')/form('MgCl2','Mg')",
+    "printed": "2",
+    "token": "The Mg:Cl ratio is one to two"
+  },
+  {
+    "location": "ELQ-314",
+    "expression": "2*form('Al(OH)3','Al')",
+    "printed": "2",
+    "token": "2 Al, 6 O, 6 H"
+  },
+  {
+    "location": "ELQ-314",
+    "expression": "2*form('Al(OH)3','O')",
+    "printed": "6",
+    "token": "2 Al, 6 O, 6 H"
+  },
+  {
+    "location": "ELQ-314",
+    "expression": "2*form('Al(OH)3','H')",
+    "printed": "6",
+    "token": "2 Al, 6 O, 6 H"
+  },
+  {
+    "location": "ELQ-315",
+    "expression": "2*form('CO','C')-form('CO2','C')",
+    "printed": "1",
+    "token": "The carbon count changes"
+  },
+  {
+    "location": "ELQ-316",
+    "expression": "1-1",
+    "printed": "0",
+    "token": "Neutral overall"
+  },
+  {
+    "location": "ELQ-317",
+    "expression": "2/1",
+    "printed": "2",
+    "token": "2"
+  },
+  {
+    "location": "ELQ-318",
+    "expression": "form('KBr','K')-form('KBr','Br')",
+    "printed": "0",
+    "token": "KBr"
+  },
+  {
+    "location": "ELQ-319",
+    "expression": "form('SO4','O')",
+    "printed": "4",
+    "token": "One S with four O"
+  },
+  {
+    "location": "ELQ-321",
+    "expression": "3*form('Al2O3','Al')-2*form('Al2O3','O')",
+    "printed": "0",
+    "token": "Al2O3"
+  },
+  {
+    "location": "ELQ-321",
+    "expression": "gcd(form('Al2O3','Al'),form('Al2O3','O'))",
+    "printed": "1",
+    "token": "Al2O3"
+  },
+  {
+    "location": "ELQ-322",
+    "expression": "gcd(form('Mg2O2','Mg'),form('Mg2O2','O'))",
+    "printed": "2",
+    "token": "Both ion counts share a common factor"
+  },
+  {
+    "location": "ELQ-323",
+    "expression": "2*form('Ca(NO3)2','Ca')-form('Ca(NO3)2','N')",
+    "printed": "0",
+    "token": "Ca(NO3)2"
+  },
+  {
+    "location": "ELQ-324",
+    "expression": "form('FeCl3','Cl')/form('FeCl3','Fe')",
+    "printed": "3",
+    "token": "+3"
+  },
+  {
+    "location": "ELQ-325",
+    "expression": "3*2+2*(-3)",
+    "printed": "0",
+    "token": "0"
+  },
+  {
+    "location": "ELQ-326",
+    "expression": "form('(NH4)2SO4','N')-2*form('(NH4)2SO4','S')",
+    "printed": "0",
+    "token": "(NH4)2SO4"
+  },
+  {
+    "location": "ELQ-327",
+    "expression": "2*form('Fe2O3','O')/form('Fe2O3','Fe')",
+    "printed": "3",
+    "token": "Use iron(III) oxide"
+  },
+  {
+    "location": "ELQ-328",
+    "expression": "3/1",
+    "printed": "3",
+    "token": "The number of Y ions is three times the number of X ions"
+  },
+  {
+    "location": "ELQ-332",
+    "expression": "12+16",
+    "printed": "28",
+    "token": "28 g/mol"
+  },
+  {
+    "location": "ELQ-333",
+    "expression": "form('CO2','O')*16",
+    "printed": "32",
+    "token": "32 g/mol"
+  },
+  {
+    "location": "ELQ-334",
+    "expression": "(2*24)/(2*24/24)/24",
+    "printed": "1",
+    "token": "The amount doubles but the molar mass stays the same"
+  },
+  {
+    "location": "ELQ-336",
+    "expression": "2*23+12+3*16",
+    "printed": "106",
+    "token": "106 g/mol"
+  },
+  {
+    "location": "ELQ-337",
+    "expression": "6/24",
+    "printed": "0.25",
+    "token": "0.25 mol"
+  },
+  {
+    "location": "ELQ-338",
+    "expression": "0.4*100",
+    "printed": "40",
+    "token": "40 g"
+  },
+  {
+    "location": "ELQ-339",
+    "expression": "form('Al2(SO4)3','Al')",
+    "printed": "2",
+    "token": "2A + 3S + 12O"
+  },
+  {
+    "location": "ELQ-339",
+    "expression": "form('Al2(SO4)3','S')",
+    "printed": "3",
+    "token": "2A + 3S + 12O"
+  },
+  {
+    "location": "ELQ-339",
+    "expression": "form('Al2(SO4)3','O')",
+    "printed": "12",
+    "token": "2A + 3S + 12O"
+  },
+  {
+    "location": "ELQ-341",
+    "expression": "(12+2*16)-(12+4*1)",
+    "printed": "28",
+    "token": "28 g"
+  },
+  {
+    "location": "ELQ-342",
+    "expression": "12/24",
+    "printed": "0.5",
+    "token": "12 g Mg and 16 g O2"
+  },
+  {
+    "location": "ELQ-342",
+    "expression": "16/32",
+    "printed": "0.5",
+    "token": "12 g Mg and 16 g O2"
+  },
+  {
+    "location": "ELQ-343",
+    "expression": "2*(1+16)",
+    "printed": "34",
+    "token": "2 × (1 + 16)"
+  },
+  {
+    "location": "ELQ-345",
+    "expression": "9/0.25",
+    "printed": "36",
+    "token": "Molar mass, 36 g/mol"
+  },
+  {
+    "location": "ELQ-351",
+    "expression": "0.30*form('N2','N')",
+    "printed": "0.6",
+    "token": "0.60 mol"
+  },
+  {
+    "location": "ELQ-352",
+    "expression": "0.5*6.02",
+    "printed": "3.01",
+    "token": "3.01 × 10^23"
+  },
+  {
+    "location": "ELQ-353",
+    "expression": "round(5/6.02214076,5)*10**(-23)",
+    "printed": "8.3027e-24",
+    "token": "5 / N_A mol"
+  },
+  {
+    "location": "ELQ-354",
+    "expression": "form('O2','O')/form('H2O','O')",
+    "printed": "2",
+    "token": "2 mol H2O molecules"
+  },
+  {
+    "location": "ELQ-356",
+    "expression": "0.75*form('O2','O')",
+    "printed": "1.5",
+    "token": "The O2 sample"
+  },
+  {
+    "location": "ELQ-356",
+    "expression": "0.5*form('CO2','O')",
+    "printed": "1",
+    "token": "The O2 sample"
+  },
+  {
+    "location": "ELQ-357",
+    "expression": "total('CaCl2')",
+    "printed": "3",
+    "token": "Say three moles of constituent ions in total"
+  },
+  {
+    "location": "ELQ-359",
+    "expression": "0.20*total('Al2O3')",
+    "printed": "1",
+    "token": "1.00 mol"
+  },
+  {
+    "location": "ELQ-362",
+    "expression": "5/20*100",
+    "printed": "25",
+    "token": "25%"
+  },
+  {
+    "location": "ELQ-364",
+    "expression": "100-38",
+    "printed": "62",
+    "token": "62%"
+  },
+  {
+    "location": "ELQ-366",
+    "expression": "round(12/(12+2*16)*100)",
+    "printed": "27",
+    "token": "27%"
+  },
+  {
+    "location": "ELQ-367",
+    "expression": "40*0.15",
+    "printed": "6",
+    "token": "6 g"
+  },
+  {
+    "location": "ELQ-368",
+    "expression": "24*form('MgO','Mg')-16*form('MgO','O')",
+    "printed": "8",
+    "token": "Magnesium"
+  },
+  {
+    "location": "ELQ-369",
+    "expression": "(30-9-12)/30*100",
+    "printed": "30",
+    "token": "30%"
+  },
+  {
+    "location": "ELQ-373",
+    "expression": "(10*0.2+30*0.6)/(10+30)*100",
+    "printed": "50",
+    "token": "50%"
+  },
+  {
+    "location": "ELQ-375",
+    "expression": "2*12/(2*12+6)",
+    "printed": "4/5",
+    "token": "4/5"
+  },
+  {
+    "location": "ELQ-377",
+    "expression": "form('C4H8','C')/gcd(4,8)",
+    "printed": "1",
+    "token": "CH2"
+  },
+  {
+    "location": "ELQ-377",
+    "expression": "form('C4H8','H')/gcd(4,8)",
+    "printed": "2",
+    "token": "CH2"
+  },
+  {
+    "location": "ELQ-381",
+    "expression": "0.2/0.2",
+    "printed": "1",
+    "token": "CH2O"
+  },
+  {
+    "location": "ELQ-381",
+    "expression": "0.4/0.2",
+    "printed": "2",
+    "token": "CH2O"
+  },
+  {
+    "location": "ELQ-382",
+    "expression": "1.5*2",
+    "printed": "3",
+    "token": "Multiply both entries by two"
+  },
+  {
+    "location": "ELQ-383",
+    "expression": "90/30",
+    "printed": "3",
+    "token": "3"
+  },
+  {
+    "location": "ELQ-384",
+    "expression": "(2/1)/(16/16)",
+    "printed": "2",
+    "token": "H2O"
+  },
+  {
+    "location": "ELQ-385",
+    "expression": "form('C2H4','H')/form('C2H4','C')",
+    "printed": "2",
+    "token": "C2H4"
+  },
+  {
+    "location": "ELQ-386",
+    "expression": "round(1.33*3)",
+    "printed": "4",
+    "token": "3:4"
+  },
+  {
+    "location": "ELQ-389",
+    "expression": "56/(12+2)",
+    "printed": "4",
+    "token": "C4H8"
+  },
+  {
+    "location": "ELQ-389",
+    "expression": "2*56/(12+2)",
+    "printed": "8",
+    "token": "C4H8"
+  },
+  {
+    "location": "ELQ-394",
+    "expression": "1*form('MgO','Mg')-1*form('Mg','Mg')",
+    "printed": "0",
+    "token": "Mg"
+  },
+  {
+    "location": "ELQ-395",
+    "expression": "1*form('CO2','C')",
+    "printed": "1",
+    "token": "A coefficient of one"
+  },
+  {
+    "location": "ELQ-396",
+    "expression": "balance([(2,'Mg'),(1,'O2')],[(2,'MgO')])",
+    "printed": "1",
+    "token": "2, 1, 2"
+  },
+  {
+    "location": "ELQ-397",
+    "expression": "2*form('Al2O3','O')",
+    "printed": "6",
+    "token": "6"
+  },
+  {
+    "location": "ELQ-398",
+    "expression": "balance([(2,'H2'),(1,'O2')],[(2,'H2O')])",
+    "printed": "1",
+    "token": "Use coefficients 2, 1, 2"
+  },
+  {
+    "location": "ELQ-399",
+    "expression": "form('CO','O')+form('O2','O')-form('O2','O')",
+    "printed": "1",
+    "token": "Oxygen"
+  },
+  {
+    "location": "ELQ-400",
+    "expression": "balance([(4,'H2'),(2,'O2')],[(4,'H2O')])",
+    "printed": "1",
+    "token": "Balanced, but not in lowest whole numbers"
+  },
+  {
+    "location": "ELQ-400",
+    "expression": "gcd(gcd(4,2),4)",
+    "printed": "2",
+    "token": "Balanced, but not in lowest whole numbers"
+  },
+  {
+    "location": "ELQ-401",
+    "expression": "form('Fe2O3','O')/(form('CO2','O')-form('CO','O'))",
+    "printed": "3",
+    "token": "3"
+  },
+  {
+    "location": "ELQ-405",
+    "expression": "balance([(2,'C2H6'),(7,'O2')],[(4,'CO2'),(6,'H2O')])",
+    "printed": "1",
+    "token": "2, 7, 4, 6"
+  },
+  {
+    "location": "ELQ-408",
+    "expression": "2/2",
+    "printed": "1",
+    "token": "1:1"
+  },
+  {
+    "location": "ELQ-409",
+    "expression": "2/1",
+    "printed": "2",
+    "token": "2 mol NH3 / 1 mol N2"
+  },
+  {
+    "location": "ELQ-411",
+    "expression": "0.80/2",
+    "printed": "0.4",
+    "token": "0.40 mol"
+  },
+  {
+    "location": "ELQ-412",
+    "expression": "1.4*2/2",
+    "printed": "1.4",
+    "token": "1.4 mol"
+  },
+  {
+    "location": "ELQ-413",
+    "expression": "0.5*1/1",
+    "printed": "0.5",
+    "token": "0.50 mol"
+  },
+  {
+    "location": "ELQ-414",
+    "expression": "12+2*16",
+    "printed": "44",
+    "token": "44:12"
+  },
+  {
+    "location": "ELQ-414",
+    "expression": "1*12",
+    "printed": "12",
+    "token": "44:12"
+  },
+  {
+    "location": "ELQ-415",
+    "expression": "6/3",
+    "printed": "2",
+    "token": "2 mol"
+  },
+  {
+    "location": "ELQ-416",
+    "expression": "3*2/2",
+    "printed": "3",
+    "token": "It triples"
+  },
+  {
+    "location": "ELQ-417",
+    "expression": "0.60*3/2",
+    "printed": "0.9",
+    "token": "0.90 mol"
+  },
+  {
+    "location": "ELQ-419",
+    "expression": "3*2/2-2",
+    "printed": "1",
+    "token": "The reported molar changes conflict with equal CO and CO2 coefficients"
+  },
+  {
+    "location": "ELQ-420",
+    "expression": "10/100*1*44",
+    "printed": "4.4",
+    "token": "4.4 g"
+  },
+  {
+    "location": "ELQ-423",
+    "expression": "min(4,9)",
+    "printed": "4",
+    "token": "A"
+  },
+  {
+    "location": "ELQ-425",
+    "expression": "1-1",
+    "printed": "0",
+    "token": "None of it in its original reactant form"
+  },
+  {
+    "location": "ELQ-426",
+    "expression": "3/3",
+    "printed": "1",
+    "token": "H2"
+  },
+  {
+    "location": "ELQ-426",
+    "expression": "2/1",
+    "printed": "2",
+    "token": "H2"
+  },
+  {
+    "location": "ELQ-427",
+    "expression": "5-2*2",
+    "printed": "1",
+    "token": "1 mol"
+  },
+  {
+    "location": "ELQ-429",
+    "expression": "balance([(2,'CO'),(1,'O2')],[(2,'CO2')])",
+    "printed": "1",
+    "token": "Neither reactant is in excess at complete conversion"
+  },
+  {
+    "location": "ELQ-431",
+    "expression": "min(1.5*2,3*2/3)",
+    "printed": "2",
+    "token": "2 mol"
+  },
+  {
+    "location": "ELQ-433",
+    "expression": "min(9//2,8//1)",
+    "printed": "4",
+    "token": "4"
+  },
+  {
+    "location": "ELQ-434",
+    "expression": "min(12,18)",
+    "printed": "12",
+    "token": "12 g as the theoretical maximum"
+  },
+  {
+    "location": "ELQ-437",
+    "expression": "15/20*100",
+    "printed": "75",
+    "token": "75%"
+  },
+  {
+    "location": "ELQ-439",
+    "expression": "1/1*100",
+    "printed": "100",
+    "token": "Measured target amount equals the calculated theoretical amount"
+  },
+  {
+    "location": "ELQ-441",
+    "expression": "8*0.60",
+    "printed": "4.8",
+    "token": "4.8 g"
+  },
+  {
+    "location": "ELQ-442",
+    "expression": "6/0.40",
+    "printed": "15",
+    "token": "15 g"
+  },
+  {
+    "location": "ELQ-445",
+    "expression": "0*1",
+    "printed": "0",
+    "token": "Undefined from this ratio"
+  },
+  {
+    "location": "ELQ-446",
+    "expression": "12*0.75/10*100",
+    "printed": "90",
+    "token": "90%"
+  },
+  {
+    "location": "ELQ-449",
+    "expression": "5.5/5*100",
+    "printed": "110",
+    "token": "Audit purity, tare, initial quantities and the reaction model"
+  },
+  {
+    "location": "ELQ-450",
+    "expression": "0.8*0.5*100",
+    "printed": "40",
+    "token": "40%"
+  },
+  {
+    "location": "ELQ-451",
+    "expression": "2*1",
+    "printed": "2",
+    "token": "One shared electron pair"
+  },
+  {
+    "location": "ELQ-454",
+    "expression": "1+1",
+    "printed": "2",
+    "token": "H:H with the pair between the atoms"
+  },
+  {
+    "location": "ELQ-456",
+    "expression": "8-2*2",
+    "printed": "4",
+    "token": "4"
+  },
+  {
+    "location": "ELQ-457",
+    "expression": "5+3*1",
+    "printed": "8",
+    "token": "8"
+  },
+  {
+    "location": "ELQ-458",
+    "expression": "0-(-1)",
+    "printed": "1",
+    "token": "Add one electron"
+  },
+  {
+    "location": "ELQ-460",
+    "expression": "3*2",
+    "printed": "6",
+    "token": "6"
+  },
+  {
+    "location": "ELQ-461",
+    "expression": "(8-2*2)/2",
+    "printed": "2",
+    "token": "2"
+  },
+  {
+    "location": "ELQ-463",
+    "expression": "4*2+2",
+    "printed": "10",
+    "token": "The drawing spends more than the eight available valence electrons"
+  },
+  {
+    "location": "ELQ-465",
+    "expression": "5+4-1",
+    "printed": "8",
+    "token": "8"
+  },
+  {
+    "location": "ELQ-467",
+    "expression": "360/2",
+    "printed": "180",
+    "token": "Linear"
+  },
+  {
+    "location": "ELQ-468",
+    "expression": "1*1",
+    "printed": "1",
+    "token": "1"
+  },
+  {
+    "location": "ELQ-469",
+    "expression": "form('CH4','H')",
+    "printed": "4",
+    "token": "Tetrahedral"
+  },
+  {
+    "location": "ELQ-470",
+    "expression": "2+2",
+    "printed": "4",
+    "token": "Tetrahedral domains; bent molecule"
+  },
+  {
+    "location": "ELQ-471",
+    "expression": "3+1",
+    "printed": "4",
+    "token": "Trigonal pyramidal"
+  },
+  {
+    "location": "ELQ-472",
+    "expression": "2+1",
+    "printed": "3",
+    "token": "Trigonal planar"
+  },
+  {
+    "location": "ELQ-474",
+    "expression": "360/3",
+    "printed": "120",
+    "token": "120°"
+  },
+  {
+    "location": "ELQ-475",
+    "expression": "3+(5+3-2*3)/2",
+    "printed": "4",
+    "token": "NH3"
+  },
+  {
+    "location": "ELQ-486",
+    "expression": "1-1",
+    "printed": "0",
+    "token": "Equal bond dipoles point in opposite directions"
+  },
+  {
+    "location": "ELQ-488",
+    "expression": "3-1",
+    "printed": "2",
+    "token": "Nonzero, along the stronger dipole"
+  },
+  {
+    "location": "ELQ-495",
+    "expression": "3-3",
+    "printed": "0",
+    "token": "Their net contribution becomes zero"
+  },
+  {
+    "location": "ELQ-530",
+    "expression": "form('SiO2','O')/form('SiO2','Si')",
+    "printed": "2",
+    "token": "A silicon-to-oxygen atom ratio in a network"
+  },
+  {
+    "location": "ELQ-541",
+    "expression": "0*1",
+    "printed": "0",
+    "token": "0"
+  },
+  {
+    "location": "ELQ-542",
+    "expression": "1-1",
+    "printed": "0",
+    "token": "Zero"
+  },
+  {
+    "location": "ELQ-544",
+    "expression": "2/1",
+    "printed": "2",
+    "token": "+2"
+  },
+  {
+    "location": "ELQ-545",
+    "expression": "-2*1",
+    "printed": "-2",
+    "token": "−2"
+  },
+  {
+    "location": "ELQ-546",
+    "expression": "0-2*(-2)",
+    "printed": "4",
+    "token": "+4"
+  },
+  {
+    "location": "ELQ-547",
+    "expression": "-2-4*(-2)",
+    "printed": "6",
+    "token": "+6"
+  },
+  {
+    "location": "ELQ-548",
+    "expression": "abs(2-3)",
+    "printed": "1",
+    "token": "Reduction by one unit per metal atom"
+  },
+  {
+    "location": "ELQ-549",
+    "expression": "(0-2*1)/2",
+    "printed": "-1",
+    "token": "−1"
+  },
+  {
+    "location": "ELQ-551",
+    "expression": "(0-4*(-2))/3",
+    "printed": "8/3",
+    "token": "+8/3"
+  },
+  {
+    "location": "ELQ-553",
+    "expression": "2-0",
+    "printed": "2",
+    "token": "Zn"
+  },
+  {
+    "location": "ELQ-554",
+    "expression": "0-3*(-2)",
+    "printed": "6",
+    "token": "+6"
+  },
+  {
+    "location": "ELQ-557",
+    "expression": "1-1",
+    "printed": "0",
+    "token": "Ag+ + e− → Ag"
+  },
+  {
+    "location": "ELQ-559",
+    "expression": "2-0",
+    "printed": "2",
+    "token": "2"
+  },
+  {
+    "location": "ELQ-561",
+    "expression": "3-1",
+    "printed": "2",
+    "token": "+2"
+  },
+  {
+    "location": "ELQ-562",
+    "expression": "2//1",
+    "printed": "2",
+    "token": "2"
+  },
+  {
+    "location": "ELQ-564",
+    "expression": "0+2",
+    "printed": "2",
+    "token": "Zn + Cu2+ → Zn2+ + Cu"
+  },
+  {
+    "location": "ELQ-566",
+    "expression": "lcm(3,2)",
+    "printed": "6",
+    "token": "6"
+  },
+  {
+    "location": "ELQ-567",
+    "expression": "3-1",
+    "printed": "2",
+    "token": "The net charge equals +2 on both sides"
+  },
+  {
+    "location": "ELQ-570",
+    "expression": "0.30*3",
+    "printed": "0.9",
+    "token": "0.90 mol"
+  },
+  {
+    "location": "ELQ-576",
+    "expression": "2*1/1",
+    "printed": "2",
+    "token": "The second photon has twice the first photon's energy"
+  },
+  {
+    "location": "ELQ-577",
+    "expression": "6-1",
+    "printed": "5",
+    "token": "5 units"
+  },
+  {
+    "location": "ELQ-578",
+    "expression": "2/1",
+    "printed": "2",
+    "token": "Energy per photon at that wavelength"
+  },
+  {
+    "location": "ELQ-580",
+    "expression": "1/2",
+    "printed": "0.5",
+    "token": "It halves"
+  },
+  {
+    "location": "ELQ-581",
+    "expression": "min(abs(8-3-4),abs(8-0-4),abs(3-0-4))",
+    "printed": "1",
+    "token": "4 units"
+  },
+  {
+    "location": "ELQ-584",
+    "expression": "(1/5)/(1/5)",
+    "printed": "1",
+    "token": "Equal wavelengths"
+  },
+  {
+    "location": "ELQ-589",
+    "expression": "40/2",
+    "printed": "20",
+    "token": "20"
+  },
+  {
+    "location": "ELQ-590",
+    "expression": "min(10,11)",
+    "printed": "10",
+    "token": "Strictly between 10 and 11"
+  },
+  {
+    "location": "ELQ-590",
+    "expression": "max(10,11)",
+    "printed": "11",
+    "token": "Strictly between 10 and 11"
+  },
+  {
+    "location": "ELQ-591",
+    "expression": "30/(30+70)",
+    "printed": "0.30",
+    "token": "0.30"
+  },
+  {
+    "location": "ELQ-592",
+    "expression": "round(100/(100+50)*100)",
+    "printed": "67",
+    "token": "67%"
+  },
+  {
+    "location": "ELQ-596",
+    "expression": "44/2",
+    "printed": "22",
+    "token": "Nominal mass 44 with z = 2"
+  },
+  {
+    "location": "ELQ-597",
+    "expression": "(1/2)/(1+1/2)",
+    "printed": "1/3",
+    "token": "1/3"
+  },
+  {
+    "location": "ELQ-598",
+    "expression": "100*9/9",
+    "printed": "100",
+    "token": "Exactly 100 atoms of that isotope entered the instrument"
+  }
+]

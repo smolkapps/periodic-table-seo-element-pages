@@ -3,6 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import { absUrl } from "../../config";
 import {
+  QUIZ_QUESTIONS,
   QUIZ_TOPICS,
   TOPIC_PAGE_META,
   getTopicSamples,
@@ -25,6 +26,7 @@ interface Props {
 const { topic } = Astro.props;
 const meta = TOPIC_PAGE_META[topic.id]!;
 const samples = getTopicSamples(topic.id);
+const topicCount = QUIZ_QUESTIONS.filter((q) => q.topic === topic.id).length;
 const canonical = absUrl(`practice/${topic.id}/`);
 const title = `${topic.label} practice`;
 const description = `Try five ${topic.label.toLowerCase()} questions with worked explanations. Check your answers, choose a related worksheet or continue in the chemistry study lab.`;
@@ -102,7 +104,7 @@ const breadcrumbs = {
       <p>{meta.intro}</p>
       <div class="study-actions">
         <a class="icon-btn study-primary" href="#samples">Try the five sample questions</a>
-        <a class="icon-btn" href={topicDrillHref}>Open {topic.label} drill (30 Qs)</a>
+        <a class="icon-btn" href={topicDrillHref}>Open {topic.label} drill ({topicCount} Qs)</a>
       </div>
     </div>
 
@@ -144,7 +146,7 @@ const breadcrumbs = {
     <section class="practice-section" aria-labelledby="continue-heading">
       <h2 id="continue-heading">Continue in the study lab</h2>
       <p class="note-muted">
-        The five-question link opens <strong>{interactiveLabel}</strong>, a broader mode than this topic that does not replay these five sample questions. You can also launch the interactive 30-question Topic Drill for {topic.label}.
+        The five-question link opens <strong>{interactiveLabel}</strong>, a broader mode than this topic that does not replay these five sample questions. You can also launch the interactive {topicCount}-question Topic Drill for {topic.label}.
       </p>
       <div class="toolbar">
         <a class="icon-btn study-primary" href={interactiveHref} data-umami-event="practice-open">

@@ -4,9 +4,11 @@ import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import { absUrl } from "../../config";
 import {
   WORKSHEET_UNITS,
-  practiceTopicIdForWorksheet,
+  masterPacksForUnit,
+  practiceTopicsForWorksheet,
   type WorksheetUnit,
 } from "../../lib/worksheets";
+import { QUIZ_TOPICS } from "../../lib/quiz";
 import { breadcrumbList } from "../../lib/breadcrumbs";
 
 export function getStaticPaths() {
@@ -60,7 +62,9 @@ const breadcrumbs = breadcrumbList([
   { name: `${unit.code}: ${unit.title}`, url: canonical },
 ]);
 
-const practiceTopic = practiceTopicIdForWorksheet(unit.topic_slug);
+const { a4: a4Pack, letter: letterPack, isBatch2 } = masterPacksForUnit(unit.number);
+const practiceTopics = practiceTopicsForWorksheet(unit);
+const topicLabelMap = new Map(QUIZ_TOPICS.map((t) => [t.id, t.label]));
 ---
 
 <BaseLayout title={title} description={description} jsonLd={[creativeLd, breadcrumbs]}>
@@ -87,7 +91,7 @@ const practiceTopic = practiceTopicIdForWorksheet(unit.topic_slug);
           <h2 id="sample-problem-heading">Try a sample problem</h2>
           <article class="sample-q">
             <div class="sample-head">
-              <span class="tag-pill">Original preview</span>
+              <span class="tag-pill">Worked preview</span>
               <span class="sample-id">{unit.code}</span>
             </div>
             <p>{unit.sample_problem.prompt}</p>
@@ -113,7 +117,7 @@ const practiceTopic = practiceTopicIdForWorksheet(unit.topic_slug);
               <th scope="col">Sheet ID</th>
               <th scope="col">Student page (unit PDF)</th>
               <th scope="col">Key page (unit PDF)</th>
-              <th scope="col">Master pack page</th>
+              <th scope="col">Master pack page ({isBatch2 ? "Batch 2" : "Batch 1"})</th>
             </tr>
           </thead>
           <tbody>
@@ -151,7 +155,7 @@ const practiceTopic = practiceTopicIdForWorksheet(unit.topic_slug);
       <p class="note-muted">
         In each per-unit PDF, pages 1 to 3 are the student sheets (Foundation on
         page 1, Apply on page 2, Challenge on page 3). To hand out student-only
-        files directly, download the full student pack or by-level PDFs below.
+        files directly, download the {isBatch2 ? "Batch 2 " : ""}student pack or by-level PDFs below.
       </p>
       <div class="toolbar">
         <a class="icon-btn study-primary" href={unit.a4_unit_pdf}>
@@ -163,36 +167,32 @@ const practiceTopic = practiceTopicIdForWorksheet(unit.topic_slug);
       </div>
       <div class="pack-grid">
         <div class="info-card">
-          <h3>Student-only master pages</h3>
+          <h3>Student-only master pages ({a4Pack.batchLabel})</h3>
           <p class="card-meta">
-            In <code>students.pdf</code>, this unit is on pages{" "}
+            In the {isBatch2 ? "Batch 2 " : ""}<code>students.pdf</code> ({a4Pack.pageCount} pages), this unit is on pages{" "}
             {unit.levels[0]!.print_map.student_pdf_page} to{" "}
             {unit.levels[unit.levels.length - 1]!.print_map.student_pdf_page}.
           </p>
           <ul class="pdf-links">
-            <li><a href="/worksheets/a4/students.pdf">A4 Student-only pack</a></li>
-            <li><a href="/worksheets/us-letter/students.pdf">US Letter Student-only pack</a></li>
+            <li><a href={a4Pack.studentsPdf}>A4 Student-only pack</a></li>
+            <li><a href={letterPack.studentsPdf}>US Letter Student-only pack</a></li>
           </ul>
         </div>
         <div class="info-card">
-          <h3>By-level student sheets</h3>
+          <h3>By-level student sheets ({a4Pack.batchLabel})</h3>
           <p class="card-meta">
             Each unit appears on page {unit.levels[0]!.print_map.by_level_page} of its
             level pack:
           </p>
           <ul class="pdf-links">
-            <li>
-              Foundation: <a href="/worksheets/a4/by-level/Foundation-students.pdf">A4</a> ·{" "}
-              <a href="/worksheets/us-letter/by-level/Foundation-students.pdf">US Letter</a>
-            </li>
-            <li>
-              Apply: <a href="/worksheets/a4/by-level/Apply-students.pdf">A4</a> ·{" "}
-              <a href="/worksheets/us-letter/by-level/Apply-students.pdf">US Letter</a>
-            </li>
-            <li>
-              Challenge: <a href="/worksheets/a4/by-level/Challenge-students.pdf">A4</a> ·{" "}
-              <a href="/worksheets/us-letter/by-level/Challenge-students.pdf">US Letter</a>
-            </li>
+            {
+              a4Pack.byLevel.map((lvl, idx) => (
+                <li>
+                  {lvl.level}: <a href={lvl.students}>A4</a> ·{" "}
+                  <a href={letterPack.byLevel[idx]!.students}>US Letter</a>
+                </li>
+              ))
+            }
           </ul>
         </div>
       </div>
@@ -205,14 +205,22 @@ const practiceTopic = practiceTopicIdForWorksheet(unit.topic_slug);
         key-only packs without student pages:
       </p>
       <div class="toolbar">
-        <a class="icon-btn" href="/worksheets/a4/keys.pdf">
+        <a class="icon-btn" href={a4Pack.keysPdf}>
           A4 Answer keys pack (pages {unit.levels[0]!.print_map.key_pdf_page}-{unit.levels[unit.levels.length - 1]!.print_map.key_pdf_page})
         </a>
-        <a class="icon-btn" href="/worksheets/us-letter/keys.pdf">
+        <a class="icon-btn" href={letterPack.keysPdf}>
           US Letter Answer keys pack (pages {unit.levels[0]!.print_map.key_pdf_page}-{unit.levels[unit.levels.length - 1]!.print_map.key_pdf_page})
         </a>
-        <a class="icon-btn" href="/worksheets/a4/teacher-guide.pdf">A4 Teacher guide</a>
-        <a class="icon-btn" href="/worksheets/us-letter/teacher-guide.pdf">US Letter Teacher guide</a>
+        {
+          a4Pack.teacherGuidePdf && letterPack.teacherGuidePdf ? (
+            <>
+              <a class="icon-btn" href={a4Pack.teacherGuidePdf}>A4 Teacher guide</a>
+              <a class="icon-btn" href={letterPack.teacherGuidePdf}>US Letter Teacher guide</a>
+            </>
+          ) : (
+            <a class="icon-btn" href="/learn/batch-2/">Batch 2 lesson map &amp; sequence</a>
+          )
+        }
       </div>
     </section>
 
@@ -252,14 +260,23 @@ const practiceTopic = practiceTopicIdForWorksheet(unit.topic_slug);
     <section class="practice-section" aria-labelledby="related-heading">
       <h2 id="related-heading">Related practice</h2>
       <div class="toolbar">
-        <a class="icon-btn" href={`/practice/${practiceTopic}/`}>
-          {unit.topic} sample questions →
-        </a>
-        <a class="icon-btn" href={`/study/#/practice?topic=${practiceTopic}`}>
-          Interactive {unit.topic} quiz →
-        </a>
+        {
+          practiceTopics.map((topicId) => {
+            const label = topicLabelMap.get(topicId) ?? unit.topic;
+            return (
+              <>
+                <a class="icon-btn" href={`/practice/${topicId}/`}>
+                  {label} sample questions →
+                </a>
+                <a class="icon-btn" href={`/study/#/practice?topic=${topicId}`}>
+                  Interactive {label} quiz →
+                </a>
+              </>
+            );
+          })
+        }
         <a class="icon-btn" href="/practice/">All practice topics</a>
-        <a class="icon-btn" href="/worksheets/">All 20 worksheets</a>
+        <a class="icon-btn" href="/worksheets/">All {WORKSHEET_UNITS.length} worksheets</a>
         {
           unit.related_guides.map((g) => (
             <a class="icon-btn" href={`/guides/${g.slug}/`}>

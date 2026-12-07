@@ -4,27 +4,31 @@ import fs from "node:fs";
 import path from "node:path";
 import { populateWorksheetPrintDocument } from "../src/lib/worksheetPrint.js";
 
-test("topicQuizBank.json provides 300 validated questions across 10 topics and 3 levels", () => {
+test("topicQuizBank.json provides 600 validated questions across 30 topics and 3 levels", () => {
   const bank = JSON.parse(
     fs.readFileSync(path.resolve("src/data/topicQuizBank.json"), "utf8")
   );
-  assert.equal(bank.topics.length, 10);
-  assert.equal(bank.questions.length, 300);
+  assert.equal(bank.topics.length, 30);
+  assert.equal(bank.questions.length, 600);
 
-  for (const topic of bank.topics) {
+  const ids = new Set();
+  for (const [idx, topic] of bank.topics.entries()) {
+    const expectedPerDiff = idx < 10 ? 10 : 5;
     for (const diff of ["easy", "standard", "hard"]) {
       const subset = bank.questions.filter(
         (q) => q.topic === topic.id && q.difficulty === diff
       );
       assert.equal(
         subset.length,
-        10,
-        `${topic.id} ${diff} should have 10 questions`
+        expectedPerDiff,
+        `${topic.id} ${diff} should have ${expectedPerDiff} questions`
       );
     }
   }
 
   for (const q of bank.questions) {
+    assert.ok(!ids.has(q.id), `Duplicate question ID ${q.id}`);
+    ids.add(q.id);
     assert.equal(q.options.length, 4);
     assert.ok(q.answer_index >= 0 && q.answer_index < 4);
     assert.ok(q.explanation.length > 10);

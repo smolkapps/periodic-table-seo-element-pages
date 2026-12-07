@@ -1,0 +1,1202 @@
+[
+  {
+    "id": "ELQ-001",
+    "question": "What determines the order of elements in a modern periodic table?"
+  },
+  {
+    "id": "ELQ-002",
+    "question": "A periodic-table box shows 8 above O. What does 8 identify?"
+  },
+  {
+    "id": "ELQ-003",
+    "question": "What does a horizontal row of the periodic table represent?"
+  },
+  {
+    "id": "ELQ-004",
+    "question": "Which description identifies a group on the standard periodic table?"
+  },
+  {
+    "id": "ELQ-005",
+    "question": "Why can one element box represent several isotopes?"
+  },
+  {
+    "id": "ELQ-006",
+    "question": "Which entry is an element symbol rather than a compound formula?"
+  },
+  {
+    "id": "ELQ-007",
+    "question": "Which quantity is always a whole-number count for an atom?"
+  },
+  {
+    "id": "ELQ-008",
+    "question": "A legend colors metals and nonmetals differently. What is the legend mainly classifying?"
+  },
+  {
+    "id": "ELQ-009",
+    "question": "Which pair of labels refers to an element and one of its isotopes?"
+  },
+  {
+    "id": "ELQ-010",
+    "question": "Why is a periodic table useful for prediction?"
+  },
+  {
+    "id": "ELQ-011",
+    "question": "A student sorts Li, Be, B and C by atomic number. Which order is correct?"
+  },
+  {
+    "id": "ELQ-012",
+    "question": "An atom gains an electron. Where should its element identity be recorded?"
+  },
+  {
+    "id": "ELQ-013",
+    "question": "A carbon-12 atom becomes carbon-13 in a paper model by adding one neutron. What table placement changes?"
+  },
+  {
+    "id": "ELQ-014",
+    "question": "Which statement about a decimal average atomic mass is sound?"
+  },
+  {
+    "id": "ELQ-015",
+    "question": "A blank table is missing the element between carbon and oxygen. Which atomic number belongs there?"
+  },
+  {
+    "id": "ELQ-016",
+    "question": "A student says elements in one period all have the same valence-electron count. What is the best correction for main-group atoms?"
+  },
+  {
+    "id": "ELQ-017",
+    "question": "What explains the repeated placement of Li, Na and K in one column?"
+  },
+  {
+    "id": "ELQ-018",
+    "question": "In a conventional 18-column table, what do the two detached rows help achieve?"
+  },
+  {
+    "id": "ELQ-019",
+    "question": "Which statement best distinguishes an atom's mass number from its table atomic number?"
+  },
+  {
+    "id": "ELQ-020",
+    "question": "A student reads a table entry of approximately 24.3 for magnesium and rounds it to find every Mg atom's neutrons. What is wrong?"
+  },
+  {
+    "id": "ELQ-021",
+    "question": "Two cards have Z = 18, A = 40 and Z = 19, A = 39. Which comes first in the modern table?"
+  },
+  {
+    "id": "ELQ-022",
+    "question": "A layout draft puts a Z = 58 card in 'period 8' because it is detached, and a Z = 90 card in 'period 9'. Which correction preserves the actual table organization?"
+  },
+  {
+    "id": "ELQ-023",
+    "question": "An app card labeled 'oxygen-19, neutral' contains 9 protons, 10 neutrons and 10 electrons. Which replacement fixes both identity and charge without changing particles?"
+  },
+  {
+    "id": "ELQ-024",
+    "question": "Three neutral cards are C-12, C-13 and N-13. Which placement-and-isotope claim is valid?"
+  },
+  {
+    "id": "ELQ-025",
+    "question": "An unlabeled table box lies after Z = 14 and before Z = 16. A sample card for it has 18 neutrons. What are its element and mass number?"
+  },
+  {
+    "id": "ELQ-026",
+    "question": "Two neutral cards in one main-group column have shell populations 2, 1 and 2, 8, 1. Which conclusion uses both their similarity and difference correctly?"
+  },
+  {
+    "id": "ELQ-027",
+    "question": "A sorting rule orders cards by A rather than Z. Which pair demonstrates that it can reverse the modern table order?"
+  },
+  {
+    "id": "ELQ-028",
+    "question": "A paper table note reports a sample with 25% atoms of mass 20.0 u and 75% of mass 22.0 u. Which annotation distinguishes the sample mean from an individual atom's mass?"
+  },
+  {
+    "id": "ELQ-029",
+    "question": "An app changes an atom card from 12 protons and 12 electrons to 12 protons and 10 electrons. Which update is correct?"
+  },
+  {
+    "id": "ELQ-030",
+    "question": "Two neutral isotope cards occupy the same table box. They have 16 and 18 neutrons, and their mass numbers sum to 70. Which labels fit?"
+  },
+  {
+    "id": "ELQ-031",
+    "question": "Which group contains the halogens?"
+  },
+  {
+    "id": "ELQ-032",
+    "question": "Which group contains the noble gases?"
+  },
+  {
+    "id": "ELQ-033",
+    "question": "Which element is an alkaline earth metal?"
+  },
+  {
+    "id": "ELQ-034",
+    "question": "Which element is an alkali metal?"
+  },
+  {
+    "id": "ELQ-035",
+    "question": "Which pair shares a period?"
+  },
+  {
+    "id": "ELQ-036",
+    "question": "Which pair shares a group?"
+  },
+  {
+    "id": "ELQ-037",
+    "question": "What is the period number of calcium?"
+  },
+  {
+    "id": "ELQ-038",
+    "question": "What is the group number of carbon?"
+  },
+  {
+    "id": "ELQ-039",
+    "question": "Which listed element is in period 2?"
+  },
+  {
+    "id": "ELQ-040",
+    "question": "Hydrogen is usually placed above lithium. Which statement is still true?"
+  },
+  {
+    "id": "ELQ-041",
+    "question": "Which location matches aluminium?"
+  },
+  {
+    "id": "ELQ-042",
+    "question": "A neutral atom has shells populated 2, 8, 7. Which location fits?"
+  },
+  {
+    "id": "ELQ-043",
+    "question": "Which set consists entirely of period 3 elements?"
+  },
+  {
+    "id": "ELQ-044",
+    "question": "A card needs a group 2 element below magnesium. Which choice fits?"
+  },
+  {
+    "id": "ELQ-045",
+    "question": "Which element is directly above sulfur in the same group?"
+  },
+  {
+    "id": "ELQ-046",
+    "question": "Which description fits silicon better than phosphorus?"
+  },
+  {
+    "id": "ELQ-047",
+    "question": "Which pair lies in the same group but in different periods?"
+  },
+  {
+    "id": "ELQ-048",
+    "question": "A student writes 'chlorine: period 17, group 3'. What correction is needed?"
+  },
+  {
+    "id": "ELQ-049",
+    "question": "Which shared feature best explains the chemistry of F and Cl?"
+  },
+  {
+    "id": "ELQ-050",
+    "question": "Which element lies in the same period as Na and the same group as C?"
+  },
+  {
+    "id": "ELQ-051",
+    "question": "An unknown neutral atom has one more occupied shell than fluorine and the same outer-shell electron count. Which element fits?"
+  },
+  {
+    "id": "ELQ-052",
+    "question": "A puzzle requires a period 3 main-group element with two fewer valence electrons than chlorine. Which group is required?"
+  },
+  {
+    "id": "ELQ-053",
+    "question": "Among the first twenty elements, two neutral atoms share a group, occupy periods 2 and 4, and contain 22 electrons in total. Which pair fits all clues?"
+  },
+  {
+    "id": "ELQ-054",
+    "question": "A neutral atom has three occupied shells and a filled outer 3p subshell. Where is it located?"
+  },
+  {
+    "id": "ELQ-055",
+    "question": "An element is in period 3. Its group number is two greater than silicon's. Which element is it?"
+  },
+  {
+    "id": "ELQ-056",
+    "question": "A student puts He and Be together in group 2 because each has two valence electrons. Which comparison identifies the flaw in both the grouping rule and the shell model?"
+  },
+  {
+    "id": "ELQ-057",
+    "question": "Which intersection identifies an element with three occupied shells and the same group as nitrogen?"
+  },
+  {
+    "id": "ELQ-058",
+    "question": "A learner moves one period down from neon without changing group. How do Z and occupied-shell count change?"
+  },
+  {
+    "id": "ELQ-059",
+    "question": "Which placement satisfies all three clues: main-group atom, period 3, four outer-shell electrons?"
+  },
+  {
+    "id": "ELQ-060",
+    "question": "An unknown is in the same group as calcium and the same period as chlorine. Which neutral shell population is expected?"
+  },
+  {
+    "id": "ELQ-061",
+    "question": "What is the maximum occupancy of one orbital?"
+  },
+  {
+    "id": "ELQ-062",
+    "question": "Which subshell can hold at most six electrons?"
+  },
+  {
+    "id": "ELQ-063",
+    "question": "Which configuration describes ground-state hydrogen?"
+  },
+  {
+    "id": "ELQ-064",
+    "question": "What does the 4 in 2p4 represent?"
+  },
+  {
+    "id": "ELQ-065",
+    "question": "Which configuration describes ground-state helium?"
+  },
+  {
+    "id": "ELQ-066",
+    "question": "Which subshell fills immediately after 2s in the ground-state sequence for light atoms?"
+  },
+  {
+    "id": "ELQ-067",
+    "question": "Which subshell has five orbitals?"
+  },
+  {
+    "id": "ELQ-068",
+    "question": "What is the maximum electron capacity of an s subshell?"
+  },
+  {
+    "id": "ELQ-069",
+    "question": "What does a noble-gas symbol in square brackets replace in a condensed configuration?"
+  },
+  {
+    "id": "ELQ-070",
+    "question": "Which principle requires paired electrons in one orbital to have opposite spins?"
+  },
+  {
+    "id": "ELQ-071",
+    "question": "Which ground-state configuration belongs to carbon?"
+  },
+  {
+    "id": "ELQ-072",
+    "question": "A neutral atom has configuration [Ne]3s2 3p3. How many electrons does it have?"
+  },
+  {
+    "id": "ELQ-073",
+    "question": "Which configuration is the ground state of sodium?"
+  },
+  {
+    "id": "ELQ-074",
+    "question": "Which entry violates a subshell capacity?"
+  },
+  {
+    "id": "ELQ-075",
+    "question": "How many unpaired electrons are in a ground-state nitrogen atom?"
+  },
+  {
+    "id": "ELQ-076",
+    "question": "Which condensed configuration represents calcium?"
+  },
+  {
+    "id": "ELQ-077",
+    "question": "A diagram puts carbon's two 2p electrons together in one orbital while leaving two 2p orbitals empty. Which rule is not followed for the ground state?"
+  },
+  {
+    "id": "ELQ-078",
+    "question": "How many electrons are represented by [He]2s2 2p5?"
+  },
+  {
+    "id": "ELQ-079",
+    "question": "Which ground-state configuration has a complete second shell and no third-shell electrons?"
+  },
+  {
+    "id": "ELQ-080",
+    "question": "A phosphorus atom has [Ne]3s2 3p3. Which shell contains its highest-n electrons?"
+  },
+  {
+    "id": "ELQ-081",
+    "question": "A neutral atom has [Ne]3s2 3p4. What combination correctly gives its element and unpaired-electron count?"
+  },
+  {
+    "id": "ELQ-082",
+    "question": "A learner proposes 1s2 2s2 2p6 3s1 3p1 for ground-state Mg. Which correction keeps 12 electrons and lowers the energy?"
+  },
+  {
+    "id": "ELQ-083",
+    "question": "Which neutral atom has exactly two unpaired electrons and a highest occupied shell of n = 2 in its ground state?"
+  },
+  {
+    "id": "ELQ-084",
+    "question": "A neutral ground-state atom has a filled 1s subshell and three second-shell electrons. How many of its electrons are paired and how many are unpaired?"
+  },
+  {
+    "id": "ELQ-085",
+    "question": "Which pair has the same total electron count, but only the first entry is nitrogen's ground state?"
+  },
+  {
+    "id": "ELQ-086",
+    "question": "Two diagrams for five electrons share a filled 1s orbital. Diagram A puts the other three electrons separately in 2p; diagram B puts two in 2s and one in 2p. Which evaluation correctly applies energy order and orbital capacity?"
+  },
+  {
+    "id": "ELQ-087",
+    "question": "A neutral period 3 atom has one unpaired electron and a filled 3s subshell. Which listed configuration fits?"
+  },
+  {
+    "id": "ELQ-088",
+    "question": "Which statement correctly diagnoses [Ne]3s2 3p6 3d1 as a proposed ground-state configuration for K?"
+  },
+  {
+    "id": "ELQ-089",
+    "question": "Two opposite-spin electrons occupy one 2p orbital, and one electron occupies each other 2p orbital. With filled 1s and 2s, what are the element and total electron count?"
+  },
+  {
+    "id": "ELQ-090",
+    "question": "A ground-state neutral atom has a neon core and equal populations in its 3s and 3p subshells, both occupied. Which configuration fits?"
+  },
+  {
+    "id": "ELQ-091",
+    "question": "For a main-group atom, what does 'outer-shell valence electrons' count?"
+  },
+  {
+    "id": "ELQ-092",
+    "question": "How many outer-shell electrons does neutral lithium have?"
+  },
+  {
+    "id": "ELQ-093",
+    "question": "Which neutral atom has a full first shell containing two valence electrons?"
+  },
+  {
+    "id": "ELQ-094",
+    "question": "How many valence electrons does neutral oxygen have?"
+  },
+  {
+    "id": "ELQ-095",
+    "question": "Which neutral main-group atom has eight valence electrons?"
+  },
+  {
+    "id": "ELQ-096",
+    "question": "A shell diagram reads 2, 8, 1. What is its valence count?"
+  },
+  {
+    "id": "ELQ-097",
+    "question": "How many valence electrons does a neutral group 16 atom have in the usual main-group pattern?"
+  },
+  {
+    "id": "ELQ-098",
+    "question": "Which electrons are called core electrons in a main-group atom?"
+  },
+  {
+    "id": "ELQ-099",
+    "question": "Which neutral atom has more valence electrons, Na or Mg?"
+  },
+  {
+    "id": "ELQ-100",
+    "question": "How many valence electrons appear in [Ne]3s2 3p1?"
+  },
+  {
+    "id": "ELQ-101",
+    "question": "Which pair has the same outer-shell valence count?"
+  },
+  {
+    "id": "ELQ-102",
+    "question": "For neutral sulfur, how many core electrons accompany six valence electrons?"
+  },
+  {
+    "id": "ELQ-103",
+    "question": "A neutral atom has 13 electrons and ten core electrons. What is its valence count?"
+  },
+  {
+    "id": "ELQ-104",
+    "question": "Which outer configuration represents five valence electrons in period 3?"
+  },
+  {
+    "id": "ELQ-105",
+    "question": "A student counts only the 3p electrons in chlorine as valence electrons. What has been missed?"
+  },
+  {
+    "id": "ELQ-106",
+    "question": "Which atom has two valence electrons but more than one occupied shell?"
+  },
+  {
+    "id": "ELQ-107",
+    "question": "How many dots would an introductory Lewis symbol show for neutral nitrogen?"
+  },
+  {
+    "id": "ELQ-108",
+    "question": "Which change in an atom model leaves the neutral element's valence pattern unchanged?"
+  },
+  {
+    "id": "ELQ-109",
+    "question": "In [Ar]4s2 for neutral calcium, which electrons are valence electrons under the outer-shell convention?"
+  },
+  {
+    "id": "ELQ-110",
+    "question": "Which neutral pair differs by one valence electron while occupying the same period?"
+  },
+  {
+    "id": "ELQ-111",
+    "question": "A neutral main-group atom has ten core electrons and twice as many valence electrons as boron. What is the element?"
+  },
+  {
+    "id": "ELQ-112",
+    "question": "A model has three occupied shells and four valence electrons. How many total electrons does the neutral ground-state atom have?"
+  },
+  {
+    "id": "ELQ-113",
+    "question": "Two neutral atoms each have six valence electrons. One has eight total electrons and the other sixteen. What differs in their core-electron counts?"
+  },
+  {
+    "id": "ELQ-114",
+    "question": "A learner draws six dots for phosphorus because its mass number is 31. Which revision has a valid reason?"
+  },
+  {
+    "id": "ELQ-115",
+    "question": "A neutral period 2 atom has twice as many core electrons as valence electrons. Which atom fits?"
+  },
+  {
+    "id": "ELQ-116",
+    "question": "Which neutral period 3 atom has a core-to-valence electron ratio of 2:1?"
+  },
+  {
+    "id": "ELQ-117",
+    "question": "A neutral atom's outer shell is n = 3 and contains equal numbers of s and p electrons in its ground state. What is its valence count?"
+  },
+  {
+    "id": "ELQ-118",
+    "question": "A helium atom and a neon atom are both closed-shell atoms. A learner predicts equal valence counts and equal occupied-shell counts. Which ordered comparison corrects both predictions?"
+  },
+  {
+    "id": "ELQ-119",
+    "question": "A neutral ground-state atom has 18 electrons. A student calls 3p6 the entire valence set and labels the other twelve electrons core. Which correction fixes both counts?"
+  },
+  {
+    "id": "ELQ-120",
+    "question": "A neutral period 3 atom has one more valence electron than silicon and one fewer than sulfur. What are its core and valence counts?"
+  },
+  {
+    "id": "ELQ-121",
+    "question": "What is first ionization energy?"
+  },
+  {
+    "id": "ELQ-122",
+    "question": "Which general covalent-radius trend is expected down a main-group column?"
+  },
+  {
+    "id": "ELQ-123",
+    "question": "Across a main-group period from left to right, what is the general covalent-radius trend?"
+  },
+  {
+    "id": "ELQ-124",
+    "question": "Which neutral atom has the larger covalent radius, Li or Na?"
+  },
+  {
+    "id": "ELQ-125",
+    "question": "Which neutral atom generally holds its outer electron more tightly, Li or K?"
+  },
+  {
+    "id": "ELQ-126",
+    "question": "Which effect describes inner electrons reducing the nuclear attraction felt by outer electrons?"
+  },
+  {
+    "id": "ELQ-127",
+    "question": "For the same element, how does a simple cation usually compare in size with its neutral parent?"
+  },
+  {
+    "id": "ELQ-128",
+    "question": "For the same element, how does a simple anion usually compare in size with its neutral parent?"
+  },
+  {
+    "id": "ELQ-129",
+    "question": "Which statement about removing an electron from a gaseous ground-state atom is correct?"
+  },
+  {
+    "id": "ELQ-130",
+    "question": "Which feature generally increases metallic character down a main-group column?"
+  },
+  {
+    "id": "ELQ-131",
+    "question": "Why does covalent radius generally decrease from Na toward Cl across period 3?"
+  },
+  {
+    "id": "ELQ-132",
+    "question": "Which ordering gives increasing covalent radius within the halogens?"
+  },
+  {
+    "id": "ELQ-133",
+    "question": "Which ion is smaller in the isoelectronic pair Na+ and Mg2+?"
+  },
+  {
+    "id": "ELQ-134",
+    "question": "Which ion is larger in the isoelectronic pair O2- and F-?"
+  },
+  {
+    "id": "ELQ-135",
+    "question": "Why is the first ionization energy of B lower than that of Be despite its higher Z?"
+  },
+  {
+    "id": "ELQ-136",
+    "question": "Why is oxygen's first ionization energy lower than nitrogen's?"
+  },
+  {
+    "id": "ELQ-137",
+    "question": "A homonuclear bond has a nucleus-to-nucleus distance of 198 pm. What covalent radius follows from this definition?"
+  },
+  {
+    "id": "ELQ-138",
+    "question": "For one element, how does the second ionization energy compare with the first?"
+  },
+  {
+    "id": "ELQ-139",
+    "question": "Which comparison correctly avoids mixing radius definitions?"
+  },
+  {
+    "id": "ELQ-140",
+    "question": "Which neutral atom has the lower first ionization energy, Na or Mg?"
+  },
+  {
+    "id": "ELQ-141",
+    "question": "Rank these ten-electron ions from smallest to largest: O2-, Na+, Mg2+, Al3+."
+  },
+  {
+    "id": "ELQ-142",
+    "question": "A classroom data row gives successive ionization energies 590, 1145 and 4912 kJ/mol for a main-group atom. What does the large jump suggest?"
+  },
+  {
+    "id": "ELQ-143",
+    "question": "Another row gives first and second ionization energies 419 and 3052 kJ/mol. Which outer-shell pattern best fits this large jump?"
+  },
+  {
+    "id": "ELQ-144",
+    "question": "Which explanation reconciles increasing proton count with increasing radius from F to I?"
+  },
+  {
+    "id": "ELQ-145",
+    "question": "Using the same covalent-radius scale, F has radius 64 pm and I has radius 133 pm. By approximately what percentage does the radius increase from F to I, rounded to the nearest whole percent?"
+  },
+  {
+    "id": "ELQ-146",
+    "question": "Which conclusion follows from an isoelectronic sequence but not merely from equal valence counts?"
+  },
+  {
+    "id": "ELQ-147",
+    "question": "A learner predicts a monotonic rise in first ionization energy for Li, Be, B, C, N and O. Which two local drops require an explanation beyond that simple trend?"
+  },
+  {
+    "id": "ELQ-148",
+    "question": "A sketch places atom A above and to the right of B, but atom C below and to the right of B. No radii are supplied. Which reasoning correctly distinguishes the two comparisons?"
+  },
+  {
+    "id": "ELQ-149",
+    "question": "Two isoelectronic ions each have 18 electrons. One has 17 protons and the other 20. Which pairing and size relation are correct?"
+  },
+  {
+    "id": "ELQ-150",
+    "question": "A graph shows a small ionization-energy dip from Mg to Al. Which explanation is consistent with electron configurations?"
+  },
+  {
+    "id": "ELQ-151",
+    "question": "What is a cation?"
+  },
+  {
+    "id": "ELQ-152",
+    "question": "What is an anion?"
+  },
+  {
+    "id": "ELQ-153",
+    "question": "A neutral atom loses one electron. What charge does it acquire?"
+  },
+  {
+    "id": "ELQ-154",
+    "question": "A neutral atom gains two electrons. What charge does it acquire?"
+  },
+  {
+    "id": "ELQ-155",
+    "question": "Which particle count fixes whether an ion is still magnesium?"
+  },
+  {
+    "id": "ELQ-156",
+    "question": "How many electrons are in Na+ when Z = 11?"
+  },
+  {
+    "id": "ELQ-157",
+    "question": "How many electrons are in Cl- when Z = 17?"
+  },
+  {
+    "id": "ELQ-158",
+    "question": "Which notation describes an ion rather than a neutral atom?"
+  },
+  {
+    "id": "ELQ-159",
+    "question": "A model has 8 protons and 10 electrons. What is its charge?"
+  },
+  {
+    "id": "ELQ-160",
+    "question": "During ordinary ion formation by electron transfer, which count stays unchanged?"
+  },
+  {
+    "id": "ELQ-161",
+    "question": "A magnesium atom becomes Mg2+ in a paper model. Which change is correct?"
+  },
+  {
+    "id": "ELQ-162",
+    "question": "An Al3+ ion has Z = 13. How many electrons remain?"
+  },
+  {
+    "id": "ELQ-163",
+    "question": "Which species is isoelectronic with neon?"
+  },
+  {
+    "id": "ELQ-164",
+    "question": "An ion has 19 protons and 18 electrons. Which label is correct?"
+  },
+  {
+    "id": "ELQ-165",
+    "question": "A calcium ion contains 20 protons and has charge 2+. How many electrons does it contain?"
+  },
+  {
+    "id": "ELQ-166",
+    "question": "A learner changes oxygen to neon after adding two electrons. What is the correct diagnosis?"
+  },
+  {
+    "id": "ELQ-167",
+    "question": "Which ion has the same electron count as argon?"
+  },
+  {
+    "id": "ELQ-168",
+    "question": "A neutral sulfur atom with Z = 16 gains two electrons. Which count-and-charge pair follows?"
+  },
+  {
+    "id": "ELQ-169",
+    "question": "Which pair differs only in electron count if both have mass number 23?"
+  },
+  {
+    "id": "ELQ-170",
+    "question": "A table lists an ion with p = 12, n = 13 and e = 10. What are its mass number and charge?"
+  },
+  {
+    "id": "ELQ-171",
+    "question": "An ion has A = 27, 14 neutrons and 10 electrons. Which ion is it?"
+  },
+  {
+    "id": "ELQ-172",
+    "question": "An ion has charge 1-, 18 electrons and 20 neutrons. What is its mass number?"
+  },
+  {
+    "id": "ELQ-173",
+    "question": "A Mg2+ model gains one electron without any nuclear change. Which label and electron count result?"
+  },
+  {
+    "id": "ELQ-174",
+    "question": "Which set contains only species with ten electrons?"
+  },
+  {
+    "id": "ELQ-175",
+    "question": "Two species have the same A = 24 and Z = 12, but one has 12 electrons and one has 10. What relation holds?"
+  },
+  {
+    "id": "ELQ-176",
+    "question": "A paper model of Cl- loses two electrons. What is the resulting ion?"
+  },
+  {
+    "id": "ELQ-177",
+    "question": "Which proposed particle inventory is consistent with Ca-40 carrying charge 2+?"
+  },
+  {
+    "id": "ELQ-178",
+    "question": "A neutral atom and its 3+ ion together contain 23 electrons. What is the neutral atom's Z?"
+  },
+  {
+    "id": "ELQ-179",
+    "question": "Two ions each have ten electrons. One has charge 1+ and the other 3+. How do their proton counts compare?"
+  },
+  {
+    "id": "ELQ-180",
+    "question": "An ion has 15 neutrons, 10 electrons and charge 3+. Which complete identification fits?"
+  },
+  {
+    "id": "ELQ-181",
+    "question": "Which element has atomic number 1?"
+  },
+  {
+    "id": "ELQ-182",
+    "question": "An atom has six protons. Which element is it?"
+  },
+  {
+    "id": "ELQ-183",
+    "question": "Which element is represented by Na?"
+  },
+  {
+    "id": "ELQ-184",
+    "question": "A table card contains ten protons. Which name belongs on it?"
+  },
+  {
+    "id": "ELQ-185",
+    "question": "An atom has 12 protons. What is its element name?"
+  },
+  {
+    "id": "ELQ-186",
+    "question": "Which element is represented by K?"
+  },
+  {
+    "id": "ELQ-187",
+    "question": "Which element has a neutral ground-state shell pattern 2, 6?"
+  },
+  {
+    "id": "ELQ-188",
+    "question": "Which element is a period 3 noble gas?"
+  },
+  {
+    "id": "ELQ-189",
+    "question": "A learner sees Si on an element tile. Which full name should accompany that tile?"
+  },
+  {
+    "id": "ELQ-190",
+    "question": "An atom contains 9 protons and 10 neutrons. Which element is it?"
+  },
+  {
+    "id": "ELQ-191",
+    "question": "A neutral atom has eleven electrons. Which element is it?"
+  },
+  {
+    "id": "ELQ-192",
+    "question": "An atom has A = 31 and 16 neutrons. Which element is it?"
+  },
+  {
+    "id": "ELQ-193",
+    "question": "An ion has ten electrons and charge 2+. Which element forms this ion?"
+  },
+  {
+    "id": "ELQ-194",
+    "question": "Which element has neutral configuration [Ne]3s2 3p2?"
+  },
+  {
+    "id": "ELQ-195",
+    "question": "An unknown atom occupies period 2, group 17. What is it?"
+  },
+  {
+    "id": "ELQ-196",
+    "question": "A neutral atom has three occupied shells and two valence electrons. Which element is it?"
+  },
+  {
+    "id": "ELQ-197",
+    "question": "A card shows 18 protons and 22 neutrons. Which isotope name is correct?"
+  },
+  {
+    "id": "ELQ-198",
+    "question": "An ion has 17 protons and 18 electrons. Which element name remains correct?"
+  },
+  {
+    "id": "ELQ-199",
+    "question": "Which element has a neutral atom with four occupied shells and one valence electron among the first twenty elements?"
+  },
+  {
+    "id": "ELQ-200",
+    "question": "An atom has A = 24 and equal numbers of protons and neutrons. Which element is it?"
+  },
+  {
+    "id": "ELQ-201",
+    "question": "An ion has A = 35, 18 neutrons and charge 1-. Which element and electron count fit?"
+  },
+  {
+    "id": "ELQ-202",
+    "question": "A neutral period 3 atom has three unpaired electrons in its ground state. Which listed element fits?"
+  },
+  {
+    "id": "ELQ-203",
+    "question": "A nucleus has eight more neutrons than protons and mass number 48. Which element is it?"
+  },
+  {
+    "id": "ELQ-204",
+    "question": "An ion has eighteen electrons and charge 2+. Its nucleus contains twenty-two neutrons. Which isotope is it?"
+  },
+  {
+    "id": "ELQ-205",
+    "question": "A neutral atom has ten core electrons and one fewer valence electron than oxygen. Which element is it?"
+  },
+  {
+    "id": "ELQ-206",
+    "question": "An unknown neutral atom is in the same period as Mg and has two more protons than Al. Which element is it?"
+  },
+  {
+    "id": "ELQ-207",
+    "question": "A model has twice as many neutrons as protons and A = 18. Which element does its nucleus identify?"
+  },
+  {
+    "id": "ELQ-208",
+    "question": "Two neutral atoms together have 28 electrons. One is neon. Which is the other element?"
+  },
+  {
+    "id": "ELQ-209",
+    "question": "An unknown ion has the same electron count as Ne and two more protons than F. Which ion fits?"
+  },
+  {
+    "id": "ELQ-210",
+    "question": "A neutral atom's configuration ends in 3p4, and a card assigns it 18 neutrons. Which isotope label is consistent?"
+  },
+  {
+    "id": "ELQ-211",
+    "question": "Which symbol represents sodium?"
+  },
+  {
+    "id": "ELQ-212",
+    "question": "Which symbol represents potassium?"
+  },
+  {
+    "id": "ELQ-213",
+    "question": "Which symbol represents iron?"
+  },
+  {
+    "id": "ELQ-214",
+    "question": "Which symbol represents silver?"
+  },
+  {
+    "id": "ELQ-215",
+    "question": "Which symbol represents copper?"
+  },
+  {
+    "id": "ELQ-216",
+    "question": "Which name matches the symbol Sn?"
+  },
+  {
+    "id": "ELQ-217",
+    "question": "Which symbol represents gold?"
+  },
+  {
+    "id": "ELQ-218",
+    "question": "Which capitalization is the accepted symbol for magnesium?"
+  },
+  {
+    "id": "ELQ-219",
+    "question": "Which element does Pb represent?"
+  },
+  {
+    "id": "ELQ-220",
+    "question": "Which name matches Hg?"
+  },
+  {
+    "id": "ELQ-221",
+    "question": "Which pair correctly distinguishes cobalt from carbon followed by oxygen?"
+  },
+  {
+    "id": "ELQ-222",
+    "question": "A student writes 'CL' for one chlorine atom. Which replacement uses the accepted symbol?"
+  },
+  {
+    "id": "ELQ-223",
+    "question": "Which list correctly pairs all three names and symbols?"
+  },
+  {
+    "id": "ELQ-224",
+    "question": "Which pair of symbols denotes two different elements whose English names begin with 'sil'?"
+  },
+  {
+    "id": "ELQ-225",
+    "question": "Which entry is not an accepted symbol for one currently named element?"
+  },
+  {
+    "id": "ELQ-226",
+    "question": "In the written formula NaCl, which two elements are represented?"
+  },
+  {
+    "id": "ELQ-227",
+    "question": "Which formula-label reading correctly identifies all the elements in CaCO3?"
+  },
+  {
+    "id": "ELQ-228",
+    "question": "A card pairs 'copper: Co' and 'cobalt: Cu'. What correction is needed?"
+  },
+  {
+    "id": "ELQ-229",
+    "question": "Which written formula contains the symbol for potassium?"
+  },
+  {
+    "id": "ELQ-230",
+    "question": "Which pair of symbols correctly distinguishes nitrogen and nickel?"
+  },
+  {
+    "id": "ELQ-231",
+    "question": "On a paper model, 2Ca and Ca2+ appear on separate cards. Which interpretation is correct?"
+  },
+  {
+    "id": "ELQ-232",
+    "question": "A paper formula model is Al2(SO4)3. Which element-name and count statement is correct?"
+  },
+  {
+    "id": "ELQ-233",
+    "question": "A learner reads Na2CO3 as nitrogen, carbon and oxygen because 'Na starts with N'. Which correction is complete?"
+  },
+  {
+    "id": "ELQ-234",
+    "question": "Three paper formula units of CaCO3 are counted. How many atoms represented by two-letter element symbols appear in total?"
+  },
+  {
+    "id": "ELQ-235",
+    "question": "A paper display contains two Co atom cards and three CO molecule cards. What are the number of distinct elements and the total atom count represented?"
+  },
+  {
+    "id": "ELQ-236",
+    "question": "A paper formula has one calcium, two hydrogen and two oxygen atoms. Which formula correctly preserves symbols and counts?"
+  },
+  {
+    "id": "ELQ-237",
+    "question": "An inventory for MgSO4 lists magnesium, silicon and oxygen. Which revision fixes both the incorrect name and the oxygen count if it was listed as one?"
+  },
+  {
+    "id": "ELQ-238",
+    "question": "An app changes both CaCl2 and CoCl2 to uppercase before saving them. Which policy best prevents a chemical-symbol error, and why?"
+  },
+  {
+    "id": "ELQ-239",
+    "question": "A symbol puzzle uses one Na card, one N card and one Ne card. Their neutral atoms contain how many electrons in total?"
+  },
+  {
+    "id": "ELQ-240",
+    "question": "In two paper formula units of Al2O3 and one of CaCO3, how many different element symbols occur, and how many total oxygen atoms are counted?"
+  },
+  {
+    "id": "ELQ-241",
+    "question": "Which subatomic particle has a positive elementary charge?"
+  },
+  {
+    "id": "ELQ-242",
+    "question": "Which particle is electrically uncharged?"
+  },
+  {
+    "id": "ELQ-243",
+    "question": "Where are protons located in an atom?"
+  },
+  {
+    "id": "ELQ-244",
+    "question": "Which particle mainly occupies the region outside the nucleus?"
+  },
+  {
+    "id": "ELQ-245",
+    "question": "What is the mass number of an atom with 6 protons and 7 neutrons?"
+  },
+  {
+    "id": "ELQ-246",
+    "question": "What does Z stand for in atomic notation?"
+  },
+  {
+    "id": "ELQ-247",
+    "question": "How many electrons does a neutral atom with 5 protons have?"
+  },
+  {
+    "id": "ELQ-248",
+    "question": "Which particles account for nearly all the mass of an ordinary atom?"
+  },
+  {
+    "id": "ELQ-249",
+    "question": "Which expression gives the neutron count when A and Z are known?"
+  },
+  {
+    "id": "ELQ-250",
+    "question": "What does an atomic orbital describe rather than a fixed circular track?"
+  },
+  {
+    "id": "ELQ-251",
+    "question": "An atom has Z = 8 and A = 18. How many neutrons does it have?"
+  },
+  {
+    "id": "ELQ-252",
+    "question": "A neutral atom has 14 protons and 15 neutrons. Which inventory is correct?"
+  },
+  {
+    "id": "ELQ-253",
+    "question": "Which change in a paper atom model necessarily changes the element?"
+  },
+  {
+    "id": "ELQ-254",
+    "question": "A model contains 7 protons, 8 neutrons and 7 electrons. Which quantity is zero?"
+  },
+  {
+    "id": "ELQ-255",
+    "question": "An atom is labeled oxygen-17. With Z = 8, which nuclear composition is correct?"
+  },
+  {
+    "id": "ELQ-256",
+    "question": "Why can a nucleus be positively charged while an atom is neutral?"
+  },
+  {
+    "id": "ELQ-257",
+    "question": "An electron is removed from carbon-13. Which quantity remains exactly 13?"
+  },
+  {
+    "id": "ELQ-258",
+    "question": "A student says A = protons plus electrons. Which neutral example exposes the error?"
+  },
+  {
+    "id": "ELQ-259",
+    "question": "What distinguishes the mass number 12 from the measured mass of a carbon-12 atom expressed in u?"
+  },
+  {
+    "id": "ELQ-260",
+    "question": "Which statement correctly contrasts nuclear size and atomic size?"
+  },
+  {
+    "id": "ELQ-261",
+    "question": "A neutral atom contains 46 total protons, neutrons and electrons, and has Z = 15. What is A?"
+  },
+  {
+    "id": "ELQ-262",
+    "question": "A nucleus contains 26 particles, of which two more are neutrons than protons. What is Z?"
+  },
+  {
+    "id": "ELQ-263",
+    "question": "A neutral atom has A = 35 and 18 neutrons. How many total protons, neutrons and electrons does it contain?"
+  },
+  {
+    "id": "ELQ-264",
+    "question": "A model has A = 23 and ten electrons. Its charge is 1+. What is its neutron count?"
+  },
+  {
+    "id": "ELQ-265",
+    "question": "A learner checks two cards: X has Z = 8, A = 16, n = 9; Y has Z = 7, A = 15, n = 8. Which audit result is correct if Z and A are trusted?"
+  },
+  {
+    "id": "ELQ-266",
+    "question": "A neutral atom has equal proton and neutron counts and contains 36 total protons, neutrons and electrons. What is its mass number?"
+  },
+  {
+    "id": "ELQ-267",
+    "question": "An ion has A = 40, Z = 20 and 18 electrons. How many particles of the three types are present in total?"
+  },
+  {
+    "id": "ELQ-268",
+    "question": "A card lists p = 13, n = 14 and e = 10, but displays A = 24 and charge 3+. Which field needs correction?"
+  },
+  {
+    "id": "ELQ-269",
+    "question": "In a model, add one proton and one electron to neutral carbon-12 without changing its six neutrons. What results?"
+  },
+  {
+    "id": "ELQ-270",
+    "question": "Two neutral atoms have the same A = 40. One has Z = 18 and the other Z = 20. How do their neutron counts compare?"
+  },
+  {
+    "id": "ELQ-271",
+    "question": "What makes two atoms isotopes of the same element?"
+  },
+  {
+    "id": "ELQ-272",
+    "question": "Which pair consists of carbon isotopes?"
+  },
+  {
+    "id": "ELQ-273",
+    "question": "How many neutrons are in carbon-14 when Z = 6?"
+  },
+  {
+    "id": "ELQ-274",
+    "question": "Which property must be the same for oxygen-16 and oxygen-18?"
+  },
+  {
+    "id": "ELQ-275",
+    "question": "What does the 25 in magnesium-25 indicate?"
+  },
+  {
+    "id": "ELQ-276",
+    "question": "Which pair has the same mass number but belongs to different elements?"
+  },
+  {
+    "id": "ELQ-277",
+    "question": "Does changing neutron count alone change the chemical symbol of an element?"
+  },
+  {
+    "id": "ELQ-278",
+    "question": "Which isotope of hydrogen has one proton and one neutron?"
+  },
+  {
+    "id": "ELQ-279",
+    "question": "What does a fractional isotope abundance represent?"
+  },
+  {
+    "id": "ELQ-280",
+    "question": "What must the fractional abundances of all isotopes in a complete sample model sum to?"
+  },
+  {
+    "id": "ELQ-281",
+    "question": "How many more neutrons does oxygen-18 have than oxygen-16?"
+  },
+  {
+    "id": "ELQ-282",
+    "question": "A hypothetical isotope model has equal numbers of atoms with masses 10.0 u and 12.0 u. What is the mean atomic mass?"
+  },
+  {
+    "id": "ELQ-283",
+    "question": "A hypothetical sample contains 75% atoms of mass 20.0 u and 25% of mass 22.0 u. What is its mean atomic mass?"
+  },
+  {
+    "id": "ELQ-284",
+    "question": "A two-isotope classroom model has a mean much closer to its lighter isotope's mass. What follows?"
+  },
+  {
+    "id": "ELQ-285",
+    "question": "Why need no individual atom have the mass listed as a sample's weighted average?"
+  },
+  {
+    "id": "ELQ-286",
+    "question": "Which row correctly describes neutral magnesium-26 when Z = 12?"
+  },
+  {
+    "id": "ELQ-287",
+    "question": "Two atoms have p = 8, n = 8 and p = 8, n = 10. Which labels fit?"
+  },
+  {
+    "id": "ELQ-288",
+    "question": "A hypothetical two-isotope sample has masses 30.0 u and 32.0 u with abundances 60% and 40%. What is the mean?"
+  },
+  {
+    "id": "ELQ-289",
+    "question": "Which change increases the mean mass of a fixed two-isotope model?"
+  },
+  {
+    "id": "ELQ-290",
+    "question": "A model lists fractions 0.2, 0.3 and 0.4 for all isotopes present. What must be corrected before computing a complete sample mean?"
+  },
+  {
+    "id": "ELQ-291",
+    "question": "A hypothetical sample has two isotope masses, 24.0 u and 26.0 u, and a mean of 24.5 u. What fraction has mass 26.0 u?"
+  },
+  {
+    "id": "ELQ-292",
+    "question": "A paper isotope model contains 20 atoms of mass 10.0 u and 80 atoms of mass 11.0 u. What is the mean mass per atom?"
+  },
+  {
+    "id": "ELQ-293",
+    "question": "Two 100-atom models use masses 20.0 u and 22.0 u. Model A is 75% light; model B is 25% light. How much larger is B's mean mass?"
+  },
+  {
+    "id": "ELQ-294",
+    "question": "A hypothetical three-isotope model has masses 10.0, 11.0 and 12.0 u with fractions 0.2, 0.5 and 0.3. What is the mean?"
+  },
+  {
+    "id": "ELQ-295",
+    "question": "An isotope has two more neutrons than protons and A = 30. Which isotope is it?"
+  },
+  {
+    "id": "ELQ-296",
+    "question": "For masses 40.0 u and 42.0 u, a learner reports heavy-isotope fraction 1.25 and mean 42.5 u. Which judgment checks both numbers correctly?"
+  },
+  {
+    "id": "ELQ-297",
+    "question": "Two neutral isotopes of one element have mass numbers 24 and 26. Their combined neutron count is 26. Which proton and electron counts apply to each atom?"
+  },
+  {
+    "id": "ELQ-298",
+    "question": "A hypothetical sample has only masses 50.0 u and 54.0 u, with mean 53.0 u. In a 200-atom model, how many atoms have mass 54.0 u?"
+  },
+  {
+    "id": "ELQ-299",
+    "question": "A hypothetical isotope model has masses 10.0 u and 12.0 u in a 3:1 atom-count ratio. One heavy atom replaces one light atom in a 100-atom model. What is the new mean?"
+  },
+  {
+    "id": "ELQ-300",
+    "question": "A hypothetical sample has three isotope masses 20.0, 21.0 and 22.0 u. The first two fractions are equal, and the mean is 21.4 u. What is the fraction of the 22.0 u isotope?"
+  }
+]

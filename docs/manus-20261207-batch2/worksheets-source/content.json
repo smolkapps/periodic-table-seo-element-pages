@@ -1,0 +1,881 @@
+{
+  "title": "ElementaLearn Chemistry Worksheet Studio: Batch 2",
+  "date": "2026-12-06",
+  "sources": [
+    {
+      "id": "CF",
+      "title": "2.4 Chemical Formulas - Chemistry 2e | OpenStax",
+      "url": "https://openstax.org/books/chemistry-2e/pages/2-4-chemical-formulas",
+      "supports": "Subscripts, molecular and empirical formulas, representations",
+      "accessed": "2026-12-06"
+    },
+    {
+      "id": "IC",
+      "title": "2.6 Ionic and Molecular Compounds - Chemistry 2e | OpenStax",
+      "url": "https://openstax.org/books/chemistry-2e/pages/2-6-molecular-and-ionic-compounds",
+      "supports": "Formula units, monatomic and polyatomic ions, charge balance",
+      "accessed": "2026-12-06"
+    },
+    {
+      "id": "MM",
+      "title": "3.1 Formula Mass and the Mole Concept - Chemistry 2e | OpenStax",
+      "url": "https://openstax.org/books/chemistry-2e/pages/3-1-formula-mass-and-the-mole-concept",
+      "supports": "Formula mass, molar mass, counting entities and the mole",
+      "accessed": "2026-12-06"
+    },
+    {
+      "id": "PC",
+      "title": "3.2 Determining Empirical and Molecular Formulas - Chemistry 2e | OpenStax",
+      "url": "https://openstax.org/books/chemistry-2e/pages/3-2-determining-empirical-and-molecular-formulas",
+      "supports": "Mass percent, mass to mole ratios, empirical and molecular formulas",
+      "accessed": "2026-12-06"
+    },
+    {
+      "id": "BE",
+      "title": "4.1 Writing and Balancing Chemical Equations - Chemistry 2e | OpenStax",
+      "url": "https://openstax.org/books/chemistry-2e/pages/4-1-writing-and-balancing-chemical-equations",
+      "supports": "Coefficients, atom conservation and interpretation of equations",
+      "accessed": "2026-12-06"
+    },
+    {
+      "id": "ST",
+      "title": "4.3 Reaction Stoichiometry - Chemistry 2e | OpenStax",
+      "url": "https://openstax.org/books/chemistry-2e/pages/4-3-reaction-stoichiometry",
+      "supports": "Stoichiometric factors and amount calculations",
+      "accessed": "2026-12-06"
+    },
+    {
+      "id": "RY",
+      "title": "4.4 Reaction Yields - Chemistry 2e | OpenStax",
+      "url": "https://openstax.org/books/chemistry-2e/pages/4-4-reaction-yields",
+      "supports": "Limiting reactant, theoretical yield and percent yield",
+      "accessed": "2026-12-06"
+    },
+    {
+      "id": "LS",
+      "title": "7.3 Lewis Symbols and Structures - Chemistry 2e | OpenStax",
+      "url": "https://openstax.org/books/chemistry-2e/pages/7-3-lewis-symbols-and-structures",
+      "supports": "Valence budgets, bonding pairs, multiple bonds and lone pairs",
+      "accessed": "2026-12-06"
+    },
+    {
+      "id": "VS",
+      "title": "7.6 Molecular Structure and Polarity - Chemistry 2e | OpenStax",
+      "url": "https://openstax.org/books/chemistry-2e/pages/7-6-molecular-structure-and-polarity",
+      "supports": "Electron domains, shape and vector addition of bond dipoles",
+      "accessed": "2026-12-06"
+    },
+    {
+      "id": "CB",
+      "title": "7.2 Covalent Bonding - Chemistry 2e | OpenStax",
+      "url": "https://openstax.org/books/chemistry-2e/pages/7-2-covalent-bonding",
+      "supports": "Electronegativity, unequal sharing, partial charges",
+      "accessed": "2026-12-06"
+    },
+    {
+      "id": "IF",
+      "title": "10.1 Intermolecular Forces - Chemistry 2e | OpenStax",
+      "url": "https://openstax.org/books/chemistry-2e/pages/10-1-intermolecular-forces",
+      "supports": "Dispersion, dipole interactions and hydrogen bonding",
+      "accessed": "2026-12-06"
+    },
+    {
+      "id": "SS",
+      "title": "10.5 The Solid State of Matter - Chemistry 2e | OpenStax",
+      "url": "https://openstax.org/books/chemistry-2e/pages/10-5-the-solid-state-of-matter",
+      "supports": "Ionic and metallic conduction, molecular and network solids, carbon structures",
+      "accessed": "2026-12-06"
+    },
+    {
+      "id": "RX",
+      "title": "4.2 Classifying Chemical Reactions - Chemistry 2e | OpenStax",
+      "url": "https://openstax.org/books/chemistry-2e/pages/4-2-classifying-chemical-reactions",
+      "supports": "Oxidation states, reduction and oxidation, transfer and conservation",
+      "accessed": "2026-12-06"
+    },
+    {
+      "id": "HR",
+      "title": "17.1 Review of Redox Chemistry - Chemistry 2e | OpenStax",
+      "url": "https://openstax.org/books/chemistry-2e/pages/17-1-review-of-redox-chemistry",
+      "supports": "Balanced half-reactions and electron cancellation",
+      "accessed": "2026-12-06"
+    },
+    {
+      "id": "EM",
+      "title": "6.1 Electromagnetic Energy - Chemistry 2e | OpenStax",
+      "url": "https://openstax.org/books/chemistry-2e/pages/6-1-electromagnetic-energy",
+      "supports": "Line spectra, photon energy, frequency and wavelength",
+      "accessed": "2026-12-06"
+    },
+    {
+      "id": "BO",
+      "title": "6.2 The Bohr Model - Chemistry 2e | OpenStax",
+      "url": "https://openstax.org/books/chemistry-2e/pages/6-2-the-bohr-model",
+      "supports": "Energy levels, emission and absorption, hydrogen model limitations",
+      "accessed": "2026-12-06"
+    },
+    {
+      "id": "IS",
+      "title": "2.3 Atomic Structure and Symbolism - Chemistry 2e | OpenStax",
+      "url": "https://openstax.org/books/chemistry-2e/pages/2-3-atomic-structure-and-symbolism",
+      "supports": "Isotopes, mass spectra, intensities and weighted averages",
+      "accessed": "2026-12-06"
+    },
+    {
+      "id": "AW",
+      "title": "Abridged Standard Atomic Weights | Commission on Isotopic Abundances and Atomic Weights",
+      "url": "https://www.ciaaw.org/abridged-atomic-weights.htm",
+      "supports": "Abridged weights. Classroom molar masses may use rounded inputs.",
+      "accessed": "2026-12-06"
+    },
+    {
+      "id": "NI",
+      "title": "CODATA Value:    Avogadro constant",
+      "url": "https://physics.nist.gov/cgi-bin/cuu/Value?na",
+      "supports": "Avogadro constant, exact number per mole.",
+      "accessed": "2026-12-06"
+    },
+    {
+      "id": "VP",
+      "title": "OpenStax Chemistry 2e: 10.3 Phase Transitions",
+      "url": "https://openstax.org/books/chemistry-2e/pages/10-3-phase-transitions",
+      "supports": "Vapor pressure, boiling under specified external pressure and phase changes.",
+      "accessed": "2026-12-06"
+    },
+    {
+      "id": "MS",
+      "title": "Royal Society of Chemistry: Introduction to Mass Spectrometry",
+      "url": "https://edu.rsc.org/download?ac=12914",
+      "supports": "Ion charge, nominal peak assignments and relative intensities.",
+      "accessed": "2026-12-06"
+    }
+  ],
+  "units": [
+    {
+      "number": 21,
+      "title": "Formula detective",
+      "topic": "Reading chemical formulas and ionic formulas",
+      "sources": [
+        "CF",
+        "IC",
+        "BE"
+      ],
+      "levels": [
+        {
+          "code": "F",
+          "label": "Foundation",
+          "focus": "Read subscripts without changing their scope.",
+          "data": "Formula cards: CO2, MgCl2, Ca(OH)2. An omitted subscript is one; parentheses group atoms before multiplication.",
+          "questions": [
+            {
+              "prompt": "Which element is repeated in CO2? Give its count per molecule.",
+              "answer": "Oxygen: 2 atoms. The subscript is beside O, not C."
+            },
+            {
+              "prompt": "In MgCl2 identify the positive and negative ions, given Mg2+ and Cl−. Why is the formula neutral?",
+              "answer": "One Mg2+ is paired in the ledger with two Cl−. The net charge is 0 elementary charges."
+            },
+            {
+              "prompt": "Write an expanded word inventory for the hydroxide card.",
+              "answer": "Calcium: 1; oxygen: 2; hydrogen: 2. The outside multiplier belongs to the whole OH group."
+            }
+          ]
+        },
+        {
+          "code": "A",
+          "label": "Apply",
+          "focus": "Build a neutral formula without altering an ion.",
+          "data": "Use aluminium Al3+, calcium Ca2+, oxide O2− and nitrate NO3−. Keep polyatomic ions intact.",
+          "questions": [
+            {
+              "prompt": "Construct the smallest neutral formula for aluminium oxide. Show the two signed subtotals.",
+              "answer": "Al2O3: positive subtotal +6; negative subtotal −6. Neither whole-ion count can be reduced while keeping their ratio."
+            },
+            {
+              "prompt": "Balance calcium with nitrate. Explain the placement of the parentheses.",
+              "answer": "Ca(NO3)2. The chloride-style shortcut of adding a subscript after oxygen alone would not repeat nitrogen. Each nitrate supplies one negative charge."
+            },
+            {
+              "prompt": "How many oxygen atoms do three calcium nitrate formula units represent?",
+              "answer": "18 oxygen atoms. Count the oxygen sites in each nitrate, nitrates per unit and units in the sample."
+            }
+          ]
+        },
+        {
+          "code": "C",
+          "label": "Challenge",
+          "focus": "Decide which conclusions a formula-unit diagram warrants.",
+          "data": "A model crystal contains only X3+ and Y2− ions. An artist boxes groups of two X and three Y. The boxes are a counting device, not particle boundaries.",
+          "questions": [
+            {
+              "prompt": "Does each box balance charge? Show both signs in a single sum.",
+              "answer": "Yes. Two lots of +3 cancel three lots of −2. Net charge = 0."
+            },
+            {
+              "prompt": "A region contains 16 X ions and exactly the matching number of Y ions. How many Y ions are there?",
+              "answer": "24 Y ions. Scale both entries of the smallest neutral ratio by the same factor."
+            },
+            {
+              "prompt": "Does counting neutral boxes show that the solid contains isolated molecules? State what else you need.",
+              "answer": "No. It establishes a composition ratio; an extended lattice can be partitioned on paper. Evidence about spatial connectivity would be needed for the structural claim."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 22,
+      "title": "From the balance to particles",
+      "topic": "Molar mass and counting entities",
+      "sources": [
+        "MM",
+        "AW",
+        "NI",
+        "CF"
+      ],
+      "levels": [
+        {
+          "code": "F",
+          "label": "Foundation",
+          "focus": "Use grams per mole in both directions.",
+          "data": "Working molar masses rounded for this sheet: Mg 24 g/mol, O2 32 g/mol. The samples are hypothetical, pure and of ordinary isotope composition.",
+          "questions": [
+            {
+              "prompt": "A magnesium strip has mass 12 g. Find its amount, showing the cancelling unit.",
+              "answer": "12 g divided by 24 g/mol gives 0.50 mol Mg atoms; grams cancel."
+            },
+            {
+              "prompt": "What mass would 0.25 mol O2 have?",
+              "answer": "8 g. Multiply the number of moles by the mass per mole of O2 molecules."
+            },
+            {
+              "prompt": "Is a mole of O2 the same count of atoms as a mole of Mg? Name what each mole counts.",
+              "answer": "No. One counts oxygen molecules, each containing two atoms, and the other counts magnesium atoms. Their counts of named entities match, not their total atom counts."
+            }
+          ]
+        },
+        {
+          "code": "A",
+          "label": "Apply",
+          "focus": "Carry a named entity through two conversions.",
+          "data": "For this model use CO2 at 44 g/mol and the rounded Avogadro constant 6.02 × 10^23 per mole. A sample has mass 11 g.",
+          "questions": [
+            {
+              "prompt": "Calculate moles of CO2 molecules before converting to any other entity.",
+              "answer": "0.25 mol CO2. The result is a quarter of the amount in a 44 g portion."
+            },
+            {
+              "prompt": "Find the oxygen atom amount in this sample. Show the formula factor.",
+              "answer": "0.50 mol O atoms. Each CO2 molecule contributes two oxygen positions."
+            },
+            {
+              "prompt": "How many oxygen atoms is this, using the stated constant? Give scientific notation.",
+              "answer": "3.01 × 10^23 O atoms. Apply the count per mole to moles of atoms, not to grams."
+            }
+          ]
+        },
+        {
+          "code": "C",
+          "label": "Challenge",
+          "focus": "Spot a quantity that a balance cannot identify on its own.",
+          "data": "Hypothetical samples: P is 16 g O2; Q is 22 g CO2. Use O2 at 32 g/mol and CO2 at 44 g/mol.",
+          "questions": [
+            {
+              "prompt": "Which contains more molecules? Calculate both amounts and explain.",
+              "answer": "They tie: P 0.50 mol and Q 0.50 mol molecules. Equal amounts have equal counts of the named entities."
+            },
+            {
+              "prompt": "Which contains more atoms of all kinds? Calculate the two atom amounts.",
+              "answer": "P: 1.00 mol atoms. Q: 1.50 mol atoms. Each CO2 molecule includes an extra carbon position."
+            },
+            {
+              "prompt": "Could someone reach the molecule-count result using only the two mass readings, with no identities or molar masses? Explain.",
+              "answer": "No. Mass comparisons without a mass-per-mole factor do not fix molecule counts. Different substances can place different amounts on the same balance reading."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 23,
+      "title": "Two ways to describe composition",
+      "topic": "Mass composition and empirical and molecular formulas",
+      "sources": [
+        "PC",
+        "MM",
+        "AW",
+        "CF"
+      ],
+      "levels": [
+        {
+          "code": "F",
+          "label": "Foundation",
+          "focus": "Distinguish mass fraction from an atom count.",
+          "data": "A hypothetical dry sample of compound X contains 4 g A and 12 g B, and nothing else. These are model components, not real element symbols to look up.",
+          "questions": [
+            {
+              "prompt": "Find the total sample mass.",
+              "answer": "16 g. Include both element contributions in the whole."
+            },
+            {
+              "prompt": "Find A's percentage by mass.",
+              "answer": "25% A. Divide A's mass by total mass, not B's mass."
+            },
+            {
+              "prompt": "Does more B by mass prove more B atoms? Specify what information is missing.",
+              "answer": "No. One needs the molar masses of A and B to turn their masses into comparable amounts of atoms."
+            }
+          ]
+        },
+        {
+          "code": "A",
+          "label": "Apply",
+          "focus": "Recover an empirical ratio from component masses.",
+          "data": "Model analysis of a pure compound: 6 g carbon, 1 g hydrogen, 8 g oxygen. For this sheet use C 12, H 1 and O 16 g/mol.",
+          "questions": [
+            {
+              "prompt": "Convert each mass to moles of the element's atoms.",
+              "answer": "C 0.50 mol; H 1.00 mol; O 0.50 mol. Each element needs its own mass-per-mole factor."
+            },
+            {
+              "prompt": "Normalize to the smallest amount. Write the empirical formula.",
+              "answer": "C:H:O = 1:2:1, giving CH2O."
+            },
+            {
+              "prompt": "Could the actual molecules be bigger? Give a formula compatible with the ratio.",
+              "answer": "Yes. C2H4O2 is one possible multiple. The composition data alone do not establish that particular molecular size."
+            }
+          ]
+        },
+        {
+          "code": "C",
+          "label": "Challenge",
+          "focus": "Check formula size against an independent mass measurement.",
+          "data": "An empirical formula is CH2O. A separate measurement gives molecular molar mass 90 g/mol. Use C 12, H 1, O 16 g/mol throughout this model.",
+          "questions": [
+            {
+              "prompt": "Find the mass per mole of empirical units.",
+              "answer": "30 g/mol of empirical units. Include both hydrogen positions."
+            },
+            {
+              "prompt": "Recover the molecular formula, with a multiplier justified in units.",
+              "answer": "Multiplier = 3. Both masses use g/mol, so the ratio is dimensionless. The formula is C3H6O3."
+            },
+            {
+              "prompt": "A partner claims multiplying the formula triples the carbon mass percent. Test the claim numerically.",
+              "answer": "False. Carbon is 40% of the empirical-unit mass and 40% of the molecular mass. All mass contributions scale together."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 24,
+      "title": "The reaction ledger",
+      "topic": "Balancing equations and stoichiometric factors",
+      "sources": [
+        "BE",
+        "ST",
+        "MM",
+        "AW"
+      ],
+      "levels": [
+        {
+          "code": "F",
+          "label": "Foundation",
+          "focus": "Balance atom rows before using a reaction ratio.",
+          "data": "Paper equation: Mg + O2 → MgO. Do not change any chemical formula. A coefficient multiplies its entire formula.",
+          "questions": [
+            {
+              "prompt": "With all coefficients equal to one, which element fails the conservation test? Explain.",
+              "answer": "Oxygen. There are 2 oxygen positions on the left but 1 on the right. The magnesium row already matches."
+            },
+            {
+              "prompt": "Write the equation in its lowest whole-number coefficients.",
+              "answer": "2 Mg + O2 → 2 MgO. In the order printed the coefficients are 2, 1, 2."
+            },
+            {
+              "prompt": "Why not make the product MgO2 instead of adding coefficients?",
+              "answer": "That changes the product's composition, so it is not a repair of this equation. Balancing means changing how many intact formulas participate."
+            }
+          ]
+        },
+        {
+          "code": "A",
+          "label": "Apply",
+          "focus": "Convert through moles rather than equating gram amounts.",
+          "data": "CaCO3 → CaO + CO2. Assume complete decomposition, no other reactions. Use 100 g/mol for CaCO3, 56 g/mol for CaO and 44 g/mol for CO2. Start with 25 g CaCO3.",
+          "questions": [
+            {
+              "prompt": "Find the reacting amount of CaCO3 and the amount of CO2 formed.",
+              "answer": "Reactant 0.25 mol; product 0.25 mol CO2. Equal coefficients give equal molar changes."
+            },
+            {
+              "prompt": "Calculate the CO2 mass.",
+              "answer": "11 g CO2. Equal amounts do not mean equal masses of the two substances."
+            },
+            {
+              "prompt": "Find the CaO mass, then use mass conservation as a separate check.",
+              "answer": "14 g CaO. Adding both product masses gives 25 g, the initial mass in this closed accounting."
+            }
+          ]
+        },
+        {
+          "code": "C",
+          "label": "Challenge",
+          "focus": "Audit coefficients against mass and atom conservation.",
+          "data": "Model: 4 Al + 3 O2 → 2 Al2O3. All amounts below are molar changes in this reaction. Use rounded masses Al 27, O2 32 and Al2O3 102 g/mol.",
+          "questions": [
+            {
+              "prompt": "For 0.60 mol O2 consumed, how many moles of Al are needed? Place Al in the numerator of your factor.",
+              "answer": "0.80 mol Al. The factor converts reactant oxygen to the other reactant."
+            },
+            {
+              "prompt": "What product mass would form from that oxygen with enough aluminium?",
+              "answer": "40.8 g Al2O3. Convert through the predicted product amount before applying its molar mass."
+            },
+            {
+              "prompt": "A partner treats the coefficient ratio 4:3 as a mass ratio. Refute it using one complete stoichiometric batch.",
+              "answer": "The masses are 108 g Al and 96 g O2. Their gram ratio is not four to three. Different molar masses weight the coefficients differently."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 25,
+      "title": "What can the reaction deliver?",
+      "topic": "Limiting reactants and reaction yield",
+      "sources": [
+        "RY",
+        "ST",
+        "PC"
+      ],
+      "levels": [
+        {
+          "code": "F",
+          "label": "Foundation",
+          "focus": "Find the limiting supply by counting complete sets.",
+          "data": "Paper model: 2 A + B → A2B. Start with 10 A tokens and 7 B tokens; keep tokens whole. No other products form.",
+          "questions": [
+            {
+              "prompt": "How many complete groups can each pile support on its own?",
+              "answer": "A can supply 5 groups and B can supply 7. Each group needs both resources."
+            },
+            {
+              "prompt": "Which pile limits the number of product groups? Give that number.",
+              "answer": "A limits production to 5 groups. The larger B capacity cannot be realized without more A."
+            },
+            {
+              "prompt": "After all possible groups are formed, what remains unused?",
+              "answer": "2 B tokens and 0 A tokens. Check that used and unused totals reproduce the starting piles."
+            }
+          ]
+        },
+        {
+          "code": "A",
+          "label": "Apply",
+          "focus": "Separate product capacity from actual recovery.",
+          "data": "Model: N2 + 3 H2 → 2 NH3. A paper ledger starts with 1.0 mol N2 and 2.4 mol H2. Only the written reaction occurs.",
+          "questions": [
+            {
+              "prompt": "Calculate the possible NH3 amount from each supply considered separately.",
+              "answer": "N2 supports 2.0 mol NH3; H2 supports 1.6 mol. Treat the other reactant as unlimited for each capacity calculation."
+            },
+            {
+              "prompt": "Choose the theoretical amount and identify the excess reactant.",
+              "answer": "Theory gives 1.6 mol NH3, limited by H2. Nitrogen is in excess."
+            },
+            {
+              "prompt": "If 1.2 mol pure NH3 is recovered, what percentage of that theoretical amount is recovered?",
+              "answer": "75%. The excess reactant's larger prediction is not the denominator."
+            }
+          ]
+        },
+        {
+          "code": "C",
+          "label": "Challenge",
+          "focus": "Separate purity, theoretical yield and recovery.",
+          "data": "Theory predicts 18 g of pure target. A hypothetical recovered solid weighs 20 g and is 72% target by mass. The remaining material is not target compound.",
+          "questions": [
+            {
+              "prompt": "If all recovered material were mistaken for target, what apparent yield would be reported? Round to one decimal place.",
+              "answer": "111.1%. A value above the calculated maximum signals that the compared masses need checking."
+            },
+            {
+              "prompt": "Correct the measured mass for purity and calculate target yield.",
+              "answer": "Pure target = 14.4 g. Corrected yield = 80%. Purity and yield have different denominators."
+            },
+            {
+              "prompt": "Does the corrected yield prove that the unrecovered fraction never formed? Give a different explanation consistent with the data.",
+              "answer": "No. Some target may have formed but not been recovered. The endpoint masses alone do not distinguish incomplete reaction from losses during recovery."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 26,
+      "title": "From a flat sketch to a shape",
+      "topic": "Lewis structures and molecular geometry",
+      "sources": [
+        "LS",
+        "VS"
+      ],
+      "levels": [
+        {
+          "code": "F",
+          "label": "Foundation",
+          "focus": "Keep bonding and nonbonding pairs in one budget.",
+          "data": "Model molecule: H2O. Neutral H contributes one valence electron and O contributes six. Represent a shared pair by a single line.",
+          "questions": [
+            {
+              "prompt": "How many valence electrons are available? Show what each element contributes.",
+              "answer": "8 electrons. Hydrogen contributes twice because two H atoms are present."
+            },
+            {
+              "prompt": "Draw the two O to H single bonds. How many electrons are not yet placed?",
+              "answer": "4 electrons remain. Draw them as 2 lone pairs on oxygen."
+            },
+            {
+              "prompt": "Why does a flat H to O to H sketch with no lone-pair marks give an incomplete account?",
+              "answer": "It shows connectivity but omits the nonbonding charge regions around oxygen. The two bonds do not force a straight arrangement."
+            }
+          ]
+        },
+        {
+          "code": "A",
+          "label": "Apply",
+          "focus": "Name a shape only after counting all central domains.",
+          "data": "Compare NH3 and CH4. Use valence contributions N 5, C 4, H 1. Each bond here is a single bond. The simple VSEPR model puts four domains tetrahedrally.",
+          "questions": [
+            {
+              "prompt": "Compare their total valence budgets and the central lone pairs left after bonding.",
+              "answer": "NH3: 8 electrons, 1 central lone pair. CH4: 8 electrons, 0 central lone pairs."
+            },
+            {
+              "prompt": "Give the molecular shape for each and explain why the equal budgets do not force equal shapes.",
+              "answer": "NH3 is trigonal pyramidal; CH4 is tetrahedral. One of nitrogen's domains is a lone pair rather than a direction leading to another atom."
+            },
+            {
+              "prompt": "In a methane photograph, two H labels overlap. Is that evidence for fewer domains? Explain.",
+              "answer": "No. A projection can superimpose different directions. Rotate the model or add depth cues before counting directions from the image."
+            }
+          ]
+        },
+        {
+          "code": "C",
+          "label": "Challenge",
+          "focus": "Choose the correct level of description for a multiple bond.",
+          "data": "Compare O=C=O and water. Carbon brings four valence electrons, oxygen six, hydrogen one. A multiple bond to one neighbour counts as one VSEPR domain.",
+          "questions": [
+            {
+              "prompt": "For CO2, find the budget and the number of electrons used by the two double bonds.",
+              "answer": "Budget 16; shared in the bonds 8 electrons. The remainder forms lone pairs on terminal oxygens in this structure."
+            },
+            {
+              "prompt": "Contrast the number of shared pairs around carbon in CO2 with the number of bond directions. Predict the molecular shape.",
+              "answer": "4 shared pairs, but 2 directions. With no central lone pairs these directions lie opposite, so CO2 is linear."
+            },
+            {
+              "prompt": "Both water and CO2 have two terminal atoms. Explain the different shapes without appealing to how the names are printed.",
+              "answer": "Water's oxygen has two additional lone-pair domains, giving a bent molecular shape. The CO2 carbon has no central lone pairs, so the two bonding directions are opposite."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 27,
+      "title": "Arrows within and attractions between",
+      "topic": "Bond and molecular polarity and intermolecular forces",
+      "sources": [
+        "CB",
+        "VS",
+        "IF",
+        "VP"
+      ],
+      "levels": [
+        {
+          "code": "F",
+          "label": "Foundation",
+          "focus": "Identify partial charges and specify the two particles involved.",
+          "data": "Consider HF molecules. F attracts the shared bond electrons more strongly than H. Within each molecule the H to F link is covalent. Draw two separate molecules.",
+          "questions": [
+            {
+              "prompt": "Mark the partial charge at each end of one HF molecule and justify it.",
+              "answer": "F is partially negative and H partially positive. The electron density is displaced toward F, not completely transferred to make two free ions."
+            },
+            {
+              "prompt": "Draw a possible hydrogen-bond contact between the molecules. Name the two ends of that contact.",
+              "answer": "Connect H on one molecule to F on the other with a different line style. The first molecule donates through its bonded H; the other's F can accept via a lone pair."
+            },
+            {
+              "prompt": "Which kind of link remains inside a molecule when molecules separate without reacting?",
+              "answer": "The covalent H to F bond remains. Separation changes the distance between molecules, not the identity of each HF molecule."
+            }
+          ]
+        },
+        {
+          "code": "A",
+          "label": "Apply",
+          "focus": "Add directional contributions instead of counting polar bonds.",
+          "data": "Model bond dipoles in arbitrary units: positive means right, negative means left. Model P: +3 and −3. Model Q: +3 and −1. These are stipulated arrows, not measured dipole moments.",
+          "questions": [
+            {
+              "prompt": "Find the resultant for P, with a reason for the cancellation.",
+              "answer": "0 model units. Equal magnitudes point in opposite directions."
+            },
+            {
+              "prompt": "Find the resultant and direction for Q. Explain why opposite directions are not sufficient for cancellation.",
+              "answer": "2 model units to the right. The two magnitudes differ."
+            },
+            {
+              "prompt": "Which model captures the cancellation in ideal linear CO2? Why would bending that molecule invalidate the one-axis sum?",
+              "answer": "P. The equivalent bonds point oppositely. Bending takes them off the same line, so their vector components must be combined in more than one dimension."
+            }
+          ]
+        },
+        {
+          "code": "C",
+          "label": "Challenge",
+          "focus": "Find what a single force label leaves out.",
+          "data": "Cards: I2 is nonpolar; H2O has polar O to H bonds and lone pairs; Ar is monatomic. Compare bulk samples only at specified external pressure. No measured boiling temperatures are supplied.",
+          "questions": [
+            {
+              "prompt": "Which cards allow dispersion? Name the usual additional attraction between water molecules.",
+              "answer": "All three allow dispersion because electron distributions fluctuate. Water also supports hydrogen bonding; a polar molecule does not lose its dispersion interactions."
+            },
+            {
+              "prompt": "Someone says water boils when each O to H bond breaks. Draw the before and after particle-level correction.",
+              "answer": "Show separate, intact H2O molecules in both states. In the vapor they are more widely separated. Ordinary boiling does not convert water to its elements."
+            },
+            {
+              "prompt": "Can the mere presence of a permanent dipole rank all three boiling points? Give both a missing comparison and a controlled condition.",
+              "answer": "No. Compare overall intermolecular attractions, including polarizability and molecular size, rather than a single label. Hold external pressure fixed when comparing boiling temperatures."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 28,
+      "title": "Which structure fits the evidence?",
+      "topic": "Ionic and metallic solids and network and molecular solids",
+      "sources": [
+        "SS",
+        "IC",
+        "CF",
+        "IF"
+      ],
+      "levels": [
+        {
+          "code": "F",
+          "label": "Foundation",
+          "focus": "Choose a carrier before explaining conduction.",
+          "data": "Paper observation cards: copper conducts as a solid. Dry crystalline NaCl is a poor conductor, but molten NaCl conducts. Use the ordinary introductory bulk models.",
+          "questions": [
+            {
+              "prompt": "For copper, name the particles carrying current and the structural feature that allows it.",
+              "answer": "Delocalized electrons can move through the metal. The copper nuclei do not have to travel down the wire."
+            },
+            {
+              "prompt": "Why do fixed charged ions not give the solid salt the same conduction mechanism as copper?",
+              "answer": "A sustained current needs mobile charge. Ions in the ideal solid occupy lattice positions; charge alone is not sufficient."
+            },
+            {
+              "prompt": "Explain the change on melting NaCl without changing either element's identity.",
+              "answer": "Melting frees cations and anions to move through the liquid. There is no need to turn either ion into a metallic electron carrier."
+            }
+          ]
+        },
+        {
+          "code": "A",
+          "label": "Apply",
+          "focus": "Separate lattice order from the kind of bonding.",
+          "data": "Three model cards: M is malleable and conducts as a solid; N conducts as a melt but poorly as a crystal; P is a solid of discrete nonpolar molecules. Treat these as ideal class models, not unknown substances to identify uniquely.",
+          "questions": [
+            {
+              "prompt": "Assign a likely structure class to M and N. Cite one discriminating observation for each.",
+              "answer": "M fits metallic structure because mobile electrons coexist with a deformable solid. N fits an ionic solid because conduction appears when the ions become mobile."
+            },
+            {
+              "prompt": "For P, mark one strong connection and one weaker contact in a sketch of two iodine molecules.",
+              "answer": "Draw one covalent connection within each I2 pair; mark a dispersion contact between the pairs with a distinct line style. The molecular identity stops at the pair boundary."
+            },
+            {
+              "prompt": "Does repeating order prove N is an ionic crystal? Give a counterexample to that reasoning.",
+              "answer": "No. A metallic copper crystal can also have a repeating structure. Periodicity and the nature of bonding are different classifications."
+            }
+          ]
+        },
+        {
+          "code": "C",
+          "label": "Challenge",
+          "focus": "Audit the boundary of a structural drawing.",
+          "data": "Carbon cards: diamond has a covalent network with four neighbours per atom; graphite has bonded sheets with three neighbours per atom. For arithmetic use an ideal periodic patch with 24 sites in each model, no edges and no defects.",
+          "questions": [
+            {
+              "prompt": "Count distinct nearest-neighbour bonds in the diamond model patch. Why divide the neighbour count by two?",
+              "answer": "48 bonds. Counting from every site visits each connection once from either end."
+            },
+            {
+              "prompt": "Repeat the count for in-sheet bonds of graphite and note an interaction excluded from the result.",
+              "answer": "36 in-sheet bonds. This counts covalent neighbours, not the weaker attractions between sheets."
+            },
+            {
+              "prompt": "Why might the same simple count fail on a small cut-out paper patch? Give one physical property the model can explain qualitatively.",
+              "answer": "Edge sites can lack neighbours, unlike the stipulated periodic patch. Weaker intersheet contacts help explain why graphite layers slide; this is not a claim that in-sheet covalent bonds are weak."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 29,
+      "title": "Balance the electron account",
+      "topic": "Oxidation states and half-reaction accounting",
+      "sources": [
+        "RX",
+        "HR",
+        "BE",
+        "ST"
+      ],
+      "levels": [
+        {
+          "code": "F",
+          "label": "Foundation",
+          "focus": "Track one element through an oxidation-state change.",
+          "data": "Paper equation: Zn + Cu2+ → Zn2+ + Cu. An uncombined element has oxidation state zero. A monatomic ion's oxidation state equals its charge.",
+          "questions": [
+            {
+              "prompt": "Give the change in oxidation state for zinc and identify oxidation or reduction.",
+              "answer": "Zinc rises from zero to +2, a change of +2. It is oxidized."
+            },
+            {
+              "prompt": "Give the change for copper and identify its role in the reaction.",
+              "answer": "Copper drops from +2 to zero, a change of −2. Cu2+ is reduced and is the oxidizing agent."
+            },
+            {
+              "prompt": "Write the two half-equations and show why no electron should remain in the net equation.",
+              "answer": "Zn → Zn2+ + 2 e−; Cu2+ + 2 e− → Cu. The same number of electrons is supplied and accepted, so the net electron count is 0."
+            }
+          ]
+        },
+        {
+          "code": "A",
+          "label": "Apply",
+          "focus": "Distinguish an ion's total charge from assignments to its atoms.",
+          "data": "For sulfate SO4^2− and sulfite SO3^2−, use −2 per oxygen. In each ion the sum of oxidation states equals the charge on the whole ion.",
+          "questions": [
+            {
+              "prompt": "Find sulfur's assigned oxidation state in sulfate.",
+              "answer": "+6. Add the oxygen subtotal first; the overall target is minus two, not zero."
+            },
+            {
+              "prompt": "Find sulfur's assigned state in sulfite and compare it with sulfate.",
+              "answer": "+4. Sulfite sulfur is lower in this accounting by 2 units."
+            },
+            {
+              "prompt": "Does the difference alone give a complete balanced reaction between the two ions? Explain.",
+              "answer": "No. It gives the electron-equivalent change per sulfur, but oxygen atoms and charge must also balance for complete species in a specified medium."
+            }
+          ]
+        },
+        {
+          "code": "C",
+          "label": "Challenge",
+          "focus": "Combine electron ledgers without rounding any reaction coefficient.",
+          "data": "Use Al → Al3+ + 3 e− and Ag+ + e− → Ag. This is symbolic accounting, not a request to carry out a reaction. Use only the written species.",
+          "questions": [
+            {
+              "prompt": "Construct the smallest net equation. State how many reduction steps accompany one oxidation step.",
+              "answer": "Al + 3 Ag+ → Al3+ + 3 Ag. Repeat the silver step 3 times to accept all the electrons from one aluminium."
+            },
+            {
+              "prompt": "For 0.40 mol Al consumed, find the transferred electron amount and amount of Ag formed.",
+              "answer": "1.20 mol electron equivalents; 1.20 mol Ag. The silver step accepts one equivalent per ion reduced."
+            },
+            {
+              "prompt": "A partner keeps 3 e− on the product side of the net equation. Use total charge to diagnose the error.",
+              "answer": "The left side has +3; the right with those stray electrons would be 0. Cancel the equal electron terms from opposite sides before checking the final charge."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 30,
+      "title": "Two spectra, two questions",
+      "topic": "Atomic line spectra and isotope mass spectra",
+      "sources": [
+        "EM",
+        "BO",
+        "IS",
+        "MS"
+      ],
+      "levels": [
+        {
+          "code": "F",
+          "label": "Foundation",
+          "focus": "Read axes before assigning a peak.",
+          "data": "Two invented records. L: light intensity versus wavelength; lines at 410 and 620 nm. M: ion signal versus m/z; peaks at 20 and 22. These are model labels, not real element measurements.",
+          "questions": [
+            {
+              "prompt": "Which record could directly compare photon energies? Identify the more energetic line without using its brightness.",
+              "answer": "L. The shorter wavelength, 410 nm, corresponds to the higher photon energy in vacuum. Stick height is not the energy of one photon."
+            },
+            {
+              "prompt": "Which record could represent isotope ions? What must be known before reading m/z as nominal atomic mass?",
+              "answer": "M. Confirm that the ions are atomic and singly charged in this simple model. A molecular ion or a different charge magnitude would change the interpretation."
+            },
+            {
+              "prompt": "Does the taller stick in either record necessarily identify a heavier atom? Refer to both axes.",
+              "answer": "No. In L height represents light signal; in M it represents ion signal. Even in the ion record, m/z is horizontal and is not a direct mass unless the charge is known."
+            }
+          ]
+        },
+        {
+          "code": "A",
+          "label": "Apply",
+          "focus": "Convert relative ion signals to fractions before averaging.",
+          "data": "Hypothetical element X has only two atomic ions in this model, both singly charged. Nominal masses: 40 and 44 u. Equal response; intensities 60 and 20 on a shared scale. Use nominal masses only.",
+          "questions": [
+            {
+              "prompt": "Calculate the percentage of ions in the heavier peak.",
+              "answer": "25%. Use the sum of both signals, not the maximum height, in the denominator."
+            },
+            {
+              "prompt": "Calculate the model mean and show the units.",
+              "answer": "41 u. The result lies closer to the more abundant light mass."
+            },
+            {
+              "prompt": "What happens to the mass estimate if both intensities double? Show it.",
+              "answer": "It stays 41 u. The common intensity scale factor cancels in the normalized average."
+            }
+          ]
+        },
+        {
+          "code": "C",
+          "label": "Challenge",
+          "focus": "Test whether a peak assignment is unique.",
+          "data": "Model optical levels: 0, 2 and 7 energy units, with all downward transitions allowed. Separately, an ion detector reports a single peak at m/z 18. These records are not assumed to come from the same substance.",
+          "questions": [
+            {
+              "prompt": "List distinct positive single-photon energy gaps for the optical model.",
+              "answer": "2, 5 and 7 energy units. Use differences between levels, including the direct transition across the entire gap."
+            },
+            {
+              "prompt": "Give two distinct positive-ion nominal mass and charge-number pairs consistent with m/z 18.",
+              "answer": "Mass 18, charge +1; mass 36, charge +2. Both divisions give the same axis position."
+            },
+            {
+              "prompt": "Would a match to one optical gap remove the charge ambiguity in the ion record? State what evidence is missing.",
+              "answer": "No. The two records need not share an origin. Even for a common source, an optical energy difference is not an ion charge determination. Seek independent charge-state or ion-identity evidence."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

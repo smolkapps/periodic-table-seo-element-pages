@@ -466,7 +466,7 @@ export default function Practice() {
             {[
               { id: "trends", label: "Periodic Trends & Valence" },
               { id: "all", label: "Mixed Elements" },
-              { id: "topic", label: "Topic Drills (300 Qs)" },
+              { id: "topic", label: `Topic Drills (${topicBank?.questions?.length || 600} Qs)` },
               { id: "deck", label: `My Study Deck (${savedSlugs.length})` },
               ...(focusedElement
                 ? [{ id: "element", label: `Element Focus: ${focusedElement.name} (${focusedElement.symbol})` }]
@@ -499,23 +499,45 @@ export default function Practice() {
           </div>
 
           {quizMode === "topic" && topicBank?.topics && (
-            <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-[#1e2634]" role="group" aria-label="Curated topic drills">
-              <span className="text-xs font-mono text-[#7a8694] mr-1">Drill:</span>
-              {topicBank.topics.map((t) => (
-                <button
-                  key={t.id}
-                  type="button"
-                  aria-pressed={selectedTopic === t.id}
-                  onClick={() => resetQuiz("topic", difficulty, questionCount, 0, t.id)}
-                  className={`el-frequent-control min-h-[44px] min-w-[44px] px-3 py-1.5 rounded-lg text-xs font-medium border transition-all ${
-                    selectedTopic === t.id
-                      ? "bg-[#4f9dff]/20 border-[#4f9dff] text-white"
-                      : "bg-[#0e121a] border-[#242c38] text-[#aeb8c4] hover:text-white"
-                  }`}
-                >
-                  {t.label}
-                </button>
-              ))}
+            <div className="space-y-2 pt-2 border-t border-[#1e2634]" role="group" aria-label="Curated topic drills">
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="text-xs font-mono text-[#7a8694] mr-1">Foundations (10):</span>
+                {topicBank.topics.slice(0, 10).map((t) => (
+                  <button
+                    key={t.id}
+                    type="button"
+                    aria-pressed={selectedTopic === t.id}
+                    onClick={() => resetQuiz("topic", difficulty, questionCount, 0, t.id)}
+                    className={`el-frequent-control min-h-[44px] min-w-[44px] px-3 py-1.5 rounded-lg text-xs font-medium border transition-all ${
+                      selectedTopic === t.id
+                        ? "bg-[#4f9dff]/20 border-[#4f9dff] text-white"
+                        : "bg-[#0e121a] border-[#242c38] text-[#aeb8c4] hover:text-white"
+                    }`}
+                  >
+                    {t.label}
+                  </button>
+                ))}
+              </div>
+              {topicBank.topics.length > 10 && (
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="text-xs font-mono text-[#7a8694] mr-1">Formulas &amp; Spectra (20):</span>
+                  {topicBank.topics.slice(10).map((t) => (
+                    <button
+                      key={t.id}
+                      type="button"
+                      aria-pressed={selectedTopic === t.id}
+                      onClick={() => resetQuiz("topic", difficulty, questionCount, 0, t.id)}
+                      className={`el-frequent-control min-h-[44px] min-w-[44px] px-3 py-1.5 rounded-lg text-xs font-medium border transition-all ${
+                        selectedTopic === t.id
+                          ? "bg-[#4f9dff]/20 border-[#4f9dff] text-white"
+                          : "bg-[#0e121a] border-[#242c38] text-[#aeb8c4] hover:text-white"
+                      }`}
+                    >
+                      {t.label}
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
           )}
 
@@ -636,7 +658,7 @@ export default function Practice() {
                   href="/worksheets/"
                   className="text-xs text-[#7bb6ff] hover:underline print:hidden inline-block mt-1"
                 >
-                  Need pre-formatted A4 or US Letter PDFs? Browse all 20 printable units →
+                  Need pre-formatted A4 or US Letter PDFs? Browse all 30 printable units →
                 </a>
               </div>
               <div className="flex flex-wrap items-center gap-2 print:hidden">
