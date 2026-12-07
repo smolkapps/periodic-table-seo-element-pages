@@ -33,6 +33,12 @@ export interface WorksheetUnit {
   topic_slug: string;
   a4_unit_pdf: string;
   letter_unit_pdf: string;
+  objective?: string;
+  sample_problem?: {
+    prompt: string;
+    answer: string;
+  };
+  teacher_note?: string;
   sources: WorksheetSource[];
   levels: WorksheetLevel[];
   related_guides: { slug: string; title: string }[];

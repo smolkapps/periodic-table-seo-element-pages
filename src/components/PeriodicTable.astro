@@ -10,8 +10,8 @@ function cellStyle(el: Element): string {
 }
 ---
 
-<p class="scroll-hint">Swipe or scroll horizontally to see all 18 groups.</p>
-<div class="pt-scroll" tabindex="0" role="region" aria-label="Periodic table grid">
+<p id="pt-scroll-hint" class="scroll-hint">Swipe or scroll horizontally to see all 18 groups.</p>
+<div class="pt-scroll" tabindex="0" role="region" aria-label="Periodic table grid" aria-describedby="pt-scroll-hint">
   {/* role="group" (not ARIA grid): these are element links laid out with CSS
       grid; table-ui.ts adds roving-tabindex arrow-key navigation on top. */}
   <div class="periodic-table js-periodic-table" role="group" aria-label="Periodic table of the elements">

@@ -2999,7 +2999,7 @@
     "url_path": "/element/curium/",
     "configuration_status": "reference ground state",
     "paragraphs": [
-      "Why is curium associated with both scientific research and space missions? Curium is a radioactive metallic element named in honour of Pierre and Marie Curie. It is produced for research; minute amounts may also occur in uranium deposits. [1] On the Mars Pathfinder mission, the isotope curium-244 helped a spectrometer analyse the chemical makeup of rocks. Curium was part of the instrument, not an element the researchers were claiming to have found in the rocks. [3] [1]",
+      "Why is curium associated with both scientific research and space missions? Curium is a radioactive metallic element named in honour of Pierre and Marie Curie. It is produced for research; minute amounts may also occur in uranium deposits. [1] On the Mars Pathfinder mission, the isotope curium-244 helped a spectrometer analyse the chemical makeup of rocks. Curium was part of the instrument, not an element the researchers were claiming to have found in the rocks. [3] [4]",
       "For a neutral curium atom, the ground-state configuration is [Rn] 5f⁷ 6d¹ 7s². “Neutral” means its electron count matches its 96 protons. The bracket [Rn] stands for the electron configuration of radon, so the notation gives that inner-electron arrangement in shorthand, then shows the remaining electrons: seven in the 5f subshell, one in 6d, and two in 7s. The superscript ⁷ counts electrons in the 5f subshell; it does not mean every orbital in that subshell is filled. [2]",
       "Curium’s silver colour might suggest a stable, familiar metal, but it is radioactive and tarnishes rapidly in air. Its metallic appearance does not mean it is safe to handle: its radioactivity makes it toxic, and it has no known biological role. [1]"
     ],
@@ -3021,6 +3021,12 @@
         "title": "Radchenko and colleagues: Curium-244 alpha sources for space research",
         "url": "https://www.sciencedirect.com/science/article/abs/pii/S0969804300002608",
         "accessed": "2026-12-06"
+      },
+      {
+        "id": 4,
+        "title": "NASA Planetary Data System: Pathfinder APXS instrument description",
+        "url": "https://pds.nasa.gov/data/mpfr-m-apxs-2-edr-v1.0/mprv_0001/document/apxsinst.htm",
+        "accessed": "2026-12-07"
       }
     ],
     "related": {

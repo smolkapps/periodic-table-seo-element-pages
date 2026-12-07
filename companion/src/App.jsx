@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Toaster } from "@/components/ui/toaster"
 import { QueryClientProvider } from '@tanstack/react-query'
 import { queryClientInstance } from '@/lib/query-client'
@@ -48,6 +49,11 @@ const AuthenticatedApp = () => {
 };
 
 function App() {
+  useEffect(() => {
+    const intro = document.getElementById("study-introduction");
+    if (intro) intro.hidden = true;
+  }, []);
+
   return (
       <QueryClientProvider client={queryClientInstance}>
         <Router>

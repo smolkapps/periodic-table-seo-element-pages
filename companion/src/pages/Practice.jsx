@@ -13,6 +13,7 @@ import {
 } from "@/data/elementsData";
 import { useStudyProgress } from "@/lib/studyStore";
 import { readQuizPrefs, writeQuizPrefs } from "@/lib/quizPreferences";
+import { printWorksheetIsolated } from "@/lib/worksheetPrint";
 import {
   BrainCircuit,
   CheckCircle2,
@@ -486,7 +487,7 @@ export default function Practice() {
                 key={m.id}
                 type="button"
                 onClick={() => resetQuiz(m.id, difficulty, questionCount)}
-                className={`min-h-[44px] px-3.5 py-1.5 rounded-lg text-xs font-semibold border transition-all ${
+                className={`el-frequent-control min-h-[44px] min-w-[44px] px-3.5 py-1.5 rounded-lg text-xs font-semibold border transition-all ${
                   quizMode === m.id
                     ? "bg-[#4f9dff] text-[#07121f] border-[#4f9dff]"
                     : "bg-[#0e121a] text-[#aeb8c4] border-[#242c38] hover:text-white"
@@ -506,7 +507,7 @@ export default function Practice() {
                   type="button"
                   aria-pressed={selectedTopic === t.id}
                   onClick={() => resetQuiz("topic", difficulty, questionCount, 0, t.id)}
-                  className={`min-h-[44px] px-3 py-1.5 rounded-lg text-xs font-medium border transition-all ${
+                  className={`el-frequent-control min-h-[44px] min-w-[44px] px-3 py-1.5 rounded-lg text-xs font-medium border transition-all ${
                     selectedTopic === t.id
                       ? "bg-[#4f9dff]/20 border-[#4f9dff] text-white"
                       : "bg-[#0e121a] border-[#242c38] text-[#aeb8c4] hover:text-white"
@@ -528,7 +529,7 @@ export default function Practice() {
                   type="button"
                   aria-pressed={difficulty === lvl.id}
                   onClick={() => resetQuiz(quizMode, lvl.id, questionCount)}
-                  className={`min-h-[44px] px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all ${
+                  className={`el-frequent-control min-h-[44px] min-w-[44px] px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all ${
                     difficulty === lvl.id
                       ? "bg-[#69db7c]/20 border-[#69db7c] text-white"
                       : "bg-[#0e121a] border-[#242c38] text-[#aeb8c4] hover:text-white"
@@ -551,7 +552,7 @@ export default function Practice() {
                   type="button"
                   aria-pressed={questionCount === len}
                   onClick={() => resetQuiz(quizMode, difficulty, len)}
-                  className={`min-h-[44px] px-3 py-1.5 rounded-lg text-xs font-mono font-semibold border transition-all ${
+                  className={`el-frequent-control min-h-[44px] min-w-[44px] px-3 py-1.5 rounded-lg text-xs font-mono font-semibold border transition-all ${
                     questionCount === len
                       ? "bg-[#ffd43b]/20 border-[#ffd43b] text-[#ffd43b]"
                       : "bg-[#0e121a] border-[#242c38] text-[#aeb8c4] hover:text-white"
@@ -569,7 +570,7 @@ export default function Practice() {
                     if (keepWorksheet) setShowWorksheet(true);
                   }}
                   aria-label={`New Set: load next question set (currently Set ${roundOffset + 1})`}
-                  className="min-h-[44px] ml-1 px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-[#0e121a] border border-[#2a323d] text-[#7bb6ff] hover:border-[#4f9dff] hover:text-white inline-flex items-center gap-1.5 transition-colors motion-reduce:transition-none"
+                  className="el-frequent-control min-h-[44px] min-w-[44px] ml-1 px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-[#0e121a] border border-[#2a323d] text-[#7bb6ff] hover:border-[#4f9dff] hover:text-white inline-flex items-center gap-1.5 transition-colors motion-reduce:transition-none"
                 >
                   <RotateCcw className="w-3.5 h-3.5 shrink-0" />
                   <span>New Set (#{roundOffset + 1})</span>
@@ -643,7 +644,7 @@ export default function Practice() {
                   type="button"
                   aria-pressed={worksheetMode === "student"}
                   onClick={() => setWorksheetMode("student")}
-                  className={`min-h-[44px] px-3 py-1.5 rounded-lg text-xs font-semibold border ${
+                  className={`el-frequent-control min-h-[44px] min-w-[44px] px-3 py-1.5 rounded-lg text-xs font-semibold border ${
                     worksheetMode === "student"
                       ? "bg-[#69db7c]/20 border-[#69db7c] text-white"
                       : "bg-[#0e121a] border-[#242c38] text-[#aeb8c4]"
@@ -655,7 +656,7 @@ export default function Practice() {
                   type="button"
                   aria-pressed={worksheetMode === "key"}
                   onClick={() => setWorksheetMode("key")}
-                  className={`min-h-[44px] px-3 py-1.5 rounded-lg text-xs font-semibold border ${
+                  className={`el-frequent-control min-h-[44px] min-w-[44px] px-3 py-1.5 rounded-lg text-xs font-semibold border ${
                     worksheetMode === "key"
                       ? "bg-[#ffd43b]/20 border-[#ffd43b] text-[#ffd43b]"
                       : "bg-[#0e121a] border-[#242c38] text-[#aeb8c4]"
@@ -665,8 +666,8 @@ export default function Practice() {
                 </button>
                 <button
                   type="button"
-                  onClick={() => window.print()}
-                  className="min-h-[44px] px-3.5 py-2 rounded-lg bg-[#4f9dff] text-[#07121f] font-semibold text-xs flex items-center gap-1.5"
+                  onClick={() => printWorksheetIsolated(questions, worksheetMode)}
+                  className="el-frequent-control min-h-[44px] min-w-[44px] px-3.5 py-2 rounded-lg bg-[#4f9dff] text-[#07121f] font-semibold text-xs flex items-center gap-1.5"
                 >
                   <Printer className="w-3.5 h-3.5" />
                   <span>Print / Save PDF</span>

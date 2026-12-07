@@ -208,6 +208,10 @@ export function formatMass(element: Element): string {
   return element.synthetic ? `[${Math.round(element.atomicMass)}]` : String(element.atomicMass);
 }
 
+export function isPredictedConfig(element: Element): boolean {
+  return MANUS_ELEMENTS[String(element.number)]?.configuration_status === "predicted";
+}
+
 /** Descriptive document title, without the site name (the layout appends it). */
 export function elementPageTitle(element: Element): string {
   return `${element.name} (${element.symbol}): Electron Configuration, Properties & Quiz`;
@@ -216,9 +220,11 @@ export function elementPageTitle(element: Element): string {
 /** Search snippet. A finished sentence, kept within the usual ~160 character limit. */
 export function metaDescriptionFor(element: Element): string {
   const trends = trendFacts(element);
-  const parts = [
-    `${element.name} (${element.symbol}): ground-state configuration ${element.electronConfig}`,
-  ];
+  const predicted = isPredictedConfig(element);
+  const configPhrase = predicted
+    ? `predicted ground-state configuration ${element.electronConfig}`
+    : `ground-state configuration ${element.electronConfig}`;
+  const parts = [`${element.name} (${element.symbol}): ${configPhrase}`];
   if (trends.electronegativity !== null) {
     parts.push(`Pauling electronegativity ${trends.electronegativity}`);
   }
@@ -227,7 +233,7 @@ export function metaDescriptionFor(element: Element): string {
   }
   let text = `${parts.join(", ")}.`;
   if (text.length > 160) {
-    text = `${element.name} (${element.symbol}): configuration ${element.electronConfig}.`;
+    text = `${element.name} (${element.symbol}): ${predicted ? "predicted " : ""}configuration ${element.electronConfig}.`;
   }
   return text;
 }
@@ -296,9 +302,10 @@ export function buildArticle(element: Element): Article {
       ? `${element.name} is a ${cat} in group ${element.group}, period ${element.period}. ${phaseSentence(element)} ${neighbourSentence(element)}`
       : `${element.name} is a ${cat} in period ${element.period}. It belongs to the f-block, which has no group number in the 18-column table. ${phaseSentence(element)} ${neighbourSentence(element)}`;
 
+  const predictedConfig = isPredictedConfig(element);
   const aufbau = (AUFBAU_NOTES as Readonly<Record<string, string>>)[element.symbol];
   const structure = [
-    `A neutral ${element.name} atom has ${countNoun(element.number, "proton")} and ${countNoun(element.number, "electron")}. Its ground-state electron configuration is ${element.electronConfig}, and the highest occupied shell holds ${countNoun(outer, "electron")}.`,
+    `A neutral ${element.name} atom has ${countNoun(element.number, "proton")} and ${countNoun(element.number, "electron")}. Its ${predictedConfig ? "predicted ground-state" : "ground-state"} electron configuration is ${element.electronConfig}, and the highest occupied shell holds ${countNoun(outer, "electron")}.`,
     aufbau,
     trendSentence(trends),
   ]
@@ -323,8 +330,16 @@ export function buildArticle(element: Element): Article {
     { label: "Category", value: categoryLabel(element.category) },
     { label: "Group", value: element.group !== null ? String(element.group) : "f-block" },
     { label: "Period", value: String(element.period) },
-    { label: "Electron configuration", value: element.electronConfig },
-    { label: "Highest occupied shell", value: countNoun(outer, "electron") },
+    {
+      label: "Electron configuration",
+      value: predictedConfig ? `${element.electronConfig} (predicted)` : element.electronConfig,
+    },
+    {
+      label: "Highest occupied shell",
+      value: predictedConfig
+        ? `${countNoun(outer, "electron")} (from predicted configuration)`
+        : countNoun(outer, "electron"),
+    },
     {
       label: "Phase at STP",
       value: element.number >= 104 ? `${capitalize(element.phase)} (predicted)` : capitalize(element.phase),

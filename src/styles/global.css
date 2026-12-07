@@ -930,3 +930,29 @@ p {
 .guide-prose li {
   margin-block: 0.3rem;
 }
+
+.icon-btn,
+.study-actions > a {
+  min-height: 44px;
+  min-width: 44px;
+  box-sizing: border-box;
+}
+.pt-scroll:focus-visible,
+.cmp-result:focus-visible,
+.icon-btn:focus-visible,
+.study-actions > a:focus-visible,
+.sample-reveal summary:focus-visible {
+  outline: 3px solid #ddaf47;
+  outline-offset: 3px;
+}
+.print-map-table thead th {
+  text-align: left;
+  color: var(--ink-faint);
+  font-size: var(--step--1);
+  border-bottom: 1px solid var(--rule);
+  padding: 0.55rem 0.75rem;
+}
+.print-map-table td,
+.print-map-table th {
+  padding: 0.55rem 0.75rem;
+}

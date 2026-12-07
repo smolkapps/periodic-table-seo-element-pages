@@ -66,8 +66,8 @@ const defaultNames = defaults.map((e) => e.name).join(", ");
       </p>
     </noscript>
 
-    <p class="scroll-hint">Swipe or scroll horizontally to compare all columns.</p>
-    <div class="js-compare-result cmp-result" tabindex="0" role="region" aria-label="Element comparison table" aria-live="polite">
+    <p id="compare-hint" class="scroll-hint">Swipe or scroll horizontally to compare all columns.</p>
+    <div class="js-compare-result cmp-result" tabindex="0" role="region" aria-label="Element comparison table" aria-describedby="compare-hint" aria-live="polite">
       <table class="cmp-table">
         <thead>
           <tr>
@@ -107,6 +107,8 @@ const defaultNames = defaults.map((e) => e.name).join(", ");
     <p class="cmp-foot">
       <a class="icon-btn" href="/">← Back to the table</a>
       <a class="icon-btn" href="/elements/">Browse all elements</a>
+      <a class="icon-btn" href="/oxygen-and-sulfur/">Why oxygen and sulfur are similar</a>
+      <a class="icon-btn" href="/periodic-trends/">Periodic trend guides</a>
     </p>
   </div>
 </BaseLayout>

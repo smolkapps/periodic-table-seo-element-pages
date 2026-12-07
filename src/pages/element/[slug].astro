@@ -62,6 +62,7 @@ const learningResourceGraph = {
       url: canonical,
       name: `${element.name} (${element.symbol})`,
       mainEntity: { "@id": `${canonical}#lesson` },
+      breadcrumb: { "@id": `${canonical}#breadcrumbs` },
     },
     {
       "@type": ["Article", "LearningResource"],
@@ -70,18 +71,24 @@ const learningResourceGraph = {
       inLanguage: "en",
       isAccessibleForFree: true,
       learningResourceType: "Reference article",
-      teaches: `Interpret ${element.name}'s periodic placement and ground-state electron configuration`,
+      teaches: `Interpret ${element.name}'s periodic placement and ${article.editorialProfile?.configurationStatus === "predicted" ? "predicted " : ""}ground-state electron configuration`,
       about: { "@id": substanceId },
       mainEntityOfPage: { "@id": `${canonical}#page` },
+      ...(article.editorialProfile?.sources?.length
+        ? { citation: article.editorialProfile.sources.map((s) => s.url) }
+        : {}),
     },
   ],
 };
 
-const breadcrumbs = breadcrumbList([
-  { name: "Home", url: absUrl() },
-  { name: "Elements", url: absUrl("elements/") },
-  { name: element.name, url: canonical },
-]);
+const breadcrumbs = {
+  ...breadcrumbList([
+    { name: "Home", url: absUrl() },
+    { name: "Elements", url: absUrl("elements/") },
+    { name: element.name, url: canonical },
+  ]),
+  "@id": `${canonical}#breadcrumbs`,
+};
 
 // Deep link into /compare/ preloaded with this element and its neighbours,
 // so "how does it stack up?" is one click from every article.
@@ -116,9 +123,18 @@ const compareIds = [prev, element, next]
       <div class="meta">
         <h1>{element.name}</h1>
         <p class="cat">
-          {categoryLabel(element.category)} · Group {
-            element.group ?? "f-block"
-          } · Period {element.period}
+          {categoryLabel(element.category)} ·{" "}
+          {element.group === 16 ? (
+            <a href="/groups/16/">Group 16</a>
+          ) : (
+            <>Group {element.group ?? "f-block"}</>
+          )}{" "}
+          ·{" "}
+          {element.period === 2 ? (
+            <a href="/periods/2/">Period 2</a>
+          ) : (
+            <>Period {element.period}</>
+          )}
         </p>
       </div>
     </div>

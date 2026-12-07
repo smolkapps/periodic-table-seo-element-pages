@@ -31,6 +31,12 @@ function linkProfileCitations(paragraph: string, maxId: number): string {
     return `[${numStr}]`;
   });
 }
+
+const FACT_TREND_LINKS: Readonly<Record<string, string>> = {
+  "Pauling electronegativity": "/periodic-trends/electronegativity/",
+  "First ionization energy": "/periodic-trends/ionization-energy/",
+  "Covalent radius": "/periodic-trends/covalent-radius/",
+};
 ---
 
 <div class="article">
@@ -68,19 +74,24 @@ function linkProfileCitations(paragraph: string, maxId: number): string {
           Key properties of {element.name}
         </caption>
         <tbody>
-          {article.facts.map((fact) => (
-            <tr>
-              <th scope="row">{fact.label}</th>
-              <td>{fact.value}</td>
-            </tr>
-          ))}
+          {article.facts.map((fact) => {
+            const trendHref = FACT_TREND_LINKS[fact.label];
+            return (
+              <tr>
+                <th scope="row">
+                  {trendHref ? <a href={trendHref}>{fact.label}</a> : fact.label}
+                </th>
+                <td>{fact.value}</td>
+              </tr>
+            );
+          })}
         </tbody>
       </table>
     )
   }
 
   <section class="sources">
-    <h2>Sources</h2>
+    <h2>Sources for the reference table</h2>
     <p>{article.sourceNote}</p>
     <ul>
       {
@@ -96,11 +107,12 @@ function linkProfileCitations(paragraph: string, maxId: number): string {
     {
       article.editorialProfile && article.editorialProfile.sources.length > 0 && (
         <div class="profile-sources-block">
-          <p class="profile-sources-label">Profile references (checked {article.editorialProfile.sources[0]!.accessed}):</p>
+          <p class="profile-sources-label">Profile references:</p>
           <ol class="profile-sources">
             {article.editorialProfile.sources.map((src) => (
               <li id={`profile-src-${src.id}`}>
-                <a href={src.url}>{src.title}</a>
+                <a href={src.url}>{src.title}</a>{" "}
+                <span class="sample-id">(checked {src.accessed})</span>
               </li>
             ))}
           </ol>

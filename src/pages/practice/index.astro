@@ -18,6 +18,16 @@ const collectionLd = {
   description,
   url: canonical,
   isAccessibleForFree: true,
+  mainEntity: {
+    "@type": "ItemList",
+    numberOfItems: topicStats.length,
+    itemListElement: topicStats.map((t, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      name: t.label,
+      url: absUrl(`practice/${t.id}/`),
+    })),
+  },
 };
 
 const breadcrumbs = breadcrumbList([
@@ -83,17 +93,23 @@ const breadcrumbs = breadcrumbList([
         {
           topicStats.map((topic) => (
             <article class="info-card">
-              <h3>{topic.label}</h3>
+              <h3>
+                <a href={`/practice/${topic.id}/`}>{topic.label}</a>
+              </h3>
               <p class="card-meta">
                 {topic.total} questions · {topic.counts.easy} beginner ·{" "}
                 {topic.counts.standard} intermediate · {topic.counts.hard} challenge
               </p>
+              <p class="card-meta">{topic.meta.intro}</p>
               <div class="card-actions">
+                <a class="icon-btn" href={`/practice/${topic.id}/`}>
+                  5 sample questions →
+                </a>
                 <a
                   class="icon-btn"
                   href={`/study/#/practice?topic=${topic.id}&difficulty=easy`}
                 >
-                  Start {topic.label} quiz →
+                  Interactive drill
                 </a>
               </div>
             </article>

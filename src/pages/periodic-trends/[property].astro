@@ -1,0 +1,128 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import { absUrl } from "../../config";
+import { getElementBySlug } from "../../lib/elements";
+import { TREND_GUIDES, type TrendGuide } from "../../lib/hubs";
+import { breadcrumbList } from "../../lib/breadcrumbs";
+
+export function getStaticPaths() {
+  return TREND_GUIDES.map((guide) => ({
+    params: { property: guide.slug },
+    props: { guide },
+  }));
+}
+
+interface Props {
+  guide: TrendGuide;
+}
+
+const { guide } = Astro.props;
+const canonical = absUrl(`periodic-trends/${guide.slug}/`);
+const pairElements = guide.compareSlugs
+  .map((s) => getElementBySlug(s))
+  .filter((el): el is NonNullable<typeof el> => Boolean(el));
+
+const graphLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": `${canonical}#page`,
+      url: canonical,
+      name: guide.name,
+      mainEntity: { "@id": `${canonical}#lesson` },
+      breadcrumb: { "@id": `${canonical}#breadcrumbs` },
+    },
+    {
+      "@type": ["Article", "LearningResource"],
+      "@id": `${canonical}#lesson`,
+      name: guide.name,
+      headline: guide.name,
+      description: guide.lead,
+      inLanguage: "en",
+      isAccessibleForFree: true,
+      learningResourceType: "Trend guide",
+      teaches: guide.lead,
+      mainEntityOfPage: { "@id": `${canonical}#page` },
+    },
+  ],
+};
+
+const breadcrumbs = {
+  ...breadcrumbList([
+    { name: "Home", url: absUrl() },
+    { name: "Elements", url: absUrl("elements/") },
+    { name: "Periodic trends", url: absUrl("periodic-trends/") },
+    { name: guide.name, url: canonical },
+  ]),
+  "@id": `${canonical}#breadcrumbs`,
+};
+---
+
+<BaseLayout title={guide.pageTitle} description={guide.lead} jsonLd={[graphLd, breadcrumbs]}>
+  <article class="container explainer">
+    <Breadcrumbs
+      items={[
+        { name: "Home", href: "/" },
+        { name: "Elements", href: "/elements/" },
+        { name: "Periodic trends", href: "/periodic-trends/" },
+        { name: guide.name },
+      ]}
+    />
+
+    <div class="hero-copy">
+      <p class="eyebrow-tag">Atlas · Property guide</p>
+      <h1>{guide.name}</h1>
+      <p>{guide.lead}</p>
+    </div>
+
+    <div class="guide-prose">
+      <section>
+        <h2>What is being compared?</h2>
+        <p>{guide.definition}</p>
+      </section>
+      <section>
+        <h2>Work through a pair</h2>
+        <p>{guide.example}</p>
+      </section>
+      <section>
+        <h2>Check the limit</h2>
+        <p>{guide.caution}</p>
+      </section>
+    </div>
+
+    <section class="practice-section" aria-labelledby="compare-heading">
+      <h2 id="compare-heading">Use the comparison</h2>
+      <div class="toolbar">
+        {
+          pairElements.map((el) => (
+            <a class="icon-btn" href={`/element/${el.slug}/`}>
+              {el.name} ({el.symbol})
+            </a>
+          ))
+        }
+        <a class="icon-btn" href={`/worksheets/${guide.worksheet.slug}/`}>
+          {guide.worksheet.title}
+        </a>
+        <a class="icon-btn" href="/practice/periodic-trends/">Periodic trends practice</a>
+        <a class="icon-btn" href="/study/">Open the study lab, then choose Color Mode</a>
+        <a class="icon-btn" href="/periodic-trends/">All trend guides</a>
+      </div>
+    </section>
+
+    <section class="practice-section" aria-labelledby="sources-heading">
+      <h2 id="sources-heading">Sources</h2>
+      <ol class="ref-list">
+        {
+          guide.sources.map((src) => (
+            <li>
+              <a href={src.url}>{src.title}</a>{" "}
+              <span class="sample-id">(source accessed {src.accessed} UTC)</span>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+  </article>
+</BaseLayout>

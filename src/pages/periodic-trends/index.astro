@@ -1,0 +1,98 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import { absUrl } from "../../config";
+import { TREND_GUIDES } from "../../lib/hubs";
+import { breadcrumbList } from "../../lib/breadcrumbs";
+
+const title = "Periodic Trends: Compare Three Properties";
+const heading = "Periodic trends";
+const description =
+  "Choose the property first. A size, a relative attraction and an energy answer different questions about the same pair of elements.";
+const canonical = absUrl("periodic-trends/");
+
+const graphLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": `${canonical}#page`,
+      url: canonical,
+      name: heading,
+      mainEntity: { "@id": `${canonical}#list` },
+      breadcrumb: { "@id": `${canonical}#breadcrumbs` },
+    },
+    {
+      "@type": "ItemList",
+      "@id": `${canonical}#list`,
+      itemListElement: TREND_GUIDES.map((g, idx) => ({
+        "@type": "ListItem",
+        position: idx + 1,
+        name: g.name,
+        url: absUrl(`periodic-trends/${g.slug}/`),
+      })),
+    },
+  ],
+};
+
+const breadcrumbs = {
+  ...breadcrumbList([
+    { name: "Home", url: absUrl() },
+    { name: "Elements", url: absUrl("elements/") },
+    { name: heading, url: canonical },
+  ]),
+  "@id": `${canonical}#breadcrumbs`,
+};
+---
+
+<BaseLayout title={title} description={description} jsonLd={[graphLd, breadcrumbs]}>
+  <div class="container explainer">
+    <Breadcrumbs
+      items={[
+        { name: "Home", href: "/" },
+        { name: "Elements", href: "/elements/" },
+        { name: heading },
+      ]}
+    />
+
+    <div class="hero-copy">
+      <p class="eyebrow-tag">Atlas · Property index</p>
+      <h1>{heading}</h1>
+      <p>{description}</p>
+    </div>
+
+    <section class="practice-section" aria-labelledby="properties-heading">
+      <h2 id="properties-heading">Choose a property</h2>
+      <div class="practice-grid">
+        {
+          TREND_GUIDES.map((guide) => (
+            <article class="info-card">
+              <div class="sample-head">
+                <span class="tag-pill">Property guide</span>
+              </div>
+              <h3>
+                <a href={`/periodic-trends/${guide.slug}/`}>{guide.name}</a>
+              </h3>
+              <p class="card-meta">{guide.lead}</p>
+              <div class="card-actions">
+                <a class="icon-btn" href={`/periodic-trends/${guide.slug}/`}>
+                  Read {guide.name.toLowerCase()} guide →
+                </a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="practice-section" aria-labelledby="evidence-heading">
+      <h2 id="evidence-heading">Work with evidence</h2>
+      <div class="toolbar">
+        <a class="icon-btn" href="/guides/trends-with-evidence/">Read the worked guide</a>
+        <a class="icon-btn" href="/practice/periodic-trends/">Try the sample questions</a>
+        <a class="icon-btn" href="/worksheets/u09-size-patterns-with-evidence/">Size patterns with evidence</a>
+        <a class="icon-btn" href="/study/">Open the study lab (Color Mode)</a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

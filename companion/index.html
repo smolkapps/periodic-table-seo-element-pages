@@ -32,25 +32,46 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="ElementaLearn" />
     <meta name="mobile-web-app-capable" content="yes" />
+    <style>
+      .el-study-fallback {
+        max-width: 52rem;
+        margin: 2.5rem auto;
+        padding: 0 1.25rem;
+        font-family: system-ui, -apple-system, sans-serif;
+        color: #e9edf2;
+        background: #0d1117;
+        line-height: 1.6;
+      }
+      .el-study-fallback a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        margin-right: 1rem;
+        color: #4f9dff;
+      }
+      .el-study-fallback[hidden] {
+        display: none;
+      }
+    </style>
   </head>
   <body>
-    <div id="root">
-      <main style="max-width:52rem;margin:2.5rem auto;padding:0 1.25rem;font-family:system-ui,-apple-system,sans-serif;color:#e9edf2;background:#0d1117;line-height:1.6;">
-        <h1>Chemistry Study Lab</h1>
-        <p>
-          Explore all 118 chemical elements with electron shells and subshell orbitals,
-          periodic trend charts, side-by-side comparisons, and leveled chemistry quizzes.
-          Study progress stays in your browser on this device with no account required.
-        </p>
-        <p>
-          <a href="/" style="color:#4f9dff;">Interactive Periodic Table</a> ·
-          <a href="/elements/" style="color:#4f9dff;">All 118 Elements</a> ·
-          <a href="/practice/" style="color:#4f9dff;">Practice Quizzes</a> ·
-          <a href="/worksheets/" style="color:#4f9dff;">Printable Worksheets</a> ·
-          <a href="/guides/" style="color:#4f9dff;">Study Guides</a>
-        </p>
-      </main>
-    </div>
+    <section id="study-introduction" class="el-study-fallback" aria-labelledby="study-intro-title">
+      <h1 id="study-intro-title">Chemistry Study Lab</h1>
+      <p>
+        Explore all 118 chemical elements with electron shells and subshell orbitals,
+        periodic trend charts, side-by-side comparisons, and leveled chemistry quizzes.
+        Study progress stays in your browser on this device with no account required.
+      </p>
+      <nav aria-label="Study resources">
+        <a href="/">Interactive Periodic Table</a>
+        <a href="/elements/">All 118 Elements</a>
+        <a href="/practice/">Practice Quizzes</a>
+        <a href="/worksheets/">Printable Worksheets</a>
+        <a href="/guides/">Study Guides</a>
+        <a href="/periodic-trends/">Periodic Trends</a>
+      </nav>
+    </section>
+    <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

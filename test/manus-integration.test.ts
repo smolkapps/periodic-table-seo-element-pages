@@ -102,7 +102,61 @@ d("Manus static build output", () => {
     expect(llms).toContain("https://elementalearn.com/guides/");
 
     const studyHtml = readFileSync(join(DIST, "study", "index.html"), "utf8");
-    expect(studyHtml).toContain("<h1>Chemistry Study Lab</h1>");
+    expect(studyHtml).toContain('<h1 id="study-intro-title">Chemistry Study Lab</h1>');
+    expect(studyHtml).toContain('id="study-introduction"');
     expect(studyHtml).toContain('href="/worksheets/"');
+  });
+
+  it("emits all 10 /practice/<topic>/ pages with 5 visible questions and Quiz JSON-LD", () => {
+    for (const topic of QUIZ_TOPICS) {
+      const topicHtml = readFileSync(join(DIST, "practice", topic.id, "index.html"), "utf8");
+      expect(topicHtml).toContain(`<link rel="canonical" href="https://elementalearn.com/practice/${topic.id}/"`);
+      expect(topicHtml).toContain('"@type":["Quiz","LearningResource"]');
+      expect(topicHtml).toContain('"@type":"Question"');
+      expect(topicHtml).not.toContain("\u2014");
+      expect((topicHtml.match(/<details class="sample-reveal">/g) ?? []).length).toBe(5);
+    }
+  });
+
+  it("emits Group 16, Period 2, and Periodic Trends pages and includes them in sitemap and llms.txt", () => {
+    const g16 = readFileSync(join(DIST, "groups", "16", "index.html"), "utf8");
+    expect(g16).toContain("Group 16: the oxygen family");
+    expect(g16).toContain('href="/element/livermorium/"');
+    expect(g16).not.toContain("\u2014");
+
+    const p2 = readFileSync(join(DIST, "periods", "2", "index.html"), "utf8");
+    expect(p2).toContain("Period 2: lithium to neon");
+    expect(p2).toContain('href="/element/neon/"');
+    expect(p2).not.toContain("\u2014");
+
+    const trends = readFileSync(join(DIST, "periodic-trends", "index.html"), "utf8");
+    expect(trends).toContain("Periodic trends");
+    for (const prop of ["electronegativity", "ionization-energy", "covalent-radius"]) {
+      const propHtml = readFileSync(join(DIST, "periodic-trends", prop, "index.html"), "utf8");
+      expect(propHtml).toContain(`<link rel="canonical" href="https://elementalearn.com/periodic-trends/${prop}/"`);
+      expect(propHtml).not.toContain("\u2014");
+    }
+
+    const cm = readFileSync(join(DIST, "element", "curium", "index.html"), "utf8");
+    expect(cm).toContain("pds.nasa.gov/data/mpfr-m-apxs-2-edr-v1.0/mprv_0001/document/apxsinst.htm");
+
+    const og = readFileSync(join(DIST, "element", "oganesson", "index.html"), "utf8");
+    expect(og).toContain("predicted ground-state configuration");
+
+    const ws1 = readFileSync(join(DIST, "worksheets", "u01-read-an-element-tile", "index.html"), "utf8");
+    expect(ws1).toContain("Try a sample problem");
+    expect(ws1).toContain("Do not send the full booklet to students");
+    expect(ws1).toContain("Teacher notes");
+
+    const sitemap = readFileSync(join(DIST, "sitemap-0.xml"), "utf8");
+    expect(sitemap).toContain("https://elementalearn.com/practice/periodic-trends/");
+    expect(sitemap).toContain("https://elementalearn.com/groups/16/");
+    expect(sitemap).toContain("https://elementalearn.com/periods/2/");
+    expect(sitemap).toContain("https://elementalearn.com/periodic-trends/electronegativity/");
+
+    const llms = readFileSync(join(DIST, "llms.txt"), "utf8");
+    expect(llms).toContain("https://elementalearn.com/groups/16/");
+    expect(llms).toContain("https://elementalearn.com/periods/2/");
+    expect(llms).toContain("https://elementalearn.com/periodic-trends/");
   });
 });

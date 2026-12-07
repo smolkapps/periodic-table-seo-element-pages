@@ -1,0 +1,109 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import { absUrl } from "../../config";
+import { ELEMENTS } from "../../lib/elements";
+import { COORDINATE_HUB_SOURCES } from "../../lib/hubs";
+import { breadcrumbList } from "../../lib/breadcrumbs";
+
+const title = "Period 2: lithium to neon";
+const description =
+  "Trace one row from lithium to neon. Compare a changing proton count with the way the second shell fills.";
+const canonical = absUrl("periods/2/");
+const members = ELEMENTS.filter((el) => el.period === 2);
+
+const graphLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": `${canonical}#page`,
+      url: canonical,
+      name: title,
+      mainEntity: { "@id": `${canonical}#list` },
+      breadcrumb: { "@id": `${canonical}#breadcrumbs` },
+    },
+    {
+      "@type": "ItemList",
+      "@id": `${canonical}#list`,
+      itemListElement: members.map((el, idx) => ({
+        "@type": "ListItem",
+        position: idx + 1,
+        name: el.name,
+        url: absUrl(`element/${el.slug}/`),
+      })),
+    },
+  ],
+};
+
+const breadcrumbs = {
+  ...breadcrumbList([
+    { name: "Home", url: absUrl() },
+    { name: "Elements", url: absUrl("elements/") },
+    { name: title, url: canonical },
+  ]),
+  "@id": `${canonical}#breadcrumbs`,
+};
+---
+
+<BaseLayout title={title} description={description} jsonLd={[graphLd, breadcrumbs]}>
+  <div class="container explainer">
+    <Breadcrumbs
+      items={[
+        { name: "Home", href: "/" },
+        { name: "Elements", href: "/elements/" },
+        { name: title },
+      ]}
+    />
+
+    <div class="hero-copy">
+      <p class="eyebrow-tag">Atlas · Table coordinates</p>
+      <h1>{title}</h1>
+      <p>{description}</p>
+    </div>
+
+    <section class="practice-section" aria-labelledby="pattern-heading">
+      <h2 id="pattern-heading">Read the pattern</h2>
+      <p class="note-muted">
+        Across this row, each successive neutral atom has one more proton and one more electron. The shell being filled stays the same, but the subshell and the occupancy change. Compare carbon with oxygen before trying to infer a general trend from their positions.
+      </p>
+    </section>
+
+    <section class="practice-section" aria-labelledby="members-heading">
+      <h2 id="members-heading">Member elements ({members.length} members)</h2>
+      <div class="toolbar">
+        {
+          members.map((el) => (
+            <a class="icon-btn" href={`/element/${el.slug}/`}>
+              <strong>{el.symbol}</strong> {el.name} ({el.number})
+            </a>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="practice-section" aria-labelledby="compare-heading">
+      <h2 id="compare-heading">Compare and practise</h2>
+      <div class="toolbar">
+        <a class="icon-btn" href="/oxygen-and-sulfur/">Why oxygen and sulfur are similar</a>
+        <a class="icon-btn" href="/practice/groups-and-periods/">Groups and periods practice</a>
+        <a class="icon-btn" href="/worksheets/u03-coordinates-and-families/">Coordinates and families worksheet</a>
+        <a class="icon-btn" href="/periodic-trends/">Periodic trends</a>
+      </div>
+    </section>
+
+    <section class="practice-section" aria-labelledby="sources-heading">
+      <h2 id="sources-heading">Sources</h2>
+      <ol class="ref-list">
+        {
+          COORDINATE_HUB_SOURCES.map((src) => (
+            <li>
+              <a href={src.url}>{src.title}</a>{" "}
+              <span class="sample-id">(source accessed {src.accessed} UTC)</span>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+  </div>
+</BaseLayout>

@@ -1,0 +1,187 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import { absUrl } from "../../config";
+import {
+  QUIZ_TOPICS,
+  TOPIC_PAGE_META,
+  getTopicSamples,
+  type QuizTopic,
+  type QuizSource,
+} from "../../lib/quiz";
+import { breadcrumbList } from "../../lib/breadcrumbs";
+
+export function getStaticPaths() {
+  return QUIZ_TOPICS.map((topic) => ({
+    params: { topic: topic.id },
+    props: { topic },
+  }));
+}
+
+interface Props {
+  topic: QuizTopic;
+}
+
+const { topic } = Astro.props;
+const meta = TOPIC_PAGE_META[topic.id]!;
+const samples = getTopicSamples(topic.id);
+const canonical = absUrl(`practice/${topic.id}/`);
+const title = `${topic.label} practice`;
+const description = `Try five ${topic.label.toLowerCase()} questions with worked explanations. Check your answers, choose a related worksheet or continue in the chemistry study lab.`;
+
+const uniqueSources: QuizSource[] = [];
+for (const q of samples) {
+  for (const s of q.sources) {
+    if (!uniqueSources.some((existing) => existing.url === s.url)) {
+      uniqueSources.push(s);
+    }
+  }
+}
+
+const interactiveLabel =
+  meta.focusMode === "trends" ? "Periodic Trends & Valence" : "Mixed Elements";
+const interactiveHref = `/study/#/practice?focus=${meta.focusMode}&count=5`;
+const topicDrillHref = `/study/#/practice?topic=${topic.id}&difficulty=easy`;
+
+const quizGraph = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": `${canonical}#page`,
+      url: canonical,
+      name: title,
+      mainEntity: { "@id": `${canonical}#lesson` },
+      breadcrumb: { "@id": `${canonical}#breadcrumbs` },
+    },
+    {
+      "@type": ["Quiz", "LearningResource"],
+      "@id": `${canonical}#lesson`,
+      name: title,
+      description,
+      inLanguage: "en",
+      isAccessibleForFree: true,
+      learningResourceType: "Self-check quiz",
+      teaches: meta.intro,
+      mainEntityOfPage: { "@id": `${canonical}#page` },
+      hasPart: samples.map((q) => ({
+        "@type": "Question",
+        name: q.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: q.options[q.answer_index]!,
+        },
+      })),
+    },
+  ],
+};
+
+const breadcrumbs = {
+  ...breadcrumbList([
+    { name: "Home", url: absUrl() },
+    { name: "Practice", url: absUrl("practice/") },
+    { name: title, url: canonical },
+  ]),
+  "@id": `${canonical}#breadcrumbs`,
+};
+---
+
+<BaseLayout title={title} description={description} jsonLd={[quizGraph, breadcrumbs]}>
+  <div class="container explainer">
+    <Breadcrumbs
+      items={[
+        { name: "Home", href: "/" },
+        { name: "Practice", href: "/practice/" },
+        { name: title },
+      ]}
+    />
+
+    <div class="hero-copy">
+      <p class="eyebrow-tag">Practice · {topic.label}</p>
+      <h1>{title}</h1>
+      <p>{meta.intro}</p>
+      <div class="study-actions">
+        <a class="icon-btn study-primary" href="#samples">Try the five sample questions</a>
+        <a class="icon-btn" href={topicDrillHref}>Open {topic.label} drill (30 Qs)</a>
+      </div>
+    </div>
+
+    <section id="samples" class="practice-section" aria-labelledby="samples-heading">
+      <h2 id="samples-heading">Five sample questions</h2>
+      <p class="note-muted">
+        Choose an answer before opening its explanation. The questions progress from beginner recall to challenge reasoning.
+      </p>
+      <div class="sample-list">
+        {
+          samples.map((q, idx) => {
+            const correctOption = q.options[q.answer_index]!;
+            return (
+              <article class="sample-q" data-bank-id={q.id}>
+                <div class="sample-head">
+                  <span class="tag-pill">Question {String(idx + 1).padStart(2, "0")} · {q.difficultyLabel}</span>
+                  <span class="sample-id">{q.id}</span>
+                </div>
+                <h3>{q.question}</h3>
+                <ol type="A" class="sample-options">
+                  {q.options.map((opt) => (
+                    <li>{opt}</li>
+                  ))}
+                </ol>
+                <details class="sample-reveal">
+                  <summary>Reveal answer and reasoning</summary>
+                  <p>
+                    <strong>{correctOption}</strong>
+                  </p>
+                  <p>{q.explanation}</p>
+                </details>
+              </article>
+            );
+          })
+        }
+      </div>
+    </section>
+
+    <section class="practice-section" aria-labelledby="continue-heading">
+      <h2 id="continue-heading">Continue in the study lab</h2>
+      <p class="note-muted">
+        The five-question link opens <strong>{interactiveLabel}</strong>, a broader mode than this topic that does not replay these five sample questions. You can also launch the interactive 30-question Topic Drill for {topic.label}.
+      </p>
+      <div class="toolbar">
+        <a class="icon-btn study-primary" href={interactiveHref} data-umami-event="practice-open">
+          Start 5-question {meta.focusMode === "trends" ? "trends" : "mixed"} practice →
+        </a>
+        <a class="icon-btn" href={topicDrillHref}>
+          Start {topic.label} topic drill →
+        </a>
+      </div>
+    </section>
+
+    <section class="practice-section" aria-labelledby="paper-heading">
+      <h2 id="paper-heading">Use the same idea on paper</h2>
+      <div class="toolbar">
+        {
+          meta.relatedWorksheets.map((ws) => (
+            <a class="icon-btn" href={`/worksheets/${ws.slug}/`}>
+              Worksheet: {ws.title}
+            </a>
+          ))
+        }
+        <a class="icon-btn" href="/practice/">All practice topics</a>
+      </div>
+    </section>
+
+    <section class="practice-section" aria-labelledby="sources-heading">
+      <h2 id="sources-heading">Sources</h2>
+      <ol class="ref-list">
+        {
+          uniqueSources.map((src) => (
+            <li>
+              <a href={src.url}>{src.title}</a>{" "}
+              <span class="sample-id">(draft access: {src.accessed ?? "2026-12-06"} · source accessed 2026-12-07 UTC)</span>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+  </div>
+</BaseLayout>

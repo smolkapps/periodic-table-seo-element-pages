@@ -100,3 +100,13 @@
     @apply bg-background text-foreground font-body;
   }
 }
+
+.el-frequent-control {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+.el-frequent-control:focus-visible {
+  outline: 3px solid #ddaf47;
+  outline-offset: 2px;
+}

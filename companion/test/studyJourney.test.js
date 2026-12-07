@@ -730,6 +730,7 @@ describe("End-to-end learner journey: search → atom/orbitals → compare → q
         if (id === "@/data/elementsData") return elementsDataModule;
         if (id === "@/lib/studyStore") return fakeStudyStore;
         if (id === "@/lib/quizPreferences") return quizPrefsMod;
+        if (id === "@/lib/worksheetPrint") return { printWorksheetIsolated: () => {} };
         if (id === "lucide-react") {
           return {
             BrainCircuit: "i",

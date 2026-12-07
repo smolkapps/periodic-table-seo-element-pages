@@ -133,7 +133,13 @@
           "slug": "read-an-element-tile",
           "title": "How to read an element tile: chlorine’s three different numbers"
         }
-      ]
+      ],
+      "objective": "Read identity and mass labels without assuming that a table tile names one isotope.",
+      "sample_problem": {
+        "prompt": "A tile says Mg and 12. Without a mass number, which particle count can you state for every magnesium nucleus?",
+        "answer": "Twelve protons. The atomic number identifies magnesium; a neutron count needs a particular isotope."
+      },
+      "teacher_note": "Cover the mass field. Ask what remains knowable before allowing any subtraction."
     },
     {
       "number": 2,
@@ -219,7 +225,13 @@
           }
         }
       ],
-      "related_guides": []
+      "related_guides": [],
+      "objective": "Use row and column coordinates to reconstruct part of the periodic table.",
+      "sample_problem": {
+        "prompt": "Make a two-row strip with group 17 and group 18 columns. Put F, Ne, Cl and Ar in their places.",
+        "answer": "Period 2 reads F, Ne. Directly below, period 3 reads Cl, Ar. A vertical pair shares a group, not a period."
+      },
+      "teacher_note": "Ask one learner to build the strip and another to name the rule for each direction."
     },
     {
       "number": 3,
@@ -317,7 +329,13 @@
           "slug": "compare-two-elements",
           "title": "Carbon versus silicon: compare the right things"
         }
-      ]
+      ],
+      "objective": "Distinguish a family relationship from a shared period using table coordinates.",
+      "sample_problem": {
+        "prompt": "Sulfur is in period 3 and group 16. Which shares its group, oxygen or chlorine? Which shares its period?",
+        "answer": "Oxygen shares group 16. Chlorine shares period 3. Matching a row is not the same as matching a column."
+      },
+      "teacher_note": "Ask for the matching coordinate as evidence, not just a family name."
     },
     {
       "number": 4,
@@ -415,7 +433,13 @@
           "slug": "family-resemblance",
           "title": "Family resemblance on paper: three element families and one awkward guest"
         }
-      ]
+      ],
+      "objective": "Use several clues to defend a family assignment and identify a misleading clue.",
+      "sample_problem": {
+        "prompt": "A mystery card says “period 2, one outer electron.” A partner places it with helium because both atoms are small. Which clue is more useful?",
+        "answer": "Under the neutral main-group convention, one outer electron points to lithium in group 1. Size alone does not identify a family."
+      },
+      "teacher_note": "Ask students to name a clue that rules out their first alternative."
     },
     {
       "number": 5,
@@ -499,7 +523,13 @@
           "slug": "electron-shorthand",
           "title": "How to read electron configuration shorthand, from neon to argon"
         }
-      ]
+      ],
+      "objective": "Interpret subshell labels and occupancies in a neutral ground-state configuration.",
+      "sample_problem": {
+        "prompt": "Read [Ne] 3s² 3p¹. How many electrons come after the core, and which neutral element does the whole notation name?",
+        "answer": "Three electrons follow the ten-electron neon core. The total is thirteen, so the neutral atom is aluminium."
+      },
+      "teacher_note": "Have students circle the core once. Counting it again is a common source of an inflated total."
     },
     {
       "number": 6,
@@ -583,7 +613,13 @@
           "slug": "model-an-orbital",
           "title": "What an orbital drawing can and cannot tell you"
         }
-      ]
+      ],
+      "objective": "Check orbital occupancy as well as the total number of electrons.",
+      "sample_problem": {
+        "prompt": "Two 2p electrons are drawn paired in one box, leaving two equal-energy boxes empty. Does the drawing show the lowest-energy arrangement for carbon?",
+        "answer": "No. In the neutral ground-state model, two different 2p orbitals are singly occupied with parallel spins before pairing."
+      },
+      "teacher_note": "Compare drawings with the same electron total. Ask learners to identify what the total alone cannot test."
     },
     {
       "number": 7,
@@ -662,7 +698,13 @@
           }
         }
       ],
-      "related_guides": []
+      "related_guides": [],
+      "objective": "Separate outer-shell and core electrons in neutral main-group atoms.",
+      "sample_problem": {
+        "prompt": "A neutral atom has shells occupied 2, 8, 3. Which number is its outer-shell electron count?",
+        "answer": "Three. Count the electrons in the outermost occupied shell, not the number of occupied shells, even though those numbers coincide here."
+      },
+      "teacher_note": "Follow up with 2, 8, 1 so that the outer count no longer happens to equal the number of occupied shells."
     },
     {
       "number": 8,
@@ -748,7 +790,13 @@
           }
         }
       ],
-      "related_guides": []
+      "related_guides": [],
+      "objective": "Check a Lewis symbol against the valence-electron budget for a neutral main-group atom.",
+      "sample_problem": {
+        "prompt": "A learner draws six dots around Cl to represent a neutral chlorine atom. Repair the symbol without changing its letters.",
+        "answer": "Add one dot. Chlorine has seven outer-shell electrons, so a neutral-atom Lewis symbol needs seven dots."
+      },
+      "teacher_note": "Ask for an electron budget before students discuss which side of the symbol gets the final dot."
     },
     {
       "number": 9,
@@ -827,7 +875,13 @@
           }
         }
       ],
-      "related_guides": []
+      "related_guides": [],
+      "objective": "Compare sizes on a named radius scale and justify the direction of the comparison.",
+      "sample_problem": {
+        "prompt": "A graph mixes covalent radii for two atoms with an ionic radius for a third. Is that enough to rank all three as neutral atoms?",
+        "answer": "No. Choose the same definition of radius and comparable species for every entry before ranking them."
+      },
+      "teacher_note": "Require the radius definition in the axis label. An unlabeled arrow is not evidence."
     },
     {
       "number": 10,
@@ -911,7 +965,13 @@
           "slug": "trends-with-evidence",
           "title": "Periodic trends from evidence: when the arrow needs an argument"
         }
-      ]
+      ],
+      "objective": "Use electron configuration to explain an exception to a general energy trend.",
+      "sample_problem": {
+        "prompt": "Magnesium precedes aluminium in period 3. Why is simply saying “farther right” not enough to predict their first ionization energies?",
+        "answer": "Aluminium loses a 3p electron, while magnesium loses a 3s electron. The first ionization energy of aluminium is lower in this pair."
+      },
+      "teacher_note": "Score the identification of the electron removed separately from the direction of the comparison."
     },
     {
       "number": 11,
@@ -995,7 +1055,13 @@
           "slug": "ions-without-guessing",
           "title": "Ions without guessing: charge bookkeeping and the isotope distinction"
         }
-      ]
+      ],
+      "objective": "Derive ionic charge from proton and electron counts and preserve the element identity.",
+      "sample_problem": {
+        "prompt": "A particle card lists 13 protons and 10 electrons. Write its symbol with charge.",
+        "answer": "Al³⁺. Thirteen protons identify aluminium and three more protons than electrons give charge 3+."
+      },
+      "teacher_note": "Have the class label both counts before doing the subtraction, so the sign has a physical meaning."
     },
     {
       "number": 12,
@@ -1081,7 +1147,13 @@
           }
         }
       ],
-      "related_guides": []
+      "related_guides": [],
+      "objective": "Compare species that share an electron count without confusing their nuclei.",
+      "sample_problem": {
+        "prompt": "A fluoride ion and a sodium ion both have ten electrons. Must the two particles be the same element?",
+        "answer": "No. F⁻ has nine protons and Na⁺ has eleven. Equal electron counts do not imply identical nuclei."
+      },
+      "teacher_note": "Ask learners to underline the single piece of information that determines the element."
     },
     {
       "number": 13,
@@ -1167,7 +1239,13 @@
           }
         }
       ],
-      "related_guides": []
+      "related_guides": [],
+      "objective": "Identify an element from nuclear clues and decide which clues are unnecessary.",
+      "sample_problem": {
+        "prompt": "An unlabeled card has 15 protons and 16 neutrons. Which clue lets you name the element without adding anything?",
+        "answer": "Fifteen protons identify phosphorus. The neutron count would be needed to name the isotope by mass number, not to name the element."
+      },
+      "teacher_note": "Ask students to set aside the unused clue, then write a second question that would need it."
     },
     {
       "number": 14,
@@ -1265,7 +1343,13 @@
           "slug": "unknown-element-workshop",
           "title": "The missing labels: a mystery-element evidence workshop"
         }
-      ]
+      ],
+      "objective": "Test candidate elements against independent constraints and explain a rejection.",
+      "sample_problem": {
+        "prompt": "Choose between Ne, Na and Mg: the neutral atom is in period 3 and has exactly one outer electron. Which clue removes each wrong candidate?",
+        "answer": "Na fits both. Period 3 excludes Ne; the one-electron clue excludes Mg, which has two outer electrons."
+      },
+      "teacher_note": "Require a rejected candidate with its failed clue, even if the correct answer was found immediately."
     },
     {
       "number": 15,
@@ -1356,7 +1440,13 @@
           "slug": "memorize-the-table",
           "title": "How to memorize the periodic table without losing the chemistry"
         }
-      ]
+      ],
+      "objective": "Translate element names into symbols and symbols into names without relying on first letters.",
+      "sample_problem": {
+        "prompt": "A label maker has cards for potassium and phosphorus. It prints P twice. Which label should change?",
+        "answer": "Change the potassium label to K. P is phosphorus. A symbol is an assigned identifier, not an abbreviation chosen from the English name."
+      },
+      "teacher_note": "Have partners swap decks so that both directions of recall are tested."
     },
     {
       "number": 16,
@@ -1447,7 +1537,13 @@
           "slug": "element-symbols",
           "title": "Why is sodium Na? Read the language of element symbols"
         }
-      ]
+      ],
+      "objective": "Find case errors that change the meaning of chemical notation.",
+      "sample_problem": {
+        "prompt": "Two tags read Co and CO. An editor wants to make the second letter lowercase in both. What meaning would be lost?",
+        "answer": "Co denotes cobalt. CO denotes carbon monoxide, containing carbon and oxygen. Letter case changes how the symbols are read."
+      },
+      "teacher_note": "Have learners mark each element boundary before naming the substance."
     },
     {
       "number": 17,
@@ -1526,7 +1622,13 @@
           }
         }
       ],
-      "related_guides": []
+      "related_guides": [],
+      "objective": "Use atomic number, mass number and charge to audit a particle inventory.",
+      "sample_problem": {
+        "prompt": "A hypothetical neutral neon-22 atom has ten protons. Fill in its neutron and electron counts.",
+        "answer": "There are twelve neutrons, since 22 minus 10 is 12. Neutrality requires ten electrons."
+      },
+      "teacher_note": "Ask for two separate equations, one for the nucleus and one for electric charge."
     },
     {
       "number": 18,
@@ -1610,7 +1712,13 @@
           "slug": "feedback-after-a-quiz",
           "title": "After the chemistry quiz: make feedback something students do"
         }
-      ]
+      ],
+      "objective": "Track which quantities change when a paper model gains an electron or a neutron.",
+      "sample_problem": {
+        "prompt": "Start with neutral carbon-12. In separate paper models, add a neutron to one and an electron to the other. Which change alters mass number?",
+        "answer": "Only the added neutron changes the mass number, to 13. The extra electron instead gives a charge of 1−. Both models still have six protons."
+      },
+      "teacher_note": "Draw two independent before-and-after rows so students do not accidentally apply both changes to one card."
     },
     {
       "number": 19,
@@ -1689,7 +1797,13 @@
           }
         }
       ],
-      "related_guides": []
+      "related_guides": [],
+      "objective": "Recognize isotopes by matching proton counts and comparing neutron counts.",
+      "sample_problem": {
+        "prompt": "Card A has eight protons and eight neutrons. Card B has eight protons and ten neutrons. Are these ions, isotopes or neither on the evidence given?",
+        "answer": "They are oxygen isotopes with mass numbers 16 and 18. Electron counts are not given, so their charge states are unknown."
+      },
+      "teacher_note": "Reward answers that identify what cannot be decided, as well as what can."
     },
     {
       "number": 20,
@@ -1773,7 +1887,13 @@
           "slug": "isotope-detective",
           "title": "Isotope detective: what an average can reveal"
         }
-      ]
+      ],
+      "objective": "Calculate a mixture mean and distinguish a sample average from an individual atom.",
+      "sample_problem": {
+        "prompt": "In an invented model, one atom has mass 10 u and three have mass 14 u. What is the mean, and does any card carry that mass?",
+        "answer": "The mean is (10 + 14 + 14 + 14) ÷ 4 = 13 u. No card has that mass. The numbers describe an invented mixture, not a measured natural sample."
+      },
+      "teacher_note": "Ask which way the mean moves if one heavy card is replaced by a light card before doing the arithmetic."
     }
   ]
 }

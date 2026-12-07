@@ -77,10 +77,61 @@ const practiceTopic = practiceTopicIdForWorksheet(unit.topic_slug);
       <p class="eyebrow-tag">{unit.topic} · Unit {unit.code}</p>
       <h1>{unit.title}</h1>
       <p>
-        Three differentiated levels (Foundation, Apply, Challenge), available as
-        independent A4 and US Letter layouts with separate answer keys.
+        {unit.objective ?? "Three differentiated levels (Foundation, Apply, Challenge), available as independent A4 and US Letter layouts with separate answer keys."}
       </p>
     </div>
+
+    {
+      unit.sample_problem && (
+        <section class="practice-section" aria-labelledby="sample-problem-heading">
+          <h2 id="sample-problem-heading">Try a sample problem</h2>
+          <article class="sample-q">
+            <div class="sample-head">
+              <span class="tag-pill">Original preview</span>
+              <span class="sample-id">{unit.code}</span>
+            </div>
+            <p>{unit.sample_problem.prompt}</p>
+            <details class="sample-reveal">
+              <summary>Show the worked answer</summary>
+              <p>{unit.sample_problem.answer}</p>
+            </details>
+          </article>
+        </section>
+      )
+    }
+
+    <section class="practice-section" aria-labelledby="print-map-heading">
+      <h2 id="print-map-heading">Choose a level (print map)</h2>
+      <p class="note-muted">
+        Select a physical page in the unit booklet. Do not send the full booklet to students: it also contains the keys.
+      </p>
+      <div class="cmp-result" tabindex="0" role="region" aria-label="Worksheet print page map">
+        <table class="facts print-map-table">
+          <thead>
+            <tr>
+              <th scope="col">Level</th>
+              <th scope="col">Sheet ID</th>
+              <th scope="col">Student page (unit PDF)</th>
+              <th scope="col">Key page (unit PDF)</th>
+              <th scope="col">Master pack page</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              unit.levels.map((lvl) => (
+                <tr>
+                  <th scope="row">{lvl.label}</th>
+                  <td>{lvl.print_map.sheet_id}</td>
+                  <td>{lvl.print_map.per_unit_student_page}</td>
+                  <td>{lvl.print_map.per_unit_key_page}</td>
+                  <td>{lvl.print_map.student_pdf_page}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
 
     <section class="practice-section" aria-labelledby="obj-heading">
       <h2 id="obj-heading">Learning objective</h2>
@@ -190,9 +241,20 @@ const practiceTopic = practiceTopicIdForWorksheet(unit.topic_slug);
       </div>
     </section>
 
+    <section class="practice-section" aria-labelledby="teacher-notes-heading">
+      <h2 id="teacher-notes-heading">Teacher notes</h2>
+      {unit.teacher_note && <p class="note-muted">{unit.teacher_note}</p>}
+      <p class="note-muted">
+        Use Foundation for a first pass, Apply for an independent attempt and Challenge when students can justify their choices. These are activity levels, not grade assignments.
+      </p>
+    </section>
+
     <section class="practice-section" aria-labelledby="related-heading">
       <h2 id="related-heading">Related practice</h2>
       <div class="toolbar">
+        <a class="icon-btn" href={`/practice/${practiceTopic}/`}>
+          {unit.topic} sample questions →
+        </a>
         <a class="icon-btn" href={`/study/#/practice?topic=${practiceTopic}`}>
           Interactive {unit.topic} quiz →
         </a>

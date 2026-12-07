@@ -2180,7 +2180,7 @@
       "topicLabel": "Electron configurations",
       "difficulty": "hard",
       "difficultyLabel": "challenge",
-      "question": "Which neutral atom has exactly two unpaired electrons and a highest occupied shell of n = 2 in its ground state?",
+      "question": "Which of the listed neutral atoms has exactly two unpaired electrons and a highest occupied shell of n = 2 in its ground state?",
       "options": [
         "Nitrogen",
         "Neon",
@@ -3740,7 +3740,7 @@
       "topicLabel": "Periodic trends",
       "difficulty": "hard",
       "difficultyLabel": "challenge",
-      "question": "Another row gives first and second ionization energies 419 and 3052 kJ/mol. Which outer-shell pattern best fits this large jump?",
+      "question": "A data table gives first and second ionization energies 419 and 3052 kJ/mol. Which outer-shell pattern best fits this large jump?",
       "options": [
         "Six valence electrons outside a core",
         "One valence electron outside a core",
