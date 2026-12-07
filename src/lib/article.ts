@@ -21,6 +21,41 @@ import {
   IONIZATION_ENERGY_BY_Z,
   parseShellsAndSubshells,
 } from "../../companion/src/data/elementsData.js";
+import manusElementsData from "../data/manus-elements.json";
+
+export interface EditorialSource {
+  id: number;
+  title: string;
+  url: string;
+  accessed: string;
+}
+
+export interface EditorialProfile {
+  configurationStatus: string;
+  paragraphs: string[];
+  sources: EditorialSource[];
+  relatedGuideSlug?: string;
+}
+
+const MANUS_ELEMENTS = manusElementsData as Record<
+  string,
+  {
+    configuration_status: string;
+    paragraphs: string[];
+    sources: EditorialSource[];
+    related?: {
+      comparison_atomic_number?: number;
+      comparison_path?: string;
+      guide_file?: string;
+    };
+  }
+>;
+
+function mapGuideFileToSlug(guideFile?: string): string | undefined {
+  if (!guideFile) return undefined;
+  const m = guideFile.match(/^articles\/\d+-(.+)\.md$/);
+  return m ? m[1] : undefined;
+}
 
 /** Curated one-line highlight per element (uses/notability). Keyed by symbol. */
 const HIGHLIGHTS: Record<string, string> = {
@@ -223,6 +258,8 @@ export interface Article {
   metaDescription: string;
   /** Ordered prose sections rendered on the page and in the panel. */
   sections: ArticleSection[];
+  /** Curated occurrence, configuration, and scientific caveats profile. */
+  editorialProfile?: EditorialProfile;
   /** Key/value facts rendered as a table. */
   facts: { label: string; value: string }[];
   citations: Citation[];
@@ -336,10 +373,21 @@ export function buildArticle(element: Element): Article {
     },
   ];
 
+  const manusProfile = MANUS_ELEMENTS[String(element.number)];
+  const editorialProfile: EditorialProfile | undefined = manusProfile
+    ? {
+        configurationStatus: manusProfile.configuration_status,
+        paragraphs: manusProfile.paragraphs,
+        sources: manusProfile.sources,
+        relatedGuideSlug: mapGuideFileToSlug(manusProfile.related?.guide_file),
+      }
+    : undefined;
+
   return {
     summary,
     metaDescription: metaDescriptionFor(element),
     sections,
+    editorialProfile,
     facts,
     citations,
     sourceNote: SOURCE_NOTE,

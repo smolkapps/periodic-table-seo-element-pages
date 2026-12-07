@@ -37,10 +37,12 @@ const { prev, next } = adjacentElements(element.number);
 const groupMates = sameGroupElements(element);
 const groupLabel = sameGroupLabel(element);
 
-// JSON-LD: a ChemicalSubstance for the element itself + a BreadcrumbList.
+// JSON-LD: ChemicalSubstance + BreadcrumbList + LearningResource graph.
+const substanceId = `${canonical}#substance`;
 const chemical = {
   "@context": "https://schema.org",
   "@type": "ChemicalSubstance",
+  "@id": substanceId,
   name: element.name,
   alternateName: element.symbol,
   identifier: String(element.number),
@@ -49,6 +51,30 @@ const chemical = {
   ...(element.discoveredBy && element.discoveredBy !== "Ancient"
     ? { discoverer: { "@type": "Person", name: element.discoveredBy } }
     : {}),
+};
+
+const learningResourceGraph = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": `${canonical}#page`,
+      url: canonical,
+      name: `${element.name} (${element.symbol})`,
+      mainEntity: { "@id": `${canonical}#lesson` },
+    },
+    {
+      "@type": ["Article", "LearningResource"],
+      "@id": `${canonical}#lesson`,
+      headline: `${element.name}: properties and electron configuration`,
+      inLanguage: "en",
+      isAccessibleForFree: true,
+      learningResourceType: "Reference article",
+      teaches: `Interpret ${element.name}'s periodic placement and ground-state electron configuration`,
+      about: { "@id": substanceId },
+      mainEntityOfPage: { "@id": `${canonical}#page` },
+    },
+  ],
 };
 
 const breadcrumbs = breadcrumbList([
@@ -68,7 +94,7 @@ const compareIds = [prev, element, next]
 <BaseLayout
   title={elementPageTitle(element)}
   description={article.metaDescription}
-  jsonLd={[chemical, breadcrumbs]}
+  jsonLd={[chemical, learningResourceGraph, breadcrumbs]}
   ogImagePath={`/og/${element.slug}.png`}
   ogImageAlt={`${element.name} (${element.symbol}), element ${element.number}: periodic table tile with key facts`}
 >

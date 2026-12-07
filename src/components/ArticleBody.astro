@@ -1,6 +1,7 @@
 ---
 import type { Element } from "../lib/elements";
 import { buildArticle } from "../lib/article";
+import { getGuideBySlug } from "../lib/guides";
 
 interface Props {
   element: Element;
@@ -9,6 +10,27 @@ interface Props {
 }
 const { element, showFacts = true } = Astro.props;
 const article = buildArticle(element);
+const relatedGuide = article.editorialProfile?.relatedGuideSlug
+  ? getGuideBySlug(article.editorialProfile.relatedGuideSlug)
+  : undefined;
+
+function escapeHtml(s: string): string {
+  return s
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function linkProfileCitations(paragraph: string, maxId: number): string {
+  return escapeHtml(paragraph).replace(/\[(\d+)\]/g, (_m, numStr: string) => {
+    const id = Number(numStr);
+    if (id >= 1 && id <= maxId) {
+      return `<sup><a href="#profile-src-${id}">[${id}]</a></sup>`;
+    }
+    return `[${numStr}]`;
+  });
+}
 ---
 
 <div class="article">
@@ -17,10 +39,26 @@ const article = buildArticle(element);
   {
     article.sections.map((section) => (
       <section>
-        <h3>{section.heading}</h3>
+        <h2>{section.heading}</h2>
         <p>{section.body}</p>
       </section>
     ))
+  }
+
+  {
+    article.editorialProfile && (
+      <section class="editorial-profile">
+        <h2>Occurrence, uses, and context</h2>
+        {article.editorialProfile.paragraphs.map((p) => (
+          <p set:html={linkProfileCitations(p, article.editorialProfile!.sources.length)} />
+        ))}
+        {relatedGuide && (
+          <p class="related-guide-note">
+            Study guide: <a href={`/guides/${relatedGuide.slug}/`}>{relatedGuide.title}</a>
+          </p>
+        )}
+      </section>
+    )
   }
 
   {
@@ -42,7 +80,7 @@ const article = buildArticle(element);
   }
 
   <section class="sources">
-    <h3>Sources</h3>
+    <h2>Sources</h2>
     <p>{article.sourceNote}</p>
     <ul>
       {
@@ -55,5 +93,19 @@ const article = buildArticle(element);
         ))
       }
     </ul>
+    {
+      article.editorialProfile && article.editorialProfile.sources.length > 0 && (
+        <div class="profile-sources-block">
+          <p class="profile-sources-label">Profile references (checked {article.editorialProfile.sources[0]!.accessed}):</p>
+          <ol class="profile-sources">
+            {article.editorialProfile.sources.map((src) => (
+              <li id={`profile-src-${src.id}`}>
+                <a href={src.url}>{src.title}</a>
+              </li>
+            ))}
+          </ol>
+        </div>
+      )
+    }
   </section>
 </div>

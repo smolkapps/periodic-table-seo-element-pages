@@ -58,10 +58,10 @@ export default function QuizRoundReview({ items = [] }) {
           {missedItems.map((item) => {
             const q = item.question;
             const target = q.target;
-            const chosenEl = getElementBySlug(item.chosen);
+            const chosenEl = target ? getElementBySlug(item.chosen) : null;
             const chosenOpt = q.options.find((o) => o.slug === item.chosen);
             const correctOpt = q.options.find((o) => o.slug === q.correctSlug);
-            const accent = CATEGORY_META[target.category]?.hex || "#4f9dff";
+            const accent = target ? (CATEGORY_META[target.category]?.hex || "#4f9dff") : "#4f9dff";
 
             return (
               <div
@@ -75,7 +75,7 @@ export default function QuizRoundReview({ items = [] }) {
                     className="text-[11px] font-mono px-2 py-0.5 rounded border"
                     style={{ color: accent, borderColor: `${accent}55` }}
                   >
-                    {target.name} ({target.symbol}) · Z={target.number}
+                    {target ? `${target.name} (${target.symbol}) · Z=${target.number}` : `${q.topicLabel || "Topic drill"} · ${q.id}`}
                   </span>
                 </div>
 
@@ -100,25 +100,44 @@ export default function QuizRoundReview({ items = [] }) {
 
                 <p className="text-xs text-[#aeb8c4] leading-relaxed">{q.explanation}</p>
 
-                <div className="flex flex-wrap items-center gap-2 pt-1">
-                  {chosenEl && chosenEl.slug !== target.slug && (
+                {target ? (
+                  <div className="flex flex-wrap items-center gap-2 pt-1">
+                    {chosenEl && chosenEl.slug !== target.slug && (
+                      <Link
+                        to={`/compare?ids=${target.slug},${chosenEl.slug}`}
+                        className="min-h-[40px] px-3 py-1.5 rounded-lg bg-[#161c26] border border-[#2a323d] hover:border-[#4f9dff] text-xs font-semibold text-[#7bb6ff] inline-flex items-center gap-1.5 no-underline transition-colors motion-reduce:transition-none"
+                      >
+                        <ArrowLeftRight className="w-3.5 h-3.5 shrink-0" />
+                        <span>
+                          Compare {target.symbol} vs {chosenEl.symbol}
+                        </span>
+                      </Link>
+                    )}
                     <Link
-                      to={`/compare?ids=${target.slug},${chosenEl.slug}`}
-                      className="min-h-[40px] px-3 py-1.5 rounded-lg bg-[#161c26] border border-[#2a323d] hover:border-[#4f9dff] text-xs font-semibold text-[#7bb6ff] inline-flex items-center gap-1.5 no-underline transition-colors motion-reduce:transition-none"
+                      to={`/element/${target.slug}`}
+                      className="min-h-[40px] px-3 py-1.5 rounded-lg bg-[#161c26] border border-[#2a323d] hover:border-white text-xs font-medium text-[#aeb8c4] hover:text-white inline-flex items-center no-underline transition-colors motion-reduce:transition-none"
                     >
-                      <ArrowLeftRight className="w-3.5 h-3.5 shrink-0" />
-                      <span>
-                        Compare {target.symbol} vs {chosenEl.symbol}
-                      </span>
+                      Open {target.name} reference →
                     </Link>
-                  )}
-                  <Link
-                    to={`/element/${target.slug}`}
-                    className="min-h-[40px] px-3 py-1.5 rounded-lg bg-[#161c26] border border-[#2a323d] hover:border-white text-xs font-medium text-[#aeb8c4] hover:text-white inline-flex items-center no-underline transition-colors motion-reduce:transition-none"
-                  >
-                    Open {target.name} reference →
-                  </Link>
-                </div>
+                  </div>
+                ) : (
+                  Array.isArray(q.sources) &&
+                  q.sources.length > 0 && (
+                    <div className="flex flex-wrap items-center gap-2 pt-1 text-xs text-[#7bb6ff]">
+                      {q.sources.map((src) => (
+                        <a
+                          key={src.url}
+                          href={src.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="underline hover:text-white"
+                        >
+                          {src.title}
+                        </a>
+                      ))}
+                    </div>
+                  )
+                )}
               </div>
             );
           })}
@@ -140,7 +159,7 @@ export default function QuizRoundReview({ items = [] }) {
                     <CheckCircle2 className="w-3.5 h-3.5 text-[#69db7c] shrink-0 mt-0.5" />
                     <span>
                       <strong className="text-white">
-                        Q{item.index + 1} ({q.target.symbol}):
+                        Q{item.index + 1} ({q.target ? q.target.symbol : q.topicLabel}):
                       </strong>{" "}
                       {describeOption(correctOpt, q.correctSlug)}
                     </span>
@@ -155,18 +174,28 @@ export default function QuizRoundReview({ items = [] }) {
               Clean sweep: every element in this set answered accurately:
             </p>
             <div className="flex flex-wrap gap-2">
-              {correctItems.map((item) => (
-                <Link
-                  key={item.question.id}
-                  to={`/element/${item.question.target.slug}`}
-                  className="min-h-[36px] px-2.5 py-1 rounded-lg bg-[#161c26] border border-[#2a323d] hover:border-[#69db7c] text-xs font-mono text-white inline-flex items-center gap-1.5 no-underline"
-                >
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#69db7c]" />
-                  <span>
-                    {item.question.target.symbol} · {item.question.target.name}
+              {correctItems.map((item) =>
+                item.question.target ? (
+                  <Link
+                    key={item.question.id}
+                    to={`/element/${item.question.target.slug}`}
+                    className="min-h-[36px] px-2.5 py-1 rounded-lg bg-[#161c26] border border-[#2a323d] hover:border-[#69db7c] text-xs font-mono text-white inline-flex items-center gap-1.5 no-underline"
+                  >
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#69db7c]" />
+                    <span>
+                      {item.question.target.symbol} · {item.question.target.name}
+                    </span>
+                  </Link>
+                ) : (
+                  <span
+                    key={item.question.id}
+                    className="min-h-[36px] px-2.5 py-1 rounded-lg bg-[#161c26] border border-[#2a323d] text-xs font-mono text-white inline-flex items-center gap-1.5"
+                  >
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#69db7c]" />
+                    <span>{item.question.id}</span>
                   </span>
-                </Link>
-              ))}
+                )
+              )}
             </div>
           </div>
         ))}

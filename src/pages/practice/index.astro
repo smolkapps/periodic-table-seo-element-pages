@@ -1,0 +1,153 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import { absUrl } from "../../config";
+import { QUIZ_LEVELS, QUIZ_QUESTIONS, quizStatsByTopic } from "../../lib/quiz";
+import { breadcrumbList } from "../../lib/breadcrumbs";
+
+const topicStats = quizStatsByTopic();
+const title = "Periodic Table Practice Quizzes";
+const description =
+  "Practise element names, electron configurations and periodic trends. Choose a level, see explanations and keep progress on your own device.";
+const canonical = absUrl("practice/");
+
+const collectionLd = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: title,
+  description,
+  url: canonical,
+  isAccessibleForFree: true,
+};
+
+const breadcrumbs = breadcrumbList([
+  { name: "Home", url: absUrl() },
+  { name: "Practice quizzes", url: canonical },
+]);
+---
+
+<BaseLayout title={title} description={description} jsonLd={[collectionLd, breadcrumbs]}>
+  <div class="container">
+    <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "Practice quizzes" }]} />
+
+    <div class="hero-copy">
+      <h1>{title}</h1>
+      <p>
+        Test your understanding across {topicStats.length} chemistry topics and{" "}
+        {QUIZ_QUESTIONS.length} multiple-choice questions, or drill specific elements
+        and periodic trends inside the interactive study lab. Your scores, missed
+        elements, and study deck stay on this device with no account required.
+      </p>
+      <div class="study-actions">
+        <a
+          class="icon-btn study-primary"
+          href="/study/#/practice?focus=trends&count=5"
+          data-umami-event="practice-open"
+        >
+          Start a 5-question trends quiz →
+        </a>
+        <a class="icon-btn" href="/study/#/practice">Open full interactive quiz studio</a>
+        <a class="icon-btn" href="/worksheets/">Printable worksheets</a>
+        <a class="icon-btn" href="/guides/">Study guides</a>
+      </div>
+    </div>
+
+    <section class="practice-section" aria-labelledby="levels-heading">
+      <h2 id="levels-heading">Three difficulty levels</h2>
+      <div class="level-grid">
+        {
+          QUIZ_LEVELS.map((lvl) => (
+            <div class="info-card">
+              <h3>
+                {lvl.studyLabel}{" "}
+                <span class="tag-pill">{lvl.bankLabel}</span>
+              </h3>
+              <p>{lvl.summary}</p>
+            </div>
+          ))
+        }
+      </div>
+      <p class="note-muted">
+        Focused single-element quizzes show all unique questions available for that
+        element rather than repeating concepts to fill a longer round.
+      </p>
+    </section>
+
+    <section class="practice-section" aria-labelledby="topics-heading">
+      <h2 id="topics-heading">Choose a practice topic</h2>
+      <p class="note-muted">
+        Each topic includes 30 curated questions (10 per level) with scientific
+        explanations and dated reference links, plus interactive element-focused rounds.
+      </p>
+      <div class="practice-grid">
+        {
+          topicStats.map((topic) => (
+            <article class="info-card">
+              <h3>{topic.label}</h3>
+              <p class="card-meta">
+                {topic.total} questions · {topic.counts.easy} beginner ·{" "}
+                {topic.counts.standard} intermediate · {topic.counts.hard} challenge
+              </p>
+              <div class="card-actions">
+                <a
+                  class="icon-btn"
+                  href={`/study/#/practice?topic=${topic.id}&difficulty=easy`}
+                >
+                  Start {topic.label} quiz →
+                </a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="practice-section" aria-labelledby="samples-heading">
+      <h2 id="samples-heading">Sample questions by topic</h2>
+      <p class="note-muted">
+        Preview one beginner question from each topic below. Open the answer reveal
+        only after picking your own choice.
+      </p>
+      <div class="sample-list">
+        {
+          topicStats.map((topic, idx) => {
+            const q = topic.sample;
+            const correctOption = q.options[q.answer_index]!;
+            return (
+              <article class="sample-q">
+                <div class="sample-head">
+                  <span class="tag-pill">{topic.label}</span>
+                  <span class="sample-id">{q.id}</span>
+                </div>
+                <h3>
+                  {idx + 1}. {q.question}
+                </h3>
+                <ol type="A" class="sample-options">
+                  {q.options.map((opt) => (
+                    <li>{opt}</li>
+                  ))}
+                </ol>
+                <details class="sample-reveal">
+                  <summary>Show answer and explanation</summary>
+                  <p>
+                    <strong>Answer:</strong> {correctOption}
+                  </p>
+                  <p>{q.explanation}</p>
+                  <p class="sample-sources">
+                    Sources:{" "}
+                    {q.sources.map((src, sIdx) => (
+                      <>
+                        {sIdx > 0 && " · "}
+                        <a href={src.url}>{src.title}</a>
+                      </>
+                    ))}
+                  </p>
+                </details>
+              </article>
+            );
+          })
+        }
+      </div>
+    </section>
+  </div>
+</BaseLayout>

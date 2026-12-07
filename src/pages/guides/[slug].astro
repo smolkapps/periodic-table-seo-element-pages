@@ -1,0 +1,96 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import { absUrl } from "../../config";
+import { STUDY_GUIDES, type StudyGuide } from "../../lib/guides";
+import { renderMarkdownBlocks } from "../../lib/renderText";
+import { breadcrumbList } from "../../lib/breadcrumbs";
+
+export function getStaticPaths() {
+  return STUDY_GUIDES.map((guide) => ({
+    params: { slug: guide.slug },
+    props: { guide },
+  }));
+}
+
+interface Props {
+  guide: StudyGuide;
+}
+
+const { guide } = Astro.props;
+const canonical = absUrl(`guides/${guide.slug}/`);
+
+const articleLd = {
+  "@context": "https://schema.org",
+  "@type": ["Article", "LearningResource"],
+  "@id": `${canonical}#guide`,
+  headline: guide.title,
+  description: guide.description,
+  url: canonical,
+  inLanguage: "en",
+  isAccessibleForFree: true,
+  learningResourceType: "Study guide",
+};
+
+const breadcrumbs = breadcrumbList([
+  { name: "Home", url: absUrl() },
+  { name: "Study guides", url: absUrl("guides/") },
+  { name: guide.title, url: canonical },
+]);
+---
+
+<BaseLayout title={guide.title} description={guide.description} jsonLd={[articleLd, breadcrumbs]}>
+  <article class="container explainer">
+    <Breadcrumbs
+      items={[
+        { name: "Home", href: "/" },
+        { name: "Study guides", href: "/guides/" },
+        { name: guide.title },
+      ]}
+    />
+
+    <div class="hero-copy">
+      <h1>{guide.title}</h1>
+    </div>
+
+    <div class="guide-prose">
+      <div set:html={renderMarkdownBlocks(guide.intro)} />
+
+      {
+        guide.sections.map((section) => (
+          <section>
+            <h2>{section.heading}</h2>
+            <div set:html={renderMarkdownBlocks(section.blocks)} />
+          </section>
+        ))
+      }
+    </div>
+
+    <section class="practice-section" aria-labelledby="guide-links-heading">
+      <h2 id="guide-links-heading">Paired reference &amp; worksheet</h2>
+      <div class="toolbar">
+        <a class="icon-btn" href={`/element/${guide.related_element_slug}/`}>
+          Element reference: {guide.related_element_slug} →
+        </a>
+        <a class="icon-btn" href={`/worksheets/${guide.related_worksheet_slug}/`}>
+          Worksheet {guide.related_worksheet_code} details &amp; PDFs
+        </a>
+        <a class="icon-btn" href="/practice/">Practice quizzes</a>
+        <a class="icon-btn" href="/guides/">All study guides</a>
+      </div>
+    </section>
+
+    <section class="practice-section" aria-labelledby="guide-refs-heading">
+      <h2 id="guide-refs-heading">References (checked {guide.sources_checked})</h2>
+      <ol class="ref-list">
+        {
+          guide.references.map((ref) => (
+            <li>
+              <a href={ref.url}>{ref.title}</a>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+  </article>
+</BaseLayout>

@@ -1,0 +1,177 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import { absUrl } from "../../config";
+import {
+  MASTER_WORKSHEET_PACKS,
+  WORKSHEET_SOURCES,
+  WORKSHEET_TOPICS,
+  WORKSHEET_UNITS,
+} from "../../lib/worksheets";
+import { breadcrumbList } from "../../lib/breadcrumbs";
+
+const title = "Printable Chemistry Worksheets & Answer Keys";
+const description =
+  "Choose printable chemistry worksheets by topic and difficulty, with separate answer keys and A4 or US Letter student sheets. No account required.";
+const canonical = absUrl("worksheets/");
+
+const collectionLd = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: title,
+  description,
+  url: canonical,
+  isAccessibleForFree: true,
+  mainEntity: {
+    "@type": "ItemList",
+    numberOfItems: WORKSHEET_UNITS.length,
+    itemListElement: WORKSHEET_UNITS.map((u) => ({
+      "@type": "ListItem",
+      position: u.number,
+      url: absUrl(`worksheets/${u.slug}/`),
+      name: `${u.code}: ${u.title}`,
+    })),
+  },
+};
+
+const breadcrumbs = breadcrumbList([
+  { name: "Home", url: absUrl() },
+  { name: "Worksheets", url: canonical },
+]);
+---
+
+<BaseLayout title={title} description={description} jsonLd={[collectionLd, breadcrumbs]}>
+  <div class="container">
+    <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "Worksheets" }]} />
+
+    <div class="hero-copy">
+      <h1>{title}</h1>
+      <p>
+        20 chemistry units covering 10 topics, each with Foundation, Apply, and
+        Challenge sheets (60 student pages and 60 separate answer keys in both A4
+        and US Letter). Free to print with no account required.
+      </p>
+      <div class="study-actions">
+        <a class="icon-btn study-primary" href="#full-packs">Download full packs</a>
+        <a class="icon-btn" href="#unit-catalog">Browse all 20 units</a>
+        <a class="icon-btn" href="/guides/">Teacher &amp; student guides</a>
+        <a class="icon-btn" href="/practice/">Online practice quizzes</a>
+      </div>
+    </div>
+
+    <section class="practice-section" aria-labelledby="printing-notes">
+      <h2 id="printing-notes">Printing and classroom privacy</h2>
+      <p class="note-muted">
+        Print portrait at actual size (100% scale). Every sheet uses black and
+        neutral gray typography with ruled response lines so pages stay clear on
+        black-and-white school printers. Per-unit PDFs contain student pages on pages
+        1 to 3 and answer keys on pages 4 to 6; use the student-only master or
+        by-level files when handing out packets directly. See our{" "}
+        <a href="/privacy/">privacy page</a> for how site analytics and device-local
+        study tools are separated.
+      </p>
+    </section>
+
+    <section id="full-packs" class="practice-section" aria-labelledby="packs-heading">
+      <h2 id="packs-heading">Complete packs &amp; teacher guides</h2>
+      <div class="pack-grid">
+        {
+          MASTER_WORKSHEET_PACKS.map((pack) => (
+            <article class="info-card">
+              <h3>{pack.label}</h3>
+              <ul class="pdf-links">
+                <li>
+                  <a href={pack.studentsPdf}>Student sheets only (60 pages, no keys)</a>
+                </li>
+                <li>
+                  <a href={pack.keysPdf}>Separate answer keys (60 pages)</a>
+                </li>
+                <li>
+                  <a href={pack.teacherGuidePdf}>Teacher guide (scope, sequence &amp; sources)</a>
+                </li>
+                <li>
+                  <a href={pack.completePdf}>Complete pack (60 student + 60 key pages)</a>
+                </li>
+              </ul>
+              <p class="card-meta">By-level packs (20 pages each):</p>
+              <div class="level-links">
+                {pack.byLevel.map((lvl) => (
+                  <span>
+                    <strong>{lvl.level}:</strong>{" "}
+                    <a href={lvl.students}>Students</a> ·{" "}
+                    <a href={lvl.keys}>Keys</a>
+                  </span>
+                ))}
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section id="unit-catalog" class="practice-section" aria-labelledby="catalog-heading">
+      <h2 id="catalog-heading">All 20 worksheet units by topic</h2>
+      {
+        WORKSHEET_TOPICS.map((group) => (
+          <div class="topic-block">
+            <h3>{group.label}</h3>
+            <div class="ws-grid">
+              {group.units.map((unit) => (
+                <article class="info-card">
+                  <div class="sample-head">
+                    <span class="tag-pill">{unit.code}</span>
+                    <span class="sample-id">
+                      {unit.levels.length} levels · {unit.levels.reduce((acc, l) => acc + l.questions.length, 0)} tasks
+                    </span>
+                  </div>
+                  <h4>
+                    <a href={`/worksheets/${unit.slug}/`}>{unit.title}</a>
+                  </h4>
+                  <ul class="ws-focus-list">
+                    {unit.levels.map((lvl) => (
+                      <li>
+                        <strong>{lvl.label}:</strong> {lvl.focus}
+                      </li>
+                    ))}
+                  </ul>
+                  <p class="card-meta">
+                    Paper sizes: A4 &amp; US Letter · Pages 1-3 student, pages 4-6 key
+                  </p>
+                  <div class="card-actions">
+                    <a class="icon-btn" href={`/worksheets/${unit.slug}/`}>
+                      Unit details &amp; tasks →
+                    </a>
+                    <a class="icon-btn" href={unit.a4_unit_pdf}>
+                      A4 PDF
+                    </a>
+                    <a class="icon-btn" href={unit.letter_unit_pdf}>
+                      US Letter PDF
+                    </a>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        ))
+      }
+    </section>
+
+    <section class="practice-section" aria-labelledby="sources-heading">
+      <h2 id="sources-heading">Curriculum &amp; scientific references</h2>
+      <p class="note-muted">
+        Foundation, Apply, and Challenge are instructional progression labels rather
+        than grade-band claims. All reference values follow the cited primary sources
+        (checked December 6, 2026).
+      </p>
+      <ul class="ref-list">
+        {
+          WORKSHEET_SOURCES.map((src) => (
+            <li>
+              <a href={src.url}>{src.title}</a>: {src.supports}
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </div>
+</BaseLayout>

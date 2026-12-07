@@ -16,7 +16,7 @@ const webSite = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   name: SITE.name,
-  alternateName: SITE.title,
+  alternateName: ["Elementa", SITE.title],
   description: SITE.description,
   url: absUrl(),
 };
@@ -51,20 +51,22 @@ const itemList = {
       </p>
       <div class="study-actions" aria-label="Explore the study lab">
         <a class="icon-btn study-primary" href="/study/#/practice?focus=trends&count=5" data-umami-event="practice-open">Start a five-question quiz →</a>
-        <a class="icon-btn" href="/study/#/?element=oxygen">Explore an atom</a>
-        <a class="icon-btn" href="/study/#/compare?ids=iron,gold,oxygen">Compare elements</a>
+        <a class="icon-btn" href="#pt-search">Find an element</a>
+        <a class="icon-btn" href="/practice/">Choose a practice topic</a>
+        <a class="icon-btn" href="/worksheets/">Printable worksheets</a>
       </div>
     </div>
 
     <section class="study-features" aria-label="Ways to learn chemistry">
       <a href="/study/#/?element=oxygen"><strong>See atomic structure</strong><span>Switch between simplified electron shells and subshell orbitals.</span></a>
-      <a href="/study/#/practice"><strong>Learn through practice</strong><span>Get answer explanations, review missed elements and print worksheets.</span></a>
-      <a href="/study/#/saved"><strong>Build your study deck</strong><span>Save elements and notes, then export a backup of your progress.</span></a>
+      <a href="/worksheets/"><strong>Print worksheets &amp; keys</strong><span>Download 20 topic units in A4 and US Letter with separate answer keys.</span></a>
+      <a href="/guides/"><strong>Read study guides</strong><span>Explore worked chemistry guides, comparison tools, and saved local decks.</span></a>
     </section>
 
-    <ArgonVideo />
-
-    <h2 class="reference-heading">Look up any element</h2>
+    <div class="reference-bar">
+      <h2 class="reference-heading">Look up any element</h2>
+      <a class="icon-btn" href="/elements/">List view (all 118) →</a>
+    </div>
 
     <div class="search-box">
       <label for="pt-search" class="visually-hidden">Filter elements</label>
@@ -93,6 +95,8 @@ const itemList = {
         ))
       }
     </div>
+
+    <ArgonVideo />
   </div>
 
   {/* ---- More-info slide-in panel ---- */}

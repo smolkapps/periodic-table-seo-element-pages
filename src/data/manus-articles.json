@@ -1,0 +1,1144 @@
+[
+  {
+    "slug": "memorize-the-table",
+    "title": "How to memorize the periodic table without losing the chemistry",
+    "description": "Cover the periodic table and ask yourself: “What is Na?” Now try a different question: “Why does Na belong above K rather than beside Cl?” The first...",
+    "intro": [
+      "Cover the periodic table and ask yourself: “What is Na?” Now try a different question: “Why does Na belong above K rather than beside Cl?” The first checks a label. The second checks whether you can use the table. A good memorization plan makes room for both.",
+      "You do not need to turn the whole chart into a recitation before it becomes useful. The Royal Society of Chemistry recommends developing familiarity with symbols, layout and chemical concepts rather than simply memorizing the table. [1] Start with a small set you can explain, then expand it to match your course. Use ElementaLearn’s free periodic table as your reference, but close or cover it when answering from memory. [7]"
+    ],
+    "sections": [
+      {
+        "heading": "Build eight cards, not an encyclopedia",
+        "blocks": [
+          "For a starter deck, choose lithium, sodium, magnesium, carbon, oxygen, chlorine, neon and argon. Their symbols are Li, Na, Mg, C, O, Cl, Ne and Ar. [2] This selection gives you a related pair of metals, familiar nonmetals and a pair of noble gases. It is a teaching choice, not a scientifically privileged list. If your teacher specifies different elements, use those instead.",
+          "Make one paper card per element. Put the name on the front. On the back, write its symbol and atomic number, leaving room for one relationship note. The eight name, symbol and number combinations are lithium, Li, 3; sodium, Na, 11; magnesium, Mg, 12; carbon, C, 6; oxygen, O, 8; chlorine, Cl, 17; neon, Ne, 10; and argon, Ar, 18. [2]",
+          "Do not copy every number from an element tile. Atomic number means the number of protons in an atom, and the modern table is ordered by increasing atomic number, not relative atomic mass. [1] Knowing that sodium has atomic number 11 should therefore let you answer “How many protons?” rather than merely repeat “eleven.”",
+          "Add relationship notes while looking at the table. Sodium is in group 1 and period 3; chlorine is in group 17 and period 3. [3] [4] A group is a vertical column, while a period is a horizontal row. Members of a group typically share similar properties and outer electron configurations. [3] These notes turn isolated facts into questions about chemistry."
+        ]
+      },
+      {
+        "heading": "Ask before you look",
+        "blocks": [
+          "A flashcard is not a tiny poster to admire. Read the prompt, commit to an answer aloud or in writing, then turn it over. Retrieval practice means actively trying to remember information. Research reviews find that it supports retention more effectively than passive rereading, and feedback helps learners correct their answers. [5]",
+          "Keep prompts narrow enough to mark honestly. “Tell me everything about sodium” makes it easy to overlook a gap. “Write sodium’s symbol” has a clear answer: Na. Later, reverse the task by covering the name and asking which element Na represents. On another pass, ask what its atomic number tells you: a sodium atom contains 11 protons. [3]",
+          "Use three kinds of retrieval across the deck. First, retrieve a label, such as “What element is Cl?” Second, retrieve a position, such as “Which period contains sodium?” Third, retrieve a relationship: “Do sodium and chlorine share a group or a period?” The answers are chlorine, period 3, and a period. [2] [3] [4] Do not demand every kind of answer on every turn.",
+          "After an error, check the reference and say the corrected answer. Then put the card behind several others and try again later. Reading the correction is useful feedback; answering after a gap is another retrieval attempt. Do not count “I recognized it when I saw it” as a successful recall."
+        ]
+      },
+      {
+        "heading": "A study sequence that fits a school week",
+        "blocks": [
+          "Spaced practice distributes learning across separate sessions rather than concentrating it in one sitting. University guidance recommends returning to earlier material as well as studying new content. [6] The following timetable is a suggested routine, not a proven optimal interval or a promise of mastery.",
+          "**Monday, about ten minutes:** explore the eight elements with the table visible and make the cards. Locate each element before copying its details. Finish by closing the table and attempting name to symbol recall. Check every answer.",
+          "**Tuesday, about five minutes:** shuffle the deck. Retrieve symbols first, then reverse the cards to retrieve names. Revisit errors after other cards. Before stopping, identify one group and one period on the full table.",
+          "**Thursday, about eight minutes:** retrieve names and symbols without a warm-up reread. Add atomic number questions, always translating the answer into proton count. Finish with the sodium and chlorine comparison. Keep a short note of specific confusions, such as “Cl confused with C.”",
+          "**Sunday, about eight minutes:** complete the classroom check below without the table, then correct it with the reference open. Next week, revisit the old deck before adding a few elements required by your course. If old cards still need extensive correction, postpone expansion. The deck should remain something you can actually review.",
+          "If you miss a session, resume with the existing cards instead of doubling the next session. Start with an honest attempt, check what needs repair, and continue from there."
+        ]
+      },
+      {
+        "heading": "Classroom check: recall, then explain",
+        "blocks": [
+          "Give students these five prompts on paper or mini whiteboards. Ask everyone to write before discussing, so a confident classmate does not supply the retrieval for the room.",
+          "1. Write the symbols for sodium, carbon and chlorine.\n2. An element has atomic number 8. Name it and state its proton count.\n3. Sodium and chlorine are both in period 3. Does that make them members of the same group? Explain.\n4. A student says, “The atomic number tells me the number of neutrons.” Correct the sentence.\n5. A student says, “Everything placed in group 1 is an alkali metal, including hydrogen.” What needs correcting?",
+          "**Answer key:** 1. Na, C and Cl, with capitalization as shown. [2] 2. Oxygen; 8 protons. [1] [2] 3. No. They share a horizontal row, but sodium belongs to group 1 and chlorine to group 17. [3] [4] 4. Atomic number gives the number of protons, not neutrons. [1] 5. Hydrogen is a nonmetal, not an alkali metal, despite its common placement above the group 1 metals. [1]",
+          "Treat a wrong explanation differently from a forgotten symbol. If a student writes C for chlorine, practice distinguishing C from Cl. If they confuse groups with periods, return to the chart and trace a column and a row before trying again. The next prompt should address the actual mistake.",
+          "Memorization earns its place when it frees you to think. Keep the deck small, answer before looking, and attach recalled facts to positions and meanings. The goal is not simply to say “Na.” It is to know what that symbol lets you work out."
+        ]
+      },
+      {
+        "heading": "Put it into practice",
+        "blocks": [
+          "Read the [sodium element profile](/element/sodium/), then try worksheet 15, **Symbols in both directions**, in [A4](/worksheets/a4/units/U15-students-and-keys.pdf) or [US Letter](/worksheets/us-letter/units/U15-students-and-keys.pdf). In the unit PDF, the student sheets come before the matching teacher keys."
+        ]
+      }
+    ],
+    "related_element_slug": "sodium",
+    "related_worksheet_code": "U15",
+    "related_worksheet_slug": "u15-symbols-in-both-directions",
+    "sources_checked": "6 December 2026",
+    "references": [
+      {
+        "id": 1,
+        "title": "How to teach the periodic table. Royal Society of Chemistry",
+        "url": "https://edu.rsc.org/cpd/the-periodic-table/3010823.article"
+      },
+      {
+        "id": 2,
+        "title": "Periodic Table. Royal Society of Chemistry",
+        "url": "https://periodic-table.rsc.org/"
+      },
+      {
+        "id": 3,
+        "title": "Sodium: Element information, properties and uses. Royal Society of Chemistry",
+        "url": "https://periodic-table.rsc.org/element/11/sodium"
+      },
+      {
+        "id": 4,
+        "title": "Chlorine: Element information, properties and uses. Royal Society of Chemistry",
+        "url": "https://periodic-table.rsc.org/element/17/chlorine"
+      },
+      {
+        "id": 5,
+        "title": "Testing and spacing: Effective learning strategies for the classroom. Chartered College of Teaching",
+        "url": "https://my.chartered.college/research-hub/testing-and-spacing-effective-learning-strategies-for-the-classroom/"
+      },
+      {
+        "id": 6,
+        "title": "Spaced Practice. UC San Diego Department of Psychology",
+        "url": "https://psychology.ucsd.edu/undergraduate-program/undergraduate-resources/academic-writing-resources/effective-studying/spaced-practice.html"
+      },
+      {
+        "id": 7,
+        "title": "About ElementaLearn: tools and reference values",
+        "url": "/about/"
+      }
+    ]
+  },
+  {
+    "slug": "read-an-element-tile",
+    "title": "How to read an element tile: chlorine’s three different numbers",
+    "description": "A chlorine tile can show **17**, **Cl**, and **35.45** without giving you the neutron count of any particular atom. That is not missing information by...",
+    "intro": [
+      "A chlorine tile can show **17**, **Cl**, and **35.45** without giving you the neutron count of any particular atom. That is not missing information by mistake. The tile describes an element, while a neutron count belongs to a specified isotope. Chlorine makes this distinction especially useful: its atomic number is 17, but its familiar isotopes have mass numbers 35 and 37. The decimal value answers a different question again. [1] [2]",
+      "Try this opening question: “Does 35.45 mean a chlorine atom has a fraction of a neutron?” Keep your first answer in mind. By the end, you should be able to explain not just why the answer is no, but what each number actually tells you."
+    ],
+    "sections": [
+      {
+        "heading": "Start with 17: which element is it?",
+        "blocks": [
+          "The **atomic number**, written Z, counts protons in an atom’s nucleus. Chlorine has atomic number 17, so every chlorine atom has 17 protons. Changing that proton count changes the element. Changing the neutron count does not. [1] [2]",
+          "A neutral chlorine atom also has 17 electrons, because its positive and negative charges balance. Be careful with the word “neutral.” Atomic number always gives the proton count, but it gives the electron count directly only for a neutral atom. An ion has a different electron count. [1]",
+          "For example, a chloride ion, Cl⁻, has 18 electrons and still has 17 protons. Its extra electron changes the charge, not the element’s identity. Neither the symbol Cl nor the atomic number tells you which chlorine isotope you have. [1]",
+          "When using ElementaLearn’s periodic table, make the label your first checkpoint rather than memorizing where a number sits. Ask what the number represents before putting it into a calculation. [6]",
+          "For a quick partner check, cover the decimal value and explain what you can still know. Then uncover it and ask whether it identifies an isotope. This separates reading the tile from guessing what a worksheet expects you to calculate."
+        ]
+      },
+      {
+        "heading": "Now specify an isotope: 35 or 37",
+        "blocks": [
+          "The **mass number**, written A, counts protons plus neutrons in one nucleus. It is a whole-number count, not an average and not a measured mass in grams. Isotopes are atoms of the same element with different neutron counts. [1]",
+          "Chlorine-35 therefore has 35 particles counted in its nucleus: 17 protons and 18 neutrons. Chlorine-37 has the same 17 protons but 20 neutrons. Both are chlorine because both have atomic number 17. The useful subtraction is:",
+          "**Number of neutrons = mass number − atomic number.** [1] [2]",
+          "In isotope notation, ³⁵₁₇Cl puts the mass number at the upper left and the atomic number at the lower left. The shorter form ³⁵Cl leaves the atomic number understood from the symbol. “Chlorine-35” says the same thing in words. [1]",
+          "Here is the trap to avoid: rounding 35.45 to 35 does not turn a periodic-table value into an isotope identification. The rounded value happens to match one chlorine isotope’s mass number, but the tile has not selected that isotope. Without an isotope or mass number, you cannot assign one neutron count to “a chlorine atom.” [1] [2]"
+        ]
+      },
+      {
+        "heading": "Why the tile has a decimal",
+        "blocks": [
+          "Chlorine’s **standard atomic weight** describes the element in normal materials, rather than one selected isotope. Chlorine-35 and chlorine-37 occur in unequal proportions, so an average must give the more abundant isotope more influence. This is a weighted average, not simply the midpoint between two isotope masses. [2] [3]",
+          "There is another distinction worth keeping: mass number is not the exact mass of an isotope. Chlorine-35 has an atomic mass of approximately 34.96885 unified atomic mass units, written u. Chlorine-37 is approximately 36.96590 u. Their names give nuclear particle counts, not exact measured masses. [3]",
+          "Atomic weight, also called relative atomic mass, compares an average atomic mass with the unified atomic mass unit. It is a ratio and therefore has no unit. An average atomic mass expressed in u has the same numerical value, but it is a different way of expressing the quantity. [4]",
+          "For chlorine, the Commission on Isotopic Abundances and Atomic Weights gives the standard atomic-weight interval **[35.446, 35.457]**. The interval reflects variation in isotope proportions among normal materials. Its abridged table gives **35.45 ± 0.01**, explaining the familiar 35.45 on a compact tile. Neither form is a neutron count or a mass number. [2] [5]"
+        ]
+      },
+      {
+        "heading": "Make the average visible on paper",
+        "blocks": [
+          "Use this explicitly hypothetical classroom model, not a measured chlorine sample. Draw four atom cards: three labeled chlorine-35 and one labeled chlorine-37. Give the cards simplified model masses of exactly 35 and 37 u. These are teaching approximations, not the actual isotope masses above.",
+          "The model contains 75% chlorine-35 and 25% chlorine-37. Its average model mass is:",
+          "**(0.75 × 35 u) + (0.25 × 37 u) = 35.5 u.**",
+          "No card has mass 35.5 u. The average describes the collection, not an additional kind of card. It sits closer to 35 than to 37 because three of the four cards carry the lower value. This illustrates why isotope abundance matters when calculating an average atomic mass. [1]",
+          "The model does not calculate chlorine’s precise standard atomic weight. We deliberately simplified both the masses and the proportions. A calculation for a real sample needs its isotope masses and measured proportions; the standard value additionally represents normal materials rather than this invented four-card collection. [1] [2]"
+        ]
+      },
+      {
+        "heading": "Check your reading, then check your reasoning",
+        "blocks": [
+          "Answer these before looking below. The particle-count prompts are hypothetical classroom cases, not observations of samples.",
+          "1. A neutral chlorine-37 atom is specified. How many protons, neutrons, and electrons does it have?\n2. A chlorine-35 ion has charge 1−. What are its proton, neutron, and electron counts? Has its mass number changed because it gained an electron?\n3. A learner writes, “35.45 − 17 = 18.45 neutrons.” What information has been confused, and what additional information is needed?\n4. In the hypothetical four-card model, replace one chlorine-35 card with chlorine-37. What is the new average model mass?",
+          "**Answers and reasons:**",
+          "1. There are 17 protons, 20 neutrons, and 17 electrons. Calculate neutrons as 37 − 17; neutrality supplies the electron count. [1]\n2. There are 17 protons, 18 neutrons, and 18 electrons. The mass number remains 35 because it counts only protons and neutrons. [1]\n3. The learner has treated standard atomic weight as a mass number. A specified isotope or mass number is needed to calculate a neutron count. [1] [2]\n4. Two cards now have each model mass, so the average is (35 + 35 + 37 + 37) ÷ 4 = 36 u. That remains a model average, not the mass number of a newly created atom.",
+          "Read the tile with three questions: Which element? Which isotope, if specified? What average is being reported? Those questions keep 17, 35 or 37, and 35.45 doing their own jobs."
+        ]
+      },
+      {
+        "heading": "Put it into practice",
+        "blocks": [
+          "Read the [chlorine element profile](/element/chlorine/), then try worksheet 01, **Read an element tile**, in [A4](/worksheets/a4/units/U01-students-and-keys.pdf) or [US Letter](/worksheets/us-letter/units/U01-students-and-keys.pdf). In the unit PDF, the student sheets come before the matching teacher keys."
+        ]
+      }
+    ],
+    "related_element_slug": "chlorine",
+    "related_worksheet_code": "U01",
+    "related_worksheet_slug": "u01-read-an-element-tile",
+    "sources_checked": "6 December 2026",
+    "references": [
+      {
+        "id": 1,
+        "title": "OpenStax, Chemistry 2e: 2.3 Atomic Structure and Symbolism",
+        "url": "https://openstax.org/books/chemistry-2e/pages/2-3-atomic-structure-and-symbolism"
+      },
+      {
+        "id": 2,
+        "title": "CIAAW: Chlorine",
+        "url": "https://www.ciaaw.org/chlorine.htm"
+      },
+      {
+        "id": 3,
+        "title": "NIST: Atomic Weights and Isotopic Compositions for Chlorine",
+        "url": "https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ele=Cl"
+      },
+      {
+        "id": 4,
+        "title": "IUPAC Gold Book: relative atomic mass",
+        "url": "https://goldbook.iupac.org/terms/view/R05258"
+      },
+      {
+        "id": 5,
+        "title": "CIAAW: Abridged Standard Atomic Weights",
+        "url": "https://www.ciaaw.org/abridged-atomic-weights.htm"
+      },
+      {
+        "id": 6,
+        "title": "About ElementaLearn: tools and reference values",
+        "url": "/about/"
+      }
+    ]
+  },
+  {
+    "slug": "family-resemblance",
+    "title": "Family resemblance on paper: three element families and one awkward guest",
+    "description": "Put these symbols on the board: Na, Cl, Ar and H. Ask, “Which two belong together?” Then resist the urge to accept the first sensible answer. Chlorine...",
+    "intro": [
+      "Put these symbols on the board: Na, Cl, Ar and H. Ask, “Which two belong together?” Then resist the urge to accept the first sensible answer. Chlorine, argon and hydrogen are gases at room temperature; sodium and hydrogen each have one outer electron. Different clues produce different groupings. The useful question is not simply “What looks alike?” but “Which resemblance helps us explain chemical behaviour?” [1] [2] [3]",
+      "This paper lesson turns that question into a sorting challenge. Use the free ElementaLearn periodic table site as a reference, or work from a printed periodic table. Each pair needs paper, a pencil and space to rearrange cards. No samples, flames or chemical reactions are needed. The reasoning is the experiment. [7]"
+    ],
+    "sections": [
+      {
+        "heading": "Build families, not identical twins",
+        "blocks": [
+          "A group is a vertical column in the periodic table. For the main-group elements considered here, similar arrangements of outer, or valence, electrons help explain similar chemical behaviour. A family resemblance is a pattern, however, not a promise that every property matches. [2]",
+          "Start with three headings: **alkali metals, group 1; halogens, group 17; noble gases, group 18**. Some school resources call the last two group 7 and group 0. Use the numbering printed on your table consistently, and explain the alternative labels if students encounter them. [1] [4]",
+          "Write nine cards: lithium, sodium, potassium, fluorine, chlorine, bromine, helium, neon and argon. Add each symbol from the table. Ask pairs to sort the cards beneath the headings, then explain one placement using the element’s column rather than its colour on the screen.",
+          "The answer is lithium (Li), sodium (Na) and potassium (K) under alkali metals; fluorine (F), chlorine (Cl) and bromine (Br) under halogens; helium (He), neon (Ne) and argon (Ar) under noble gases. These are selected members, not complete family lists. Hydrogen needs a separate decision. [1] [4]",
+          "Now add a short property note beneath each heading. Alkali metals are soft, reactive metals. The selected halogens are reactive nonmetals. The selected noble gases are gases that usually exist as separate atoms and are very unreactive under ordinary conditions. Say “very unreactive,” not “incapable of reacting”: compounds of xenon are known. [1] [5]",
+          "Ask whether every halogen must therefore be a gas. The answer is no: chlorine is a gas, bromine a liquid and iodine a solid at room temperature. Shared chemistry does not require a shared physical state. Add an iodine card beside bromine to make that distinction visible. [1]",
+          "Before moving on, ask partners to swap roles. One student proposes a sorting rule; the other searches the cards for a case that could break it. For example, “put all gases together” mixes halogens with noble gases. That is a valid physical-state collection, but not a chemical family. Ask students to label their rule explicitly. Naming the evidence makes it easier to spot when a conclusion reaches further than the evidence allows. [1]"
+        ]
+      },
+      {
+        "heading": "Make the explanation visible with dots",
+        "blocks": [
+          "Students now draw Na, Cl, Ar and He on separate scraps. Give them this information: a neutral sodium atom has one valence electron, chlorine has seven, argon has eight, and helium has two. Draw one dot per valence electron around each symbol. These are Lewis symbols, a bookkeeping model rather than pictures of electron paths. [3] [5]",
+          "Ask: “Which drawing has a full outer shell?” Both argon and helium do. Helium’s first shell is full with two electrons; argon has eight in its outer shell. The statement “every noble gas has eight outer electrons” is therefore wrong. Helium is the useful correction, not an inconvenient detail to hide. [3] [5]",
+          "For a second paper task, put the sodium drawing beside chlorine. Cross out sodium’s dot and add a differently marked dot to chlorine. Label the resulting ions Na⁺ and Cl⁻. Students should explain that sodium loses an electron and chlorine gains one. Electrons have negative charge, so losing one makes the sodium ion positive; gaining one makes the chloride ion negative. [3]",
+          "The answer check has three parts: sodium’s original outer dot is gone, chloride has eight dots, and the charges balance in a one-to-one ratio. This supports the formula NaCl. Do not call Na⁺ a neon atom just because their electron arrangements match. Losing an electron does not change the nucleus or turn one element into another. [2] [3]",
+          "This model explains a common pattern: alkali metals readily form ions with a single positive charge, while halogens can gain an electron to form ions with a single negative charge. It does not mean that every reaction is an electron handover between two isolated atoms. Chlorine atoms can also share electrons in molecules. [3] [4]"
+        ]
+      },
+      {
+        "heading": "Invite hydrogen, then challenge its invitation",
+        "blocks": [
+          "Hand out one final card: “Hydrogen, H: one electron; nonmetal; gas at room temperature; commonly present as H₂ molecules.” Its one electron explains why hydrogen is often printed above lithium in group 1. Its nonmetallic, molecular character shows why it is not an alkali metal. [4] [6]",
+          "Ask students to complete this sentence: “Hydrogen resembles sodium in ___, but differs in ___.” A correct answer is: “Hydrogen resembles sodium in having one valence electron, but differs because hydrogen is a nonmetal and normally forms a molecular gas, whereas sodium is a metal.” [4] [6]",
+          "Then ask, “Should we move hydrogen into the noble gases because it is a gas?” No. Physical state alone is insufficient evidence. Hydrogen’s single electron does not fill its first shell, whereas helium’s two electrons do. Hydrogen is a counterexample to the shortcut “everything in group 1 is an alkali metal,” not evidence that periodic groups are useless. [3] [4] [5]"
+        ]
+      },
+      {
+        "heading": "Predict, qualify, check",
+        "blocks": [
+          "Finish with a written challenge. “Among lithium, sodium and potassium, which is most reactive? Among chlorine, bromine and iodine, which is most reactive? Does the same downward arrow describe both trends?” Students must identify the family before answering, rather than borrowing a trend from the neighbouring column.",
+          "The correct answers are potassium and chlorine. Reactivity increases down the selected alkali metals, but decreases down the selected halogens. For alkali metals, the outer electron becomes easier to remove as atoms get larger and inner electrons shield it from the nucleus. For halogens, increasing size and shielding reduce attraction for an incoming electron. These are explanations of trends, not instructions to test them with chemicals. [1] [2] [4]",
+          "For an exit ticket, ask students to repair “Family members have identical properties.” A strong replacement is: “Family members show related chemical behaviour, but can differ in physical properties and reactivity.” Require one example and one exception: chlorine and bromine share a family despite different states; hydrogen shares an outer-electron count with alkali metals without belonging to that metallic family. A useful periodic table lesson ends with a prediction students can defend and a limit they can name. [1] [4]"
+        ]
+      },
+      {
+        "heading": "Put it into practice",
+        "blocks": [
+          "Read the [helium element profile](/element/helium/), then try worksheet 04, **Family evidence cards**, in [A4](/worksheets/a4/units/U04-students-and-keys.pdf) or [US Letter](/worksheets/us-letter/units/U04-students-and-keys.pdf). In the unit PDF, the student sheets come before the matching teacher keys."
+        ]
+      }
+    ],
+    "related_element_slug": "helium",
+    "related_worksheet_code": "U04",
+    "related_worksheet_slug": "u04-family-evidence-cards",
+    "sources_checked": "6 December 2026",
+    "references": [
+      {
+        "id": 1,
+        "title": "Royal Society of Chemistry, Groups 1, 7 and 0 and their trends",
+        "url": "https://edu.rsc.org/infographics/looking-at-groups-1-7-and-0-on-the-periodic-table/4020691.article"
+      },
+      {
+        "id": 2,
+        "title": "OpenStax, Chemistry 2e, 6.5 Periodic Variations in Element Properties",
+        "url": "https://openstax.org/books/chemistry-2e/pages/6-5-periodic-variations-in-element-properties"
+      },
+      {
+        "id": 3,
+        "title": "OpenStax, Chemistry 2e, 7.3 Lewis Symbols and Structures",
+        "url": "https://openstax.org/books/chemistry-2e/pages/7-3-lewis-symbols-and-structures"
+      },
+      {
+        "id": 4,
+        "title": "OpenStax, Chemistry 2e, 18.1 Periodicity",
+        "url": "https://openstax.org/books/chemistry-2e/pages/18-1-periodicity"
+      },
+      {
+        "id": 5,
+        "title": "OpenStax, Chemistry 2e, 18.12 Occurrence, Preparation, and Properties of the Noble Gases",
+        "url": "https://openstax.org/books/chemistry-2e/pages/18-12-occurrence-preparation-and-properties-of-the-noble-gases"
+      },
+      {
+        "id": 6,
+        "title": "Royal Society of Chemistry, Hydrogen: Element information, properties and uses",
+        "url": "https://periodic-table.rsc.org/element/1/hydrogen"
+      },
+      {
+        "id": 7,
+        "title": "About ElementaLearn: tools and reference values",
+        "url": "/about/"
+      }
+    ]
+  },
+  {
+    "slug": "electron-shorthand",
+    "title": "How to read electron configuration shorthand, from neon to argon",
+    "description": "Cover the element name beside **[Ne] 3s² 3p⁴**. Can you recover it without memorizing a row of configurations? Yes: the brackets account for ten...",
+    "intro": [
+      "Cover the element name beside **[Ne] 3s² 3p⁴**. Can you recover it without memorizing a row of configurations? Yes: the brackets account for ten electrons, and the superscripts outside them account for six more. For a neutral atom, sixteen electrons identify sulfur. The useful trick is not recognizing the pattern by sight. It is knowing what the shorthand hides and how to unpack it. [1]",
+      "On ElementaLearn’s free periodic table, use atomic numbers to check your reasoning rather than starting with the element name. This lesson follows neutral atoms in their ground states, meaning their lowest-energy electron arrangements, from neon through argon. Keeping those conditions explicit prevents a correct electron count from becoming an incorrect identification of an ion. [1] [4]"
+    ],
+    "sections": [
+      {
+        "heading": "Read the symbols before counting",
+        "blocks": [
+          "An electron configuration records how electrons occupy subshells. In **3p⁴**, the ordinary-sized 3 identifies the principal shell, p identifies the subshell type, and the superscript 4 gives the number of electrons in that subshell. Do not multiply three by four. The notation is an address followed by an occupancy, not an arithmetic expression. [1]",
+          "An s subshell holds at most two electrons; a p subshell holds at most six. The filling sequence needed here is **1s, 2s, 2p, 3s, 3p**. For these ground-state atoms, fill each earlier subshell before moving to the next. You do not need d subshells to write any configuration in this stretch. [1]",
+          "Square brackets replace an entire noble-gas configuration. Specifically, **[Ne] means 1s² 2s² 2p⁶**, containing 2 + 2 + 6 = 10 electrons. It does not mean that a neon atom is trapped inside sulfur. The symbol abbreviates an electron arrangement shared by the inner electrons of these atoms. [1]",
+          "Neon itself deserves care. Its full configuration is **1s² 2s² 2p⁶**. To give its conventional preceding-noble-gas shorthand, replace only 1s² with [He], producing **[He] 2s² 2p⁶**. Neon has atomic number 10. The [Ne] abbreviation becomes especially useful when writing the elements that follow it. [2]"
+        ]
+      },
+      {
+        "heading": "Walk from sodium to argon",
+        "blocks": [
+          "After neon, sodium adds one electron in 3s, giving **[Ne] 3s¹**. Magnesium completes that subshell as **[Ne] 3s²**. Aluminum then begins 3p with **[Ne] 3s² 3p¹**, and silicon follows with **[Ne] 3s² 3p²**. Notice that 3s does not disappear when 3p begins. [1]",
+          "Continue the same pattern: phosphorus is **[Ne] 3s² 3p³**, sulfur is **[Ne] 3s² 3p⁴**, chlorine is **[Ne] 3s² 3p⁵**, and argon is **[Ne] 3s² 3p⁶**. Their neutral electron totals run from fifteen to eighteen. Argon’s atomic number is 18, and its listed configuration confirms the completed 3p subshell. [1] [3]",
+          "The repeated [Ne] is the point of shorthand. It lets you compare the changing outer electrons without rewriting the same ten inner electrons. For sodium through argon, the electrons in the highest occupied principal shell, n = 3, are the valence electrons. Their number increases from one to eight across this sequence. [1]"
+        ]
+      },
+      {
+        "heading": "A worked example you can reverse",
+        "blocks": [
+          "Consider a hypothetical classroom card labeled “neutral atom, atomic number 15.” The task is to write its shorthand, expand it, and identify it again from the expansion. The card is invented practice material, not an experimental measurement.",
+          "First, neutrality gives fifteen electrons. Choose neon as the preceding noble gas, accounting for ten. That leaves 15 − 10 = 5 electrons to place. Put two into 3s, leaving three for 3p. The shorthand is therefore **[Ne] 3s² 3p³**, identifying phosphorus. [1]",
+          "Now expand only the bracketed part:",
+          "**[Ne] 3s² 3p³ → 1s² 2s² 2p⁶ 3s² 3p³**",
+          "Read back from right to left conceptually, without changing the order of the written subshells. The prefix 1s² 2s² 2p⁶ matches neon exactly, so replace that complete prefix with [Ne]. You recover **[Ne] 3s² 3p³**. Then count 10 + 2 + 3 = 15. Under the card’s neutral-atom condition, atomic number 15 returns you to phosphorus. [1]",
+          "This is a reversible translation: the full and abbreviated forms describe the same occupancy. A successful check recovers both the original electron total and the original configuration. Getting the total right alone is not enough, because electrons can still be placed in the wrong subshells.",
+          "For a partner check, one learner copies only the expanded configuration onto a fresh hypothetical card. The other learner must underline the prefix that can be replaced, write the shorthand, and explain the electron total aloud. Swap roles with chlorine. The correct prefix is still 1s² 2s² 2p⁶, but the ending becomes 3s² 3p⁵. Ask what changed and what stayed fixed. The answer should mention one more electron in 3p than sulfur, not a different neon core. This separates understanding the abbreviation from merely copying the last example. [1]"
+        ]
+      },
+      {
+        "heading": "Error clinic: diagnose before correcting",
+        "blocks": [
+          "**“Magnesium is [Ne] 3s¹.”** This expression contains eleven electrons, not twelve. It describes neutral sodium. For neutral magnesium, restore the missing electron: **[Ne] 3s²**. The first diagnostic question is, “How many electrons does this actually contain?” [1]",
+          "**“Aluminum is [Ne] 3s³.”** The total is thirteen, but an s subshell cannot hold three electrons. Move the extra electron to the next subshell: **[Ne] 3s² 3p¹**. This mistake passes the total-count check but fails the capacity check. [1]",
+          "**“Sulfur is [Ne] 3p⁶.”** This also totals sixteen, yet it skips 3s. For ground-state sulfur, fill 3s before 3p, giving **[Ne] 3s² 3p⁴**. A p subshell being able to hold six electrons does not mean it receives all remaining electrons immediately. [1]",
+          "**“Argon is [Ne] 3s² 3p⁸.”** The p capacity is exceeded, and the total becomes twenty. Correct argon to **[Ne] 3s² 3p⁶**, totaling eighteen. Also avoid calling argon’s entire third shell full: the third shell includes 3d subshell orbitals, which are unoccupied here. Its occupied outer s and p subshells are complete. [1] [3]"
+        ]
+      },
+      {
+        "heading": "Try it, then check the reasoning",
+        "blocks": [
+          "These are hypothetical classroom prompts. Assume neutral, ground-state atoms throughout.",
+          "1. Expand **[Ne] 3s² 3p²**, then name the element.\n2. Compress **1s² 2s² 2p⁶ 3s² 3p⁵** using the preceding noble gas.\n3. A card says “atomic number 12.” Write its shorthand and state its valence-electron count.\n4. Repair **[Ne] 3s¹ 3p²** for a card labeled “aluminum.”",
+          "**Answer key:** For 1, the expansion is **1s² 2s² 2p⁶ 3s² 3p²**. Its fourteen electrons identify silicon. For 2, replace the ten-electron prefix to obtain **[Ne] 3s² 3p⁵**, chlorine. For 3, magnesium is **[Ne] 3s²**, with two valence electrons. For 4, the electron total is already thirteen, but the ground-state filling is wrong. The correction is **[Ne] 3s² 3p¹**. [1]",
+          "Before accepting any answer, ask three questions: Does the total match the stated neutral atom? Does each subshell respect its capacity? Does the occupancy follow the ground-state filling sequence? Those checks turn shorthand from a memorized label into something you can decode, rebuild, and defend."
+        ]
+      },
+      {
+        "heading": "Put it into practice",
+        "blocks": [
+          "Read the [sulfur element profile](/element/sulfur/), then try worksheet 05, **Fill the electron address**, in [A4](/worksheets/a4/units/U05-students-and-keys.pdf) or [US Letter](/worksheets/us-letter/units/U05-students-and-keys.pdf). In the unit PDF, the student sheets come before the matching teacher keys."
+        ]
+      }
+    ],
+    "related_element_slug": "sulfur",
+    "related_worksheet_code": "U05",
+    "related_worksheet_slug": "u05-fill-the-electron-address",
+    "sources_checked": "6 December 2026",
+    "references": [
+      {
+        "id": 1,
+        "title": "OpenStax Chemistry 2e: 6.4 Electronic Structure of Atoms, Electron Configurations",
+        "url": "https://openstax.org/books/chemistry-2e/pages/6-4-electronic-structure-of-atoms-electron-configurations"
+      },
+      {
+        "id": 2,
+        "title": "Royal Society of Chemistry: Neon, Element information, properties and uses, Periodic Table",
+        "url": "https://periodic-table.rsc.org/element/10/neon"
+      },
+      {
+        "id": 3,
+        "title": "Royal Society of Chemistry: Argon, Element information, properties and uses",
+        "url": "https://periodic-table.rsc.org/element/18/argon"
+      },
+      {
+        "id": 4,
+        "title": "About ElementaLearn: tools and reference values",
+        "url": "/about/"
+      }
+    ]
+  },
+  {
+    "slug": "trends-with-evidence",
+    "title": "Periodic trends from evidence: when the arrow needs an argument",
+    "description": "Put two statements on the board: “Atoms gain electrons as you move across a period” and “Atoms generally get smaller as you move across a period.” Ask...",
+    "intro": [
+      "Put two statements on the board: “Atoms gain electrons as you move across a period” and “Atoms generally get smaller as you move across a period.” Ask students whether both can be true. Give them time to disagree before supplying an explanation. The apparent contradiction is useful: counting electrons cannot, by itself, explain atomic size. The observed pattern requires a model of attraction and shielding. [1]",
+      "On ElementaLearn’s free periodic table, locate sodium, magnesium and aluminum. Keep those positions visible, but resist drawing trend arrows immediately. Instead, tell the class: “Today an arrow is our conclusion, not our evidence.” Students will build an argument from two properties, test its reach, and then confront a genuine exception. [3]"
+    ],
+    "sections": [
+      {
+        "heading": "Decide what the evidence measures",
+        "blocks": [
+          "Atomic radius needs a definition because an atom has no sharply defined outer surface. For this lesson, use covalent radius: half the distance between the nuclei of two identical bonded atoms. Other conventions, including non-bonded radius, answer different measurement questions. Compare values from one consistent convention rather than mixing whichever numbers are easiest to find. [1] [2]",
+          "First ionization energy is the energy required to remove the most loosely bound electron from a neutral, gaseous atom in its ground state. The process is X(g) → X⁺(g) + e⁻. Emphasize “first”: the starting particle is a neutral atom, not an already positive ion. A larger value means that removing this electron requires more energy. [1]",
+          "Have students explain the difference in ordinary language. Radius describes atomic size under a stated convention; ionization energy describes an energy requirement. They are related properties, not two names for the same measurement. Neither quantity alone is a complete description of an atom."
+        ]
+      },
+      {
+        "heading": "Give the class something to argue from",
+        "blocks": [
+          "Use this explicitly hypothetical practice dataset. These are invented teaching values, not measurements of named elements. A, B and C represent consecutive positions from left to right within one main-group period; D sits directly below A in its group. The listed radii all use the same covalent-radius convention.",
+          "- A: radius 160 pm; first ionization energy 500 kJ/mol.\n- B: radius 140 pm; first ionization energy 650 kJ/mol.\n- C: radius 120 pm; first ionization energy 800 kJ/mol.\n- D: radius 190 pm; first ionization energy 400 kJ/mol.",
+          "Ask pairs to complete three tasks before discussion. First, describe the changes from A to C and support each description with values. Second, compare A with D. Third, write a claim connecting radius and first ionization energy in this dataset, then explain why the dataset cannot establish a rule without exceptions.",
+          "The answer key is straightforward. Across A, B and C, radius decreases from 160 to 120 pm while first ionization energy increases from 500 to 800 kJ/mol. D is larger than A and has a lower first ionization energy. Among these four hypothetical entries, larger radius accompanies lower first ionization energy. However, four invented examples demonstrate how to reason from a pattern; they do not establish what every real atom does.",
+          "During feedback, distinguish observation from explanation. “The radius decreases” reports a pattern. “The outer electrons experience stronger effective nuclear attraction” proposes a mechanism. Ask students to label both parts in their writing. This prevents a familiar circular answer: atoms get smaller because size decreases across the period.",
+          "Before moving on, invite one pair to challenge another pair’s claim. Their challenge must name evidence that would make the claim too strong. For example, a single real neighboring pair with a falling ionization energy would defeat “always increases,” but not “generally increases.” This gives the coming exception a purpose: it tests the wording and explanatory power of the class’s argument."
+        ]
+      },
+      {
+        "heading": "Build the explanation together",
+        "blocks": [
+          "Across a main-group period, nuclear charge increases as proton number increases, while added electrons occupy the same principal shell. Electrons shield one another from nuclear attraction, but added electrons in that shell do not fully offset the increasing nuclear charge. The effective nuclear attraction experienced by valence electrons therefore generally increases. This helps explain decreasing covalent radius and generally increasing first ionization energy. [1]",
+          "Down a main-group column, outer electrons occupy shells with higher principal quantum numbers. Greater distance and shielding generally make the outer electron easier to remove, despite the increase in proton number. Atomic radius generally increases, while first ionization energy generally decreases. [1]",
+          "Pause at “despite.” A student who says “more protons means higher ionization energy” has identified one influence, not evaluated the whole atom. Ask what changes alongside proton number. Distance, shielding and electron arrangement must remain in the argument. Likewise, avoid saying that a larger radius causes every lower ionization energy: both properties reflect underlying electronic structure. [1]"
+        ]
+      },
+      {
+        "heading": "Let magnesium and aluminum challenge the rule",
+        "blocks": [
+          "Return to the real elements magnesium and aluminum. Aluminum lies to the right of magnesium, yet its first ionization energy is lower. This is a real exception to a strictly increasing across-period rule, not an error to erase from the evidence. [1]",
+          "Write their ground-state electron configurations: Mg is [Ne]3s²; Al is [Ne]3s²3p¹. Explain that [Ne] represents their shared neon-like core. Magnesium loses a 3s electron during first ionization; aluminum loses its 3p electron. In these atoms, the 3p electron is higher in energy and less tightly bound than magnesium’s 3s electron. The change of subshell outweighs the simple expectation based on moving rightward. [1]",
+          "Ask students to repair this sentence: “Aluminum must have a higher first ionization energy because it has more protons.” A strong answer is: “Ionization energy generally rises across a period, but aluminum’s first removed electron occupies a higher-energy 3p subshell, whereas magnesium’s occupies 3s. Aluminum therefore has the lower first ionization energy.” [1]",
+          "Do not accept “aluminum has a new shell.” Both electrons under discussion belong to the third principal shell. The relevant change is from an s subshell to a p subshell. Nor is “magnesium likes being full” sufficient: students should identify which electron is removed and compare its binding, rather than give atoms intentions. [1]"
+        ]
+      },
+      {
+        "heading": "Finish with a prediction that can be checked",
+        "blocks": [
+          "For an exit ticket, ask: “Between sodium and potassium, which should have the larger atomic radius, and which should have the higher first ionization energy? Does the magnesium–aluminum exception make all periodic predictions useless?”",
+          "The answers are potassium for larger radius and sodium for higher first ionization energy. Moving down their group places the outer electron in a higher shell, supporting both predictions. [1] The exception does not destroy the trend; it tells us that a broad pattern needs a more detailed model at particular comparisons. Students leave with something stronger than memorized arrows: a claim, evidence, a mechanism, and a reason to revise the claim when the evidence demands it."
+        ]
+      },
+      {
+        "heading": "Put it into practice",
+        "blocks": [
+          "Read the [magnesium element profile](/element/magnesium/), then try worksheet 10, **Ionization energy is not a slogan**, in [A4](/worksheets/a4/units/U10-students-and-keys.pdf) or [US Letter](/worksheets/us-letter/units/U10-students-and-keys.pdf). In the unit PDF, the student sheets come before the matching teacher keys."
+        ]
+      }
+    ],
+    "related_element_slug": "magnesium",
+    "related_worksheet_code": "U10",
+    "related_worksheet_slug": "u10-ionization-energy-is-not-a-slogan",
+    "sources_checked": "6 December 2026",
+    "references": [
+      {
+        "id": 1,
+        "title": "OpenStax, Chemistry 2e: 6.5 Periodic Variations in Element Properties",
+        "url": "https://openstax.org/books/chemistry-2e/pages/6-5-periodic-variations-in-element-properties"
+      },
+      {
+        "id": 2,
+        "title": "Royal Society of Chemistry, Visual Elements: Help, Atomic Data Glossary",
+        "url": "https://periodic-table.rsc.org/Help/AtomicData"
+      },
+      {
+        "id": 3,
+        "title": "About ElementaLearn: tools and reference values",
+        "url": "/about/"
+      }
+    ]
+  },
+  {
+    "slug": "ions-without-guessing",
+    "title": "Ions without guessing: charge bookkeeping and the isotope distinction",
+    "description": "A particle has more electrons than protons. Is it positive because it has “more,” or negative because the extras are electrons? That small hesitation is...",
+    "intro": [
+      "A particle has more electrons than protons. Is it positive because it has “more,” or negative because the extras are electrons? That small hesitation is where many ion mistakes begin. The cure is not another mnemonic. It is a short calculation that keeps the sign attached to the particle doing the counting.",
+      "On ElementaLearn, use the periodic table to identify an element, then keep three separate records: protons, neutrons, and electrons. These counts answer different questions. Protons identify the element, neutrons distinguish its isotopes, and the balance between protons and electrons determines charge. [1] [2] [3]"
+    ],
+    "sections": [
+      {
+        "heading": "Start with a charge ledger",
+        "blocks": [
+          "A proton contributes one positive elementary charge. An electron contributes one negative elementary charge. A neutron contributes no electric charge. Equal numbers of protons and electrons therefore give a neutral atom, regardless of its neutron count. [1]",
+          "For a single atom or monatomic ion, write:",
+          "**Charge number = number of protons − number of electrons.**",
+          "Here, “charge number” means charge expressed in units of the elementary charge, not in coulombs. A result of +2 corresponds to the superscript 2+ in an ion symbol. A result of −1 corresponds to a superscript minus sign, usually written without the numeral 1. [1]",
+          "All particle inventories and changes in the classroom examples below are hypothetical exercises, not experimental measurements. The element identities and notation follow standard chemistry conventions.",
+          "Suppose a magnesium particle has 12 protons and 10 electrons. Its charge number is 12 − 10 = +2, so write Mg²⁺. It has not acquired two extra protons. Compared with neutral magnesium, it has two fewer electrons. Losing negative charge leaves a positive ion, called a cation. [1]",
+          "Now suppose an oxygen particle has 8 protons and 10 electrons. Its charge number is 8 − 10 = −2, so write O²⁻. Gaining negative charge produces a negative ion, called an anion. The word “gaining” tells you that the electron count increases, not that the charge becomes positive. [1]",
+          "Before calculating, predict the sign: more protons means positive; more electrons means negative; equal counts means neutral. Then let subtraction check your prediction.",
+          "Notice that the magnesium ion and the oxygen ion above both have 10 electrons, yet their charges have opposite signs. An electron count alone cannot tell you the charge or identify the element. You must compare electrons with protons. In a worksheet, underline the proton count before deciding whether a particle is positive, negative, or neutral."
+        ]
+      },
+      {
+        "heading": "Read the symbol before doing arithmetic",
+        "blocks": [
+          "Consider ²⁵Mg²⁺. The upper-left number, 25, is the mass number, the total count of protons and neutrons. The upper-right 2+ is the ion charge. Magnesium’s atomic number is 12, which fixes its proton count. The atomic number can also appear at the lower left in a fully specified symbol. [1]",
+          "Read this example in a fixed order. First identify magnesium and record 12 protons. Next calculate neutrons: 25 − 12 = 13. Finally, a 2+ charge means two fewer electrons than protons, so there are 10 electrons. Check the result: 12 − 10 = +2.",
+          "Two compact equations organize the work:",
+          "**Neutrons = mass number − atomic number.**",
+          "**Electrons = proton count − signed charge number.**",
+          "The word “signed” matters. For a hypothetical ³⁷Cl⁻ particle, chlorine has 17 protons, so electrons = 17 − (−1) = 18. Its neutron count is 37 − 17 = 20. Subtracting a negative charge number increases the electron count, exactly as an anion requires. [1]",
+          "Do not substitute the periodic table’s average atomic mass for a specified mass number. Average atomic mass reflects isotope masses weighted by their abundances. It is not a proton-plus-neutron count for one particular atom. Without a specified isotope or mass number, an element’s atomic number and ion charge do not determine its neutron count. [1]"
+        ]
+      },
+      {
+        "heading": "An ion can also belong to an isotope",
+        "blocks": [
+          "“Ion” and “isotope” are not rival labels. Ion describes a charged particle. Different isotopes of the same element have the same proton count but different neutron counts. Ion formation by electron gain or loss does not change the nucleus, so it does not change which isotope is present. [1] [2]",
+          "Compare hypothetical particles ²⁴Mg and ²⁴Mg²⁺. Both have 12 protons and 12 neutrons. The neutral atom has 12 electrons; the ion has 10. They represent the same isotope in different charge states.",
+          "Now compare ²⁴Mg²⁺ and ²⁵Mg²⁺. Each has 12 protons and 10 electrons, but their neutron counts are 12 and 13. They are ions of different magnesium isotopes with the same charge. This is why neither an isotope label nor an ion label replaces the other.",
+          "A useful diagnostic question is: “Which count changed?” A different proton count means a different element. A different neutron count at the same proton count means a different isotope. A different electron count at the same proton count changes the charge. [1] [2]"
+        ]
+      },
+      {
+        "heading": "Try a paper-only particle audit",
+        "blocks": [
+          "For each hypothetical exercise, give the missing information and justify it with one calculation. No materials or experiments are needed.",
+          "1. A particle has 11 protons, 12 neutrons, and 10 electrons. Identify its element, mass number, and charge.\n2. A particle is written ¹⁸O²⁻. Give its proton, neutron, and electron counts.\n3. Particle A has 6 protons, 6 neutrons, and 6 electrons. Particle B has 6 protons, 7 neutrons, and 6 electrons. Are they ions, different isotopes, or different elements?\n4. Particle C has 17 protons, 18 neutrons, and 18 electrons. Particle D has 17 protons, 20 neutrons, and 18 electrons. What descriptions apply to both, and how do they differ?",
+          "### Answers with the bookkeeping visible",
+          "**1.** The element is sodium, whose atomic number is 11. The mass number is 11 + 12 = 23, and the charge number is 11 − 10 = +1. Write ²³Na⁺.",
+          "**2.** Oxygen has 8 protons. The neutron count is 18 − 8 = 10. The electron count is 8 − (−2) = 10. Checking charge gives 8 − 10 = −2.",
+          "**3.** Both particles are neutral carbon atoms because each has 6 protons and 6 electrons. Their mass numbers are 12 and 13. They are different isotopes of the same element, not ions.",
+          "**4.** Both are chloride anions with charge number 17 − 18 = −1. Their mass numbers are 35 and 37, so they are ions of different chlorine isotopes. Their matching electron counts do not make their neutron counts match.",
+          "Before handing in an answer, run two checks: do protons plus neutrons reproduce the mass number, and do protons minus electrons reproduce the charge? Those checks keep isotope identity and ion charge in their proper places. You do not need to guess what a sign means when you can account for every charge."
+        ]
+      },
+      {
+        "heading": "Put it into practice",
+        "blocks": [
+          "Read the [sodium element profile](/element/sodium/), then try worksheet 11, **Count the charge**, in [A4](/worksheets/a4/units/U11-students-and-keys.pdf) or [US Letter](/worksheets/us-letter/units/U11-students-and-keys.pdf). In the unit PDF, the student sheets come before the matching teacher keys."
+        ]
+      }
+    ],
+    "related_element_slug": "sodium",
+    "related_worksheet_code": "U11",
+    "related_worksheet_slug": "u11-count-the-charge",
+    "sources_checked": "6 December 2026",
+    "references": [
+      {
+        "id": 1,
+        "title": "Chemistry 2e: 2.3 Atomic Structure and Symbolism",
+        "url": "https://openstax.org/books/chemistry-2e/pages/2-3-atomic-structure-and-symbolism"
+      },
+      {
+        "id": 2,
+        "title": "Biology 2e: 2.1 Atoms, Isotopes, Ions, and Molecules: The Building Blocks",
+        "url": "https://openstax.org/books/biology-2e/pages/2-1-atoms-isotopes-ions-and-molecules-the-building-blocks"
+      },
+      {
+        "id": 3,
+        "title": "About ElementaLearn: tools and reference values",
+        "url": "/about/"
+      }
+    ]
+  },
+  {
+    "slug": "isotope-detective",
+    "title": "Isotope detective: what an average can reveal",
+    "description": "A sample contains no atom with a mass of 40.6 atomic mass units. Could its average atomic mass still be 40.6? Put that question on the board before...",
+    "intro": [
+      "A sample contains no atom with a mass of 40.6 atomic mass units. Could its average atomic mass still be 40.6? Put that question on the board before handing out calculators. The puzzle separates two ideas that students often bundle together: the mass of one atom and the mean mass of a collection. A weighted mean describes the collection without requiring any individual atom to match it. [1]",
+      "This ElementaLearn paper lesson turns that distinction into a small investigation. Students build an imaginary isotope mixture, calculate its mean, then work backward from a mean to a composition. Paper, a pencil and an optional calculator are enough. All sample counts, proportions and model masses below are explicitly hypothetical classroom data, not measurements of a real element. [4]"
+    ],
+    "sections": [
+      {
+        "heading": "Establish what stays the same",
+        "blocks": [
+          "An element's atomic number counts its protons. Isotopes of that element have the same proton count but different neutron counts. The mass number counts protons plus neutrons, so it is always a whole number. [2] Ask students to finish this sentence before calculating: “Changing the neutron count changes the isotope, but not the element.”",
+          "Keep mass number separate from atomic mass. An isotope's measured atomic mass is generally not exactly its whole-number mass number. Atomic masses use a scale based on carbon-12, with one atomic mass unit equal to one twelfth of a carbon-12 atom's mass. [1] [2] Our invented model uses tidy masses so the weighting, rather than decimal arithmetic, gets the attention.",
+          "For this exercise, imagine an element called X with just two isotope categories: light X and heavy X. Assign light X a model atomic mass of exactly 40 units and heavy X exactly 42 units. These are stipulated model values in atomic mass units. X is a placeholder, not an identification of a real element or an official chemical symbol."
+        ]
+      },
+      {
+        "heading": "Case file A: count before calculating",
+        "blocks": [
+          "Give each pair this hypothetical dataset: Sample A contains 20 atoms, represented by 20 pencil marks or paper cards. Fourteen are light X, each assigned 40 units, and six are heavy X, each assigned 42 units. Students can label the cards L and H. No physical materials beyond paper are being modeled or tested.",
+          "First ask for a prediction. Must the mean lie between 40 and 42? Should it be nearer 40 or 42? Have students justify their answer using the counts, not a calculation. The light category is more common, so the mean should sit nearer its mass.",
+          "Now calculate the total represented mass and divide by the number of represented atoms:",
+          "**Mean mass = (14 × 40 + 6 × 42) ÷ 20 = 812 ÷ 20 = 40.6 units.**",
+          "Every card still says either 40 or 42. Nothing has become a “40.6 atom.” The decimal records how the two categories contribute to the collection. Ask one partner to point to the denominator and explain why it is 20 rather than two. We are averaging the masses of 20 atoms, not treating two category labels as equally common.",
+          "Next express the same evidence as abundances. Light X accounts for 14 ÷ 20 = 0.70, or 70% of the atoms. Heavy X accounts for 0.30, or 30%. The fractions add to one, while the percentages add to 100%.",
+          "**Mean mass = 0.70 × 40 + 0.30 × 42 = 28 + 12.6 = 40.6 units.**",
+          "This is the general weighted-mean method: multiply each isotope's atomic mass by its fractional abundance, then add the contributions. [1] Here, abundance means a fraction of the atoms, not a fraction of the sample's mass. If students use 70 and 30 instead, they must divide the final sum by 100."
+        ]
+      },
+      {
+        "heading": "Change the evidence",
+        "blocks": [
+          "Give students a second hypothetical case without showing its answer: Sample B contains 20 represented atoms, eight light X and twelve heavy X. Ask them to predict the direction of change from Sample A, calculate both abundances, and find the new mean. Then ask: “Did either isotope become heavier?”",
+          "The answer key is 40% light and 60% heavy. The total represented mass is 8 × 40 + 12 × 42 = 824 units, giving a mean of **41.2 units**. Neither assigned isotope mass changed. Only the mixture changed. That distinction matters when reading periodic-table values: isotope proportions influence an element's average atomic mass. [1]",
+          "For a quick error clinic, offer this fictional student's calculation: “The average is (40 + 42) ÷ 2 = 41.” Ask the class what hidden assumption makes that calculation valid. Answer: equal numbers of light and heavy atoms. It does not describe either case file. A result inside the possible range can still be wrong.",
+          "Try a second claim: “Another mixture of these categories has a mean of 42.3.” Students should reject it without calculating. No weighted mean with nonnegative abundances can exceed the largest value being averaged. In this model, a mean of exactly 42 would require every atom to be heavy X. The range check catches impossible answers, while checking the proportions catches plausible but incorrect ones."
+        ]
+      },
+      {
+        "heading": "Work backward from the mean",
+        "blocks": [
+          "The next hypothetical sample contains only these same two categories and has a mean mass of 40.9 units. What percentage is heavy X? Let h represent the fraction of heavy atoms. The light fraction must be 1 − h.",
+          "**40.9 = 40(1 − h) + 42h = 40 + 2h.**",
+          "Subtracting 40 gives 0.9 = 2h, so h = 0.45. The answer is **45% heavy X and 55% light X**. Substitution checks it: 0.55 × 40 + 0.45 × 42 = 40.9. The mean lies 45% of the way from the light mass to the heavy mass, which offers a second route to the same answer."
+        ]
+      },
+      {
+        "heading": "A final detective check",
+        "blocks": [
+          "For an extension, combine a hypothetical 100-atom batch with Sample A's proportions and a 300-atom batch with Sample B's proportions. Can students simply average 40.6 and 41.2?",
+          "No. The batches contain unequal numbers of atoms. Their combined mean is (100 × 40.6 + 300 × 41.2) ÷ 400 = **41.05 units**. Equivalently, the combined batch contains 190 light atoms and 210 heavy atoms. Both methods give the same result because both weight each atom equally.",
+          "Finish by returning to the periodic table on ElementaLearn. A listed atomic weight is not a promise that every atom has that mass. Real isotope abundances can vary between natural materials, and standard atomic weights for some elements are therefore expressed as intervals. [3] Our model fixes its masses and proportions deliberately. Its lasting lesson is the question to ask whenever an average appears: what was counted, and how much weight did each part receive?"
+        ]
+      },
+      {
+        "heading": "Put it into practice",
+        "blocks": [
+          "Read the [carbon element profile](/element/carbon/), then try worksheet 20, **Isotope mixtures and weighted means**, in [A4](/worksheets/a4/units/U20-students-and-keys.pdf) or [US Letter](/worksheets/us-letter/units/U20-students-and-keys.pdf). In the unit PDF, the student sheets come before the matching teacher keys."
+        ]
+      }
+    ],
+    "related_element_slug": "carbon",
+    "related_worksheet_code": "U20",
+    "related_worksheet_slug": "u20-isotope-mixtures-and-weighted-means",
+    "sources_checked": "6 December 2026",
+    "references": [
+      {
+        "id": 1,
+        "title": "Atomic Mass Units, UCalgary Chemistry Textbook",
+        "url": "https://chem-textbook.ucalgary.ca/version2/review-of-background-topics/measurements-and-data/measurements-in-chemistry/atomic-mass-2/"
+      },
+      {
+        "id": 2,
+        "title": "2.1: Isotopes and Atomic Mass, Chemistry LibreTexts, University of Kentucky",
+        "url": "https://chem.libretexts.org/Courses/University_of_Kentucky/CHE_103%3A_Chemistry_for_Allied_Health_%28Soult%29/02%3A_Elements_and_Ions/2.01%3A_Isotopes_and_Atomic_Mass"
+      },
+      {
+        "id": 3,
+        "title": "Atomic Weights of the Elements 2023, IUPAC Commission on Isotopic Abundances and Atomic Weights",
+        "url": "https://iupac.qmul.ac.uk/AtWt/"
+      },
+      {
+        "id": 4,
+        "title": "About ElementaLearn: tools and reference values",
+        "url": "/about/"
+      }
+    ]
+  },
+  {
+    "slug": "compare-two-elements",
+    "title": "Carbon versus silicon: compare the right things",
+    "description": "A pencil mark, a diamond and a computer chip make an awkward comparison set. Graphite and diamond are both forms of carbon, yet their properties differ...",
+    "intro": [
+      "A pencil mark, a diamond and a computer chip make an awkward comparison set. Graphite and diamond are both forms of carbon, yet their properties differ dramatically. Silicon, the element used in computer electronics, adds another surprise: its ordinary crystalline structure resembles diamond's. [1] [2] [3] So which element is harder, or conducts electricity better? Before answering, ask a better question: which form, under which conditions?",
+      "A fair comparison begins by separating three ideas: the identity of an atom, the arrangement of atoms in a material, and the physical specimen being examined. Confusing those levels can turn a correct observation into a misleading rule."
+    ],
+    "sections": [
+      {
+        "heading": "Start with the atoms",
+        "blocks": [
+          "Carbon has atomic number 6; silicon has atomic number 14. Those numbers identify the elements by their proton counts. Both sit in group 14 of the periodic table. Their ground-state outer electron configurations contain four valence electrons, the electrons involved in bonding. Carbon is in period 2 and silicon in period 3, so silicon's outer electrons occupy a higher principal shell. [1] [2]",
+          "That shared group suggests a useful starting similarity: both elements commonly form covalent bonds, involving shared electron pairs. It does not promise identical substances. Carbon readily forms strong bonds to other carbon atoms and supports extensive chains and multiple bonding. Silicon also bonds to itself, but does not form double and triple bonds as readily as carbon. [1] [3]",
+          "On ElementaLearn, use the two element entries as starting points, not as verdicts. A group number helps generate a prediction. Evidence about a named material tells you whether that prediction works. [6]"
+        ]
+      },
+      {
+        "heading": "Bonding, structure and physical form are different questions",
+        "blocks": [
+          "**Bonding** asks how atoms are held together. **Structure** asks which atoms connect, how many neighbours each has, and how the arrangement extends through the material. A covalent network is an extended arrangement of bonded atoms rather than a collection of separate small molecules. Diamond and ordinary crystalline silicon are examples. [3] [4]",
+          "**Physical form** needs another description. Is the specimen a single crystal, a collection of grains, a thin film or a powder? Is it crystalline, with long-range repeating order, or amorphous, without that order? Crystallinity describes internal structure, while particle size and specimen shape describe its larger-scale form. These descriptions overlap in everyday language, so state explicitly what you mean. [4]",
+          "Compare a graphite powder with a solid silicon wafer and you have changed more than elemental identity. Particle contacts and specimen dimensions can complicate an electrical measurement. For a useful comparison, specify the materials, temperature, purity and measurement method, then control relevant dimensions. If some differences cannot be controlled, name them as limitations rather than pretending they disappeared."
+        ]
+      },
+      {
+        "heading": "Carbon provides its own control comparison",
+        "blocks": [
+          "Diamond and graphite are allotropes: different structural forms of the same element. In diamond, each carbon atom is covalently bonded to four others in a tetrahedral arrangement extending through the crystal. Its resistance to scratching is associated with this strongly connected network. Ordinary pure diamond is an electrical insulator, not a typical electrical conductor. [1] [5]",
+          "In graphite, each carbon atom has three neighbouring carbon atoms within a sheet of linked hexagons. Strong bonding holds each sheet together, but much weaker attractions act between sheets. Layers can slide relative to one another, helping explain graphite's softness. Delocalised electrons, not confined to individual bonds, allow electrical conduction, particularly along the sheets. [4] [5]",
+          "The lesson is not that graphite has only weak bonds. Its sheets contain strong covalent bonding. Nor does “covalent” automatically mean “electrical insulator.” The connection pattern and electronic structure matter. A statement such as “carbon is soft” has silently substituted one allotrope for the entire element."
+        ]
+      },
+      {
+        "heading": "Where silicon matches diamond, and where it does not",
+        "blocks": [
+          "In ordinary crystalline silicon, each atom also bonds to four neighbours in a diamond-type tetrahedral network. This makes diamond versus crystalline silicon a helpful structural comparison. Both are elemental covalent network solids, but they contain different atoms. Similar geometry does not make their electronic behaviour identical. [3]",
+          "Silicon is a semiconductor. Its electrical behaviour depends on temperature and impurities. Deliberately introducing selected impurities, called doping, allows manufacturers to control that behaviour. [2] Consequently, “silicon conducts better” is incomplete unless the comparison specifies the silicon sample, the carbon allotrope and the conditions. A doped silicon device is not simply a test of the properties of pure silicon."
+        ]
+      },
+      {
+        "heading": "Do not quietly switch to compounds",
+        "blocks": [
+          "Carbon dioxide and silicon dioxide offer another comparison, but now the subjects are compounds, not elemental carbon and silicon. Carbon dioxide consists of separate CO₂ molecules with carbon–oxygen double bonds. Ordinary solid silica, SiO₂, instead contains an extended silicon–oxygen network. Each silicon connects to four oxygen atoms, and shared oxygen atoms connect the network. [3]",
+          "Thus, SiO₂ gives an atom ratio, not the size of a separate molecule in quartz. The shared oxygens explain why four oxygen neighbours per silicon still produce a ratio of two oxygens per silicon. Silica is not silicon, and silicone sealants are another category again: silicon-containing polymers. [2] [3]"
+        ]
+      },
+      {
+        "heading": "Classroom challenge: repair the comparison",
+        "blocks": [
+          "Use these three paper tasks without heating, grinding or handling unfamiliar samples.",
+          "**1. Identify the material.** A model card shows identical atoms, each connected to four neighbours in a continuous tetrahedral network. A student labels it “definitely diamond.” Is the label justified? Write a corrected caption.",
+          "**Answer:** No. The connectivity alone also fits ordinary crystalline silicon. A suitable caption is: “A tetrahedral covalent network; the atom labels are needed to distinguish diamond from silicon.” If the atoms are labelled C, diamond is justified within these choices. [3]",
+          "**2. Audit a measurement.** Consider explicitly hypothetical classroom data, not measured reference values. Graphite strip A has resistance 12 ohms; silicon strip B has resistance 120 ohms. Both have the same length and cross-sectional area, and were measured at the same temperature using comparable contacts. Calculate B's resistance divided by A's. Can you conclude that carbon always conducts better than silicon?",
+          "**Answer:** The ratio is 120 ÷ 12 = 10. These particular strips differ tenfold in resistance under the stated conditions. The universal conclusion is unjustified: the carbon allotrope is specified, but silicon purity and doping are not, and other carbon forms behave differently. [1] [2]",
+          "**3. Fix the explanation.** Rewrite: “Graphite is soft because its carbon atoms have weak bonds.”",
+          "**Answer:** “Graphite has strong covalent bonding within sheets, but weaker attractions between sheets allow them to slide.” The correction locates the weakness instead of assigning it to every carbon–carbon connection. [4]",
+          "A fair comparison does more than list differences. It names the substances, identifies the relevant structure and explains the property under stated conditions. Carbon versus silicon becomes much clearer once every claim answers the quiet question: what, exactly, are we comparing?"
+        ]
+      },
+      {
+        "heading": "Put it into practice",
+        "blocks": [
+          "Read the [silicon element profile](/element/silicon/), then try worksheet 03, **Coordinates and families**, in [A4](/worksheets/a4/units/U03-students-and-keys.pdf) or [US Letter](/worksheets/us-letter/units/U03-students-and-keys.pdf). In the unit PDF, the student sheets come before the matching teacher keys."
+        ]
+      }
+    ],
+    "related_element_slug": "silicon",
+    "related_worksheet_code": "U03",
+    "related_worksheet_slug": "u03-coordinates-and-families",
+    "sources_checked": "6 December 2026",
+    "references": [
+      {
+        "id": 1,
+        "title": "Carbon: Element information, properties and uses. Royal Society of Chemistry",
+        "url": "https://periodic-table.rsc.org/element/6/carbon"
+      },
+      {
+        "id": 2,
+        "title": "Silicon: Element information, properties and uses. Royal Society of Chemistry",
+        "url": "https://periodic-table.rsc.org/element/14/silicon"
+      },
+      {
+        "id": 3,
+        "title": "18.3 Structure and General Properties of the Metalloids. Chemistry 2e, OpenStax",
+        "url": "https://openstax.org/books/chemistry-2e/pages/18-3-structure-and-general-properties-of-the-metalloids"
+      },
+      {
+        "id": 4,
+        "title": "10.5 The Solid State of Matter. Chemistry 2e, OpenStax",
+        "url": "https://openstax.org/books/chemistry-2e/pages/10-5-the-solid-state-of-matter"
+      },
+      {
+        "id": 5,
+        "title": "Allotropes of carbon. RSC Education",
+        "url": "https://edu.rsc.org/allotropes-of-carbon/allotropes-of-carbon/4012885.article"
+      },
+      {
+        "id": 6,
+        "title": "About ElementaLearn: tools and reference values",
+        "url": "/about/"
+      }
+    ]
+  },
+  {
+    "slug": "element-symbols",
+    "title": "Why is sodium Na? Read the language of element symbols",
+    "description": "Write **Co** and **CO** on the board. Ask, “Have I written the same thing twice?” The letters look almost identical, but the answer is no: Co identifies...",
+    "intro": [
+      "Write **Co** and **CO** on the board. Ask, “Have I written the same thing twice?” The letters look almost identical, but the answer is no: Co identifies cobalt, while CO is the formula for carbon monoxide. A lowercase letter is doing real chemical work. This is not a spelling test disguised as science. It is a first lesson in reading chemistry accurately. [1]",
+      "Now add **Na**. If students expect sodium to begin with S, their reasoning is understandable. But sodium's symbol comes from *natrium*, a historical name, rather than from its English name. The English word sodium comes from soda. The name and symbol have followed different linguistic routes to the same element. [2] [3]",
+      "Students can explore that difference with a periodic table and a set of paper cards. On the free ElementaLearn periodic table site, use the table as a reference rather than a list to memorize. The goal is to notice what the notation tells you, what history explains, and when you need to check. [4]"
+    ],
+    "sections": [
+      {
+        "heading": "Two letters can make one symbol",
+        "blocks": [
+          "A chemical symbol identifies an element. Its first letter is uppercase; if there is a second letter, that letter is lowercase. Thus C represents carbon, Cl represents chlorine, and Co represents cobalt. The lowercase letter belongs to the symbol before it. It does not start another element symbol. [1]",
+          "Try reading NaCl with a pencil. Mark a boundary before each capital: Na | Cl. You have found sodium and chlorine. NaCl is the formula for sodium chloride, the compound commonly called table salt, not a longer symbol for one element. The formula contains two element symbols. [1] [2]",
+          "This is why “chemistry is case-sensitive” is more than a classroom warning. Co and CO are both meaningful, but they mean different things. By contrast, na is not the correctly written symbol for sodium. Changing capitalization may repair an error, or it may change an already meaningful formula. Read before correcting. [1]"
+        ]
+      },
+      {
+        "heading": "A sorting activity: symbol, repair, or formula?",
+        "blocks": [
+          "Prepare one card for each entry below. Preserve every uppercase and lowercase letter exactly. These are deliberately constructed classroom examples, not observations or student performance data. No chemicals or equipment are needed beyond paper and a periodic table.",
+          "**Card set:** H, O, C, N, S, Na, K, Fe, Cu, Ag, Co, Cl, na, NA, CL, fe, CO, NaCl.",
+          "Before students consult the table, ask them to make a tentative sort. Give them these three headings:",
+          "1. **One correctly written element symbol.**\n2. **Incorrectly written for the intended element.** For this activity, na and NA are intended to mean sodium, CL chlorine, and fe iron.\n3. **A compound formula containing more than one element symbol.**",
+          "Stating the intended elements matters. Students should not have to guess what an incorrectly written card was supposed to mean. Keep the CO card separate from the cobalt question: here it is deliberately written as the formula for carbon monoxide, not as a typo. [1]",
+          "Partners should place every card, then explain a disputed choice before checking the periodic table. One student reads the card aloud; the other points to the evidence for its placement. Swap roles halfway through. Ask for explanations such as “The lowercase l belongs to C,” rather than “It looks right.”",
+          "After checking, invite each pair to move any cards they reconsidered. A changed placement is useful evidence of reasoning, not something to hide. Have students finish this sentence: “We moved ___ because ___.”",
+          "For learners who need support, supply a name bank and start with H, Na, na, Co, and CO. Keep the same sorting rules, then introduce the remaining cards when students can explain their choices. For an extension, ask partners to write a misleading rule such as “Two letters always mean two elements,” then disprove it using cards already on the desk. The counterexample must include an explanation, not just a card held up. This keeps the challenge focused on reading rather than collecting unfamiliar symbols."
+        ]
+      },
+      {
+        "heading": "The first answer key",
+        "blocks": [
+          "The correctly written single-element symbols are **H, O, C, N, S, Na, K, Fe, Cu, Ag, Co, and Cl**. Their names, in that order, are hydrogen, oxygen, carbon, nitrogen, sulfur, sodium, potassium, iron, copper, silver, cobalt, and chlorine. [1]",
+          "The repair pile contains **na, NA, CL, and fe**. Given the stated intentions, the corrections are **Na, Na, Cl, and Fe**, respectively. Do not describe NA as another accepted spelling of sodium. The uppercase N and lowercase a are part of the required symbol. [1]",
+          "The formula pile contains **CO and NaCl**. CO contains the symbols C and O; NaCl contains Na and Cl. Neither whole card is a single element symbol. Crucially, Co stays in the first pile: it represents cobalt, not carbon combined with oxygen. [1] [2]"
+        ]
+      },
+      {
+        "heading": "Sort again, this time by language",
+        "blocks": [
+          "Keep only the correctly written symbol cards. Make two new groups: “Letters readily recognizable from the English name” and “Letters explained by a historical name.” Give students these historical name clues: *natrium*, *kalium*, *ferrum*, *cuprum*, and *argentum*. Ask them to match each clue to an element before sorting. [1] [3]",
+          "This second sort asks a different question. The first checked notation; this one investigates names. A symbol does not become incorrect just because its connection to English is hard to see.",
+          "**Second answer key:** H, O, C, N, S, Co, and Cl belong in the English-name group for this activity. The historical-name group contains Na for sodium from *natrium*; K for potassium from *kalium*; Fe for iron from *ferrum*; Cu for copper from *cuprum*; and Ag for silver from *argentum*. [1] [3]",
+          "Avoid teaching “Every surprising symbol comes from ancient Latin.” The history is more varied. Potassium's K comes from *kalium*, a name connected through alkali to Arabic. Tungsten's W comes from the German name *Wolfram*. Historical names explain apparent mismatches, but those histories are not all the same story. [3]"
+        ]
+      },
+      {
+        "heading": "Check understanding without a memory race",
+        "blocks": [
+          "For a quick exit task, ask students to answer three prompts: “Why is sodium Na?” “What does capitalization change in Co and CO?” “Separate NaCl into its element symbols.” Allow a periodic table. You are checking whether students can interpret notation, not whether they have memorized every card.",
+          "A successful answer would say that Na comes from *natrium*; Co identifies cobalt while CO represents carbon monoxide; and NaCl separates into Na and Cl, sodium and chlorine. Accept clear everyday wording, but insist on the correct letter cases. [1] [2] [3]",
+          "Return to the opening board: Co, CO, Na. Students now have three useful reading habits. Notice capitals, keep lowercase letters attached, and check an unfamiliar symbol instead of inventing one. Sodium is not an exception that ruins the system. It is a reminder that chemistry has a precise written language with a history worth reading."
+        ]
+      },
+      {
+        "heading": "Put it into practice",
+        "blocks": [
+          "Read the [sodium element profile](/element/sodium/), then try worksheet 16, **The symbol copy editor**, in [A4](/worksheets/a4/units/U16-students-and-keys.pdf) or [US Letter](/worksheets/us-letter/units/U16-students-and-keys.pdf). In the unit PDF, the student sheets come before the matching teacher keys."
+        ]
+      }
+    ],
+    "related_element_slug": "sodium",
+    "related_worksheet_code": "U16",
+    "related_worksheet_slug": "u16-the-symbol-copy-editor",
+    "sources_checked": "6 December 2026",
+    "references": [
+      {
+        "id": 1,
+        "title": "OpenStax, Chemistry 2e: 2.3 Atomic Structure and Symbolism",
+        "url": "https://openstax.org/books/chemistry-2e/pages/2-3-atomic-structure-and-symbolism"
+      },
+      {
+        "id": 2,
+        "title": "Royal Society of Chemistry: Sodium, Element information, properties and uses",
+        "url": "https://periodic-table.rsc.org/element/11/sodium"
+      },
+      {
+        "id": 3,
+        "title": "Library of Congress: Why are some elements on the Periodic Table represented by letters that have no clear connection to their names?",
+        "url": "https://www.loc.gov/everyday-mysteries/categories/chemistry/item/chemical-elements/"
+      },
+      {
+        "id": 4,
+        "title": "About ElementaLearn: tools and reference values",
+        "url": "/about/"
+      }
+    ]
+  },
+  {
+    "slug": "model-an-orbital",
+    "title": "What an orbital drawing can and cannot tell you",
+    "description": "Put a two-lobed orbital drawing on the board and ask, “How many electrons are shown?” Resist accepting “two.” The lobes belong to one orbital, and the...",
+    "intro": [
+      "Put a two-lobed orbital drawing on the board and ask, “How many electrons are shown?” Resist accepting “two.” The lobes belong to one orbital, and the shape alone does not specify its occupancy. That same orbital can be empty, singly occupied, or doubly occupied in an orbital description. Counting lobes is not counting electrons. This small question exposes a large reading problem: chemistry diagrams use space, color, labels, and arrows to communicate different kinds of information. Before interpreting a drawing, identify which visual language it uses. [1] [3]"
+    ],
+    "sections": [
+      {
+        "heading": "An orbital is not an orbit",
+        "blocks": [
+          "An orbit suggests a route: an object travels around a central body along a path. An atomic orbital is instead a mathematical wavefunction used to describe an electron's spatial state. Its symbol is ψ, pronounced “psi.” The squared magnitude, |ψ|², gives probability density, which tells us how position probabilities are distributed through space. An orbital drawing is a representation of that mathematics, not a photograph of a tiny object following a loop. [2]",
+          "This distinction changes the questions we ask. “Where will the electron go next?” asks for a trajectory that the drawing does not supply. “Where is a position measurement more likely to find the electron?” fits the model. Even then, the answer concerns a distribution, not a guaranteed location on the next measurement. [2]"
+        ]
+      },
+      {
+        "heading": "Read the surface before trusting the outline",
+        "blocks": [
+          "A fuzzy cloud and a smooth, solid-looking surface can represent the same orbital differently. In a probability cloud, the graphic may use denser dots or darker shading for greater probability density. A boundary drawing instead encloses a chosen share of the total probability. Textbooks commonly use boundaries enclosing about 90% to 95%, but the caption must specify the convention for a particular illustration. The electron distribution has no hard outer wall. [1]",
+          "Consequently, “outside the drawn surface” does not mean “impossible.” Nor is the surface a membrane that holds an electron inside. Changing the selected probability boundary can change the apparent size without changing the underlying orbital. Two pictures cannot establish which orbital is physically larger unless their scales and plotting conventions are comparable.",
+          "Probability density also differs from probability within a region. To compare the chance of finding an electron in two regions, their volumes matter as well as their densities. A darker patch is not automatically more probable than a much larger pale region. Think of shading as information that needs a legend, not as an electron counter. [2]"
+        ]
+      },
+      {
+        "heading": "Separate shell, subshell, and orbital",
+        "blocks": [
+          "Read the label 2p before examining its silhouette. The numeral identifies the principal shell, n = 2. The letter identifies the subshell type, p. That subshell contains three orbitals, conventionally represented as pₓ, pᵧ, and p𝓏, with mutually perpendicular orientations. Each familiar two-lobed picture represents one of those orbitals, not the complete second shell. [1] [2]",
+          "The second shell includes both the 2s subshell and the 2p subshell. There is one 2s orbital and there are three 2p orbitals, making four orbitals altogether. With at most two electrons per orbital, this shell has a capacity of eight electrons. Capacity describes what is allowed, not what is actually present in a particular atom. [1] [3]",
+          "A shell is therefore a grouping identified by a quantum number, not a hollow spherical container. A 2s orbital is spherically symmetric, while a 2p orbital has directional lobes. Both belong to the same shell. Spatial pictures emphasize those differences; concentric shell sketches simplify them away. Neither drawing should silently replace the other. [1] [2]"
+        ]
+      },
+      {
+        "heading": "Color is not charge, and lobes are not particles",
+        "blocks": [
+          "A p orbital is often colored differently on its two sides. Those colors commonly mark opposite signs, or phases, of the wavefunction. They do not identify a positive electron on one side and a negative electron on the other. Squaring the magnitude produces nonnegative probability density on both sides. Check the legend because color can have other meanings in other diagrams. [1] [2]",
+          "Between the lobes of a 2p orbital lies a nodal plane, where that orbital's probability density is zero. This is different from the arbitrary outer boundary: the node belongs to the mathematical orbital, whereas the outline reflects a plotting choice. An opaque surface can also hide internal structure. For example, a 2s orbital has a spherical radial node that a simple outer sphere may conceal. [1] [2]"
+        ]
+      },
+      {
+        "heading": "Occupancy needs another kind of diagram",
+        "blocks": [
+          "To show electron assignments, use boxes and arrows. Each box represents an orbital, not a little compartment in space. Each arrow represents an electron's spin assignment, not its direction of travel. One box can contain at most two arrows, and paired arrows must point oppositely. For the ground-state arrangement within equal-energy orbitals of a subshell, electrons occupy separate orbitals with parallel spins before pairing, following Hund's rule. [3]",
+          "Neutral carbon provides a useful translation exercise. Its ground-state configuration is 1s² 2s² 2p². The superscript in 2p² counts two electrons across the entire 2p subshell. Its three boxes can be written `[↑] [↑] [ ]`. This does not mean that one electron belongs to each lobe of a single p orbital. A spatial drawing explains orbital shape; the configuration and arrows explain occupancy. [3]"
+        ]
+      },
+      {
+        "heading": "Try a caption repair workshop",
+        "blocks": [
+          "Use these hypothetical classroom cards. Ask students to correct each caption and explain which visible feature misled the imaginary illustrator.",
+          "**Card A:** A red-and-blue, two-lobed shape labeled 2p has the caption, “Two electrons, one positive and one negative.”",
+          "**Card B:** A boundary explicitly labeled “encloses 90% probability” has the caption, “The electron can never be outside this surface.”",
+          "**Card C:** A row labeled “ground-state oxygen, 2p only” shows `[↑↓] [↑↓] [ ]`. The caption says, “Four electrons means any arrangement is equally suitable.”",
+          "**Answers:** A shows one orbital with two differently signed wavefunction regions. Neither the number of electrons nor opposite electric charges follows from those colors. B leaves 10% probability outside the selected boundary, so “never” is incorrect. C counts four electrons correctly but does not give the ground-state distribution required by Hund's rule. A suitable arrangement is `[↑↓] [↑] [↑]`, with the paired box placed anywhere in the row. [1] [3]",
+          "Finish with a transfer question: “If an atom has a filled second shell, how many subshells, orbitals, and electrons does that shell contain?” The answer is two subshells, four orbitals, and eight electrons. Ask students to explain why these are different counts rather than three ways of counting the same thing. [1]",
+          "When browsing ElementaLearn, keep one question beside every atomic picture: “Which claim does this representation actually encode?” Read labels for shell and subshell, legends for probability and phase, and configurations for occupancy. A useful drawing need not show everything. Learning its limits is part of learning to read it. [4]"
+        ]
+      },
+      {
+        "heading": "Put it into practice",
+        "blocks": [
+          "Read the [oxygen element profile](/element/oxygen/), then try worksheet 06, **Orbitals, not just totals**, in [A4](/worksheets/a4/units/U06-students-and-keys.pdf) or [US Letter](/worksheets/us-letter/units/U06-students-and-keys.pdf). In the unit PDF, the student sheets come before the matching teacher keys."
+        ]
+      }
+    ],
+    "related_element_slug": "oxygen",
+    "related_worksheet_code": "U06",
+    "related_worksheet_slug": "u06-orbitals-not-just-totals",
+    "sources_checked": "6 December 2026",
+    "references": [
+      {
+        "id": 1,
+        "title": "OpenStax, Organic Chemistry, 1.2 Atomic Structure: Orbitals",
+        "url": "https://openstax.org/books/organic-chemistry/pages/1-2-atomic-structure-orbitals"
+      },
+      {
+        "id": 2,
+        "title": "OpenStax, Chemistry 2e, 6.3 Development of Quantum Theory",
+        "url": "https://openstax.org/books/chemistry-2e/pages/6-3-development-of-quantum-theory"
+      },
+      {
+        "id": 3,
+        "title": "OpenStax, Chemistry 2e, 6.4 Electronic Structure of Atoms: Electron Configurations",
+        "url": "https://openstax.org/books/chemistry-2e/pages/6-4-electronic-structure-of-atoms-electron-configurations"
+      },
+      {
+        "id": 4,
+        "title": "About ElementaLearn: tools and reference values",
+        "url": "/about/"
+      }
+    ]
+  },
+  {
+    "slug": "unknown-element-workshop",
+    "title": "The missing labels: a mystery-element evidence workshop",
+    "description": "Put four envelopes on a desk and announce: “The element names have disappeared. Your job is not to guess them. Your job is to prove which name belongs on...",
+    "intro": [
+      "Put four envelopes on a desk and announce: “The element names have disappeared. Your job is not to guess them. Your job is to prove which name belongs on each envelope.” Inside are paper clues, not chemical samples. The mystery is deliberately solvable: every completed case has one answer, and students must explain why another answer cannot fit.",
+      "Use ElementaLearn’s free periodic table as the shared reference, or provide printed tables. This workshop turns looking up an element into an argument built from evidence. A fast answer earns no special advantage. A clear explanation does. [7]"
+    ],
+    "sections": [
+      {
+        "heading": "Prepare the evidence desk",
+        "blocks": [
+          "Plan a suggested 40-minute session for learners who can locate an element symbol and read a table key. Gather four envelopes per team, scissors, the cards below, pencils and periodic tables. These timings and team arrangements are planning suggestions, not measured classroom results. Everything happens on paper or screen. Do not bring unknown substances, arrange flame tests or ask students to smell materials.",
+          "Use tables with groups numbered 1 to 18. Before starting, point out that a group is a vertical column and a period is a horizontal row. Atomic number means the number of protons in an atom. It is not the relative atomic mass, which may appear nearby in the element box. [1] [2]",
+          "Give each team three jobs: reader, table navigator and evidence recorder. Rotate jobs after each envelope. In pairs, combine reader and recorder. Ask students to draw four case boxes, each with spaces for possible candidates, final name and symbol, decisive evidence, and a rejected alternative."
+        ]
+      },
+      {
+        "heading": "Copy and cut these clue cards",
+        "blocks": [
+          "The case files below are fictional classroom records. Their element facts are real and referenced; the records are not reports of laboratory measurements. Cut each numbered clue separately. Put clues 1 and 2 in the matching envelope. Keep clue 3 with the teacher as a sealed verification slip. Keep the answer key out of student view.",
+          "**Case A, clue 1:** My element is in period 3.",
+          "**Case A, clue 2:** My element is in group 2.",
+          "**Case A, verification slip 3:** Every atom of my element has 12 protons. [3]",
+          "**Case B, clue 1:** My element is in group 17.",
+          "**Case B, clue 2:** My element is in period 3.",
+          "**Case B, verification slip 3:** My element’s atomic number is 17. [4]",
+          "**Case C, clue 1:** My element is in period 2.",
+          "**Case C, clue 2:** My element is in group 18.",
+          "**Case C, verification slip 3:** Every atom of my element has 10 protons. [5]",
+          "**Case D, clue 1:** My element is in group 14.",
+          "**Case D, clue 2:** My element is in period 2.",
+          "**Case D, verification slip 3:** My element’s atomic number is 6. [6]",
+          "Read each clue literally. “In group 2” means the column labelled 2, not the second occupied box in a row. A first clue intentionally leaves several candidates. That is incomplete evidence, not a defective puzzle. Once both location clues are available, their intersection identifies exactly one element. The verification slip checks the same identity using atomic number rather than coordinates. [1] [3] [4] [5] [6]"
+        ]
+      },
+      {
+        "heading": "Facilitate the investigation",
+        "blocks": [
+          "**Open with a five-minute demonstration.** Write “period 3” on the board. Ask whether that identifies one element. Have students point to different eligible boxes, then explain what information is missing. Model the sentence, “This clue narrows the search, but does not finish it.” Do not reveal either group number used in the period 3 cases.",
+          "**Allow twelve minutes for the envelopes.** Teams open clue 1 first and record at least two possible candidates before reading clue 2. Then they locate the intersection and write a provisional identification. Require the complete element name and correctly capitalized symbol. Students should trace the labelled row and column rather than count boxes across gaps.",
+          "Circulate with questions instead of confirmations: “Which label did you follow?” “What excludes your other candidate?” “Would this clue work without the previous one?” If a team confuses period and group, ask its navigator to demonstrate a horizontal row and a vertical column before revisiting the case.",
+          "**Use eight minutes for verification.** Hand over each third slip only after the team records its provisional answer. Students compare its number with the atomic-number label on their table. If the check fails, they keep the original answer visible, cross it out once and write the correction with a reason. This makes revisions discussable rather than invisible.",
+          "**Reserve ten minutes for a challenge exchange.** Teams swap records, not answer keys. Reviewers select one case and ask for an excluded alternative. The original team must cite the clue that rules it out. End with five minutes of individual work so that a confident navigator cannot supply everyone’s final explanation."
+        ]
+      },
+      {
+        "heading": "Teacher answer key",
+        "blocks": [
+          "**A is magnesium, Mg.** Period 3 and group 2 intersect at magnesium. Its atomic number is 12, so the proton-count slip agrees. Chlorine is also in period 3, but it is in group 17 rather than group 2. [3] [4]",
+          "**B is chlorine, Cl.** Group 17 and period 3 locate chlorine, atomic number 17. Magnesium cannot fit because it is in group 2, even though it shares chlorine’s period. Notice that chlorine’s group number and atomic number happen to match here. That coincidence is not a rule for other elements. [3] [4]",
+          "**C is neon, Ne.** Period 2 and group 18 locate neon. Its atomic number is 10, matching the proton count. Chlorine fails both location clues: it is in period 3 and group 17. [4] [5]",
+          "**D is carbon, C.** Group 14 and period 2 locate carbon, atomic number 6. Neon shares period 2 but fails the group clue because it occupies group 18. Neither the shared row nor a familiar element name is enough evidence alone. [5] [6]"
+        ]
+      },
+      {
+        "heading": "Finish with evidence, not another guess",
+        "blocks": [
+          "For the individual exit task, ask: “Someone identifies Case D as neon because both are in period 2. Explain the error and repair the identification using both location clues.” Accept carbon, C, with the explanation that group 14 excludes neon and its intersection with period 2 identifies carbon. [5] [6]",
+          "When reviewing responses, distinguish a correct label from a supported conclusion. Look for an accurate identity, an explicit link to both clues and a reason the proposed alternative fails. Return incomplete explanations for revision.",
+          "For extra challenge, students can write a replacement two-clue case using only verified group, period and atomic-number information. A partner must check that the completed set permits exactly one answer. For additional support, provide a table with the relevant rows and columns highlighted, but leave the intersecting element unnamed. The goal stays constant: identify, exclude, then verify."
+        ]
+      },
+      {
+        "heading": "Put it into practice",
+        "blocks": [
+          "Read the [neon element profile](/element/neon/), then try worksheet 14, **Who fits every clue?**, in [A4](/worksheets/a4/units/U14-students-and-keys.pdf) or [US Letter](/worksheets/us-letter/units/U14-students-and-keys.pdf). In the unit PDF, the student sheets come before the matching teacher keys."
+        ]
+      }
+    ],
+    "related_element_slug": "neon",
+    "related_worksheet_code": "U14",
+    "related_worksheet_slug": "u14-who-fits-every-clue",
+    "sources_checked": "6 December 2026",
+    "references": [
+      {
+        "id": 1,
+        "title": "Royal Society of Chemistry: Fact Box glossary",
+        "url": "https://periodic-table.rsc.org/Help/FactBox"
+      },
+      {
+        "id": 2,
+        "title": "Royal Society of Chemistry: How to teach the periodic table",
+        "url": "https://edu.rsc.org/cpd/the-periodic-table/3010823.article"
+      },
+      {
+        "id": 3,
+        "title": "Royal Society of Chemistry: Magnesium, element information, properties and uses",
+        "url": "https://periodic-table.rsc.org/element/12/magnesium"
+      },
+      {
+        "id": 4,
+        "title": "Royal Society of Chemistry: Chlorine, element information, properties and uses",
+        "url": "https://periodic-table.rsc.org/element/17/chlorine"
+      },
+      {
+        "id": 5,
+        "title": "Royal Society of Chemistry: Neon, element information, properties and uses",
+        "url": "https://periodic-table.rsc.org/element/10/neon"
+      },
+      {
+        "id": 6,
+        "title": "Royal Society of Chemistry: Carbon, element information, properties and uses",
+        "url": "https://periodic-table.rsc.org/element/6/carbon"
+      },
+      {
+        "id": 7,
+        "title": "About ElementaLearn: tools and reference values",
+        "url": "/about/"
+      }
+    ]
+  },
+  {
+    "slug": "feedback-after-a-quiz",
+    "title": "After the chemistry quiz: make feedback something students do",
+    "description": "A student changes “10 electrons” to “14 electrons” after seeing the answer key. Has anything changed besides the ink? The next question, not the corrected...",
+    "intro": [
+      "A student changes “10 electrons” to “14 electrons” after seeing the answer key. Has anything changed besides the ink? The next question, not the corrected page, will tell you. After a chemistry quiz, give students a small job that exposes their reasoning, then give them a fresh question that requires the repaired idea.",
+      "The routine below connects teacher diagnosis, student correction, and a parallel retest. It suits an introductory quiz on atomic structure and the periodic table. All student responses are hypothetical classroom examples, not reports of actual learners or measured results. Use ElementaLearn’s free periodic table as the reference during correction, without turning the task into a race to find answers. [5]"
+    ],
+    "sections": [
+      {
+        "heading": "Before returning the quiz",
+        "blocks": [
+          "Read answers by question before writing individual comments. Sort errors into useful categories: choosing the wrong quantity, applying a rule incorrectly, or misreading the question. A wrong neutron count might reflect subtraction trouble or confusion about atomic mass. Those need different teaching responses.",
+          "Choose one priority for each student rather than asking everyone to rewrite everything. Write an actionable prompt such as “Show which number counts protons before you calculate neutrons.” Avoid “Revise atomic structure,” which leaves the student to design the repair.",
+          "The Education Endowment Foundation’s guidance emphasizes feedback principles rather than whether comments are spoken or written. It also warns that feedback does not automatically improve learning. [1] Here, the practical test is whether your comment gives the student a specific next action."
+        ]
+      },
+      {
+        "heading": "Return, explain, repair",
+        "blocks": [
+          "Ask students to keep their original answers visible. Before revealing solutions, have them label one answer “I can explain this” and another “I need to check this.” These are starting points for conversation, not extra grades.",
+          "For the selected error, students complete three sentences: “I originally thought…”, “The rule I need is…”, and “My corrected working is…”. Then ask them to explain the correction to a partner who checks the reasoning, not just the final number. Planning how pupils will receive and use feedback is an explicit EEF recommendation. [2]",
+          "Model the process with the examples below. If a misconception appears across the class, teach that example together. If it appears in only a few scripts, use it with a small group while others tackle their own correction. Do not assume that identical wrong answers always have identical causes."
+        ]
+      },
+      {
+        "heading": "Misconception one: the decimal gives the neutron count",
+        "blocks": [
+          "**Original quiz question:** A neutral chlorine-37 atom has atomic number 17. How many protons, neutrons, and electrons does it contain?",
+          "**Hypothetical response:** “17 protons, 18 neutrons, 17 electrons. I rounded the periodic-table atomic mass to 35, then subtracted 17.”",
+          "The subtraction is consistent with the student's chosen number. The mistake comes earlier: chlorine-37 already supplies the mass number, 37. Atomic number counts protons; mass number counts protons plus neutrons. The periodic-table atomic mass represents an isotope-weighted average, not the mass number of every atom. [3]",
+          "Work the repair aloud: protons = 17; neutrons = 37 − 17 = 20; electrons = 17 because the atom is neutral. The correct answer is **17 protons, 20 neutrons, 17 electrons**.",
+          "Ask, “Which words in the question make the decimal unnecessary?” The student should identify “chlorine-37.” Then have them write: “I use the stated isotope mass number, not a rounded average, to calculate this atom’s neutrons.”"
+        ]
+      },
+      {
+        "heading": "Misconception two: a positive ion gained electrons",
+        "blocks": [
+          "**Original quiz question:** A magnesium-24 ion, Mg²⁺, has atomic number 12. Give its particle counts and explain its charge.",
+          "**Hypothetical response:** “12 protons, 12 neutrons, 14 electrons, because plus two means add two electrons.”",
+          "Keep the correct parts. There are 12 protons and 24 − 12 = 12 neutrons. Repair the charge interpretation: electrons carry negative charge, so losing them makes an ion positive. Charge in elementary-charge units equals proton count minus electron count. [3]",
+          "Write 12 − electrons = +2, giving **10 electrons**. Check: 12 positive charges and 10 negative charges leave a net charge of 2+. The complete answer is **12 protons, 12 neutrons, 10 electrons**.",
+          "Ask the student to explain why changing the electron count has not changed magnesium into another element. The essential point is that element identity depends on proton number, which remains 12. [3]"
+        ]
+      },
+      {
+        "heading": "Misconception three: group and period are interchangeable",
+        "blocks": [
+          "**Original quiz question:** Are magnesium and calcium in the same group or the same period? Give each element’s group and period.",
+          "**Hypothetical response:** “Same period, because they line up vertically.”",
+          "On the periodic table, trace magnesium’s row and then its column. Periods are horizontal rows; groups are vertical columns. [4] Magnesium is in **group 2, period 3**. Calcium is in **group 2, period 4**. They share a group, not a period.",
+          "Have the student point first, then write the answer without looking at the correction. This separates knowing the vocabulary from merely following somebody else’s finger."
+        ]
+      },
+      {
+        "heading": "A parallel retest, not a copied correction",
+        "blocks": [
+          "Give the following retest at the next lesson’s start, with corrections closed. Allow the same periodic-table reference used for the original quiz. Keep accessibility arrangements consistent. These are parallel items because they target the same distinctions with different elements or isotopes, not because their difficulty has been statistically established.",
+          "1. A neutral potassium-41 atom has atomic number 19. State its proton, neutron, and electron counts. Explain which mass number you used.\n2. An oxygen-18 ion, O²⁻, has atomic number 8. State its particle counts and explain why its electron count differs from that of a neutral oxygen atom.\n3. Are chlorine and bromine in the same group or period? Give each element’s group and period.",
+          "**Teacher key:** For item 1, potassium-41 has **19 protons, 22 neutrons, and 19 electrons**; use 41, so neutrons = 41 − 19. For item 2, oxygen-18 has **8 protons, 10 neutrons, and 10 electrons**; the 2− charge means two extra electrons, and 8 − 10 = −2. [3] For item 3, chlorine is **group 17, period 3**; bromine is **group 17, period 4**. They share a group. [4]",
+          "Mark the reasoning separately from the final answer. If an answer is right but the explanation contradicts it, ask another short question before deciding the idea is secure. If the same error remains, change the explanation or representation rather than assigning another copy of the correction.",
+          "Use the retest to choose the next task. A student who can explain all three answers can compare a neutral atom with its ion. A student still confusing groups and periods needs another locating task, not more neutron arithmetic. Tell students beforehand whether the retest affects a recorded grade, following your school’s assessment policy.",
+          "Finish with one student decision: “What will I check first next time?” Keep the original response, correction, and retest together. That makes the next teaching decision about demonstrated understanding, not the neatness of a repaired page."
+        ]
+      },
+      {
+        "heading": "Put it into practice",
+        "blocks": [
+          "Read the [chlorine element profile](/element/chlorine/), then try worksheet 18, **What changes, what stays?**, in [A4](/worksheets/a4/units/U18-students-and-keys.pdf) or [US Letter](/worksheets/us-letter/units/U18-students-and-keys.pdf). In the unit PDF, the student sheets come before the matching teacher keys."
+        ]
+      }
+    ],
+    "related_element_slug": "chlorine",
+    "related_worksheet_code": "U18",
+    "related_worksheet_slug": "u18-what-changes-what-stays",
+    "sources_checked": "6 December 2026",
+    "references": [
+      {
+        "id": 1,
+        "title": "Teacher Feedback to Improve Pupil Learning. Education Endowment Foundation",
+        "url": "https://educationendowmentfoundation.org.uk/education-evidence/guidance-reports/feedback"
+      },
+      {
+        "id": 2,
+        "title": "Getting the most out of teacher feedback: How to ensure pupils ReAct. Education Endowment Foundation",
+        "url": "https://educationendowmentfoundation.org.uk/news/eef-blog-how-should-pupils-react-to-teacher-feedback"
+      },
+      {
+        "id": 3,
+        "title": "2.3 Atomic Structure and Symbolism. Chemistry 2e, OpenStax",
+        "url": "https://openstax.org/books/chemistry-2e/pages/2-3-atomic-structure-and-symbolism"
+      },
+      {
+        "id": 4,
+        "title": "2.5 The Periodic Table. Chemistry 2e, OpenStax",
+        "url": "https://openstax.org/books/chemistry-2e/pages/2-5-the-periodic-table"
+      },
+      {
+        "id": 5,
+        "title": "About ElementaLearn: tools and reference values",
+        "url": "/about/"
+      }
+    ]
+  }
+]

@@ -1,0 +1,81 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import { absUrl } from "../../config";
+import { STUDY_GUIDES } from "../../lib/guides";
+import { breadcrumbList } from "../../lib/breadcrumbs";
+
+const title = "Chemistry Study & Teaching Guides";
+const description =
+  "Twelve source-cited chemistry guides covering periodic table structure, electron configurations, periodic trends, ions, isotopes, and classroom review.";
+const canonical = absUrl("guides/");
+
+const collectionLd = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: title,
+  description,
+  url: canonical,
+  isAccessibleForFree: true,
+  mainEntity: {
+    "@type": "ItemList",
+    numberOfItems: STUDY_GUIDES.length,
+    itemListElement: STUDY_GUIDES.map((g, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      url: absUrl(`guides/${g.slug}/`),
+      name: g.title,
+    })),
+  },
+};
+
+const breadcrumbs = breadcrumbList([
+  { name: "Home", url: absUrl() },
+  { name: "Study guides", url: canonical },
+]);
+---
+
+<BaseLayout title={title} description={description} jsonLd={[collectionLd, breadcrumbs]}>
+  <div class="container">
+    <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "Study guides" }]} />
+
+    <div class="hero-copy">
+      <h1>{title}</h1>
+      <p>
+        Worked chemistry explanations and classroom activities for students and
+        teachers. Each guide links directly to a matching element profile and a
+        printable A4 / US Letter worksheet unit.
+      </p>
+      <div class="study-actions">
+        <a class="icon-btn" href="/oxygen-and-sulfur/">Oxygen &amp; Sulfur group comparison</a>
+        <a class="icon-btn" href="/worksheets/">Printable worksheets</a>
+        <a class="icon-btn" href="/practice/">Practice quizzes</a>
+      </div>
+    </div>
+
+    <div class="practice-grid">
+      {
+        STUDY_GUIDES.map((guide, idx) => (
+          <article class="info-card">
+            <div class="sample-head">
+              <span class="tag-pill">Guide {String(idx + 1).padStart(2, "0")}</span>
+              <span class="sample-id">Paired with {guide.related_worksheet_code}</span>
+            </div>
+            <h2>
+              <a href={`/guides/${guide.slug}/`}>{guide.title}</a>
+            </h2>
+            <p class="card-meta">{guide.description}</p>
+            <div class="card-actions">
+              <a class="icon-btn" href={`/guides/${guide.slug}/`}>
+                Read guide →
+              </a>
+              <a class="icon-btn" href={`/worksheets/${guide.related_worksheet_slug}/`}>
+                Worksheet {guide.related_worksheet_code}
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</BaseLayout>

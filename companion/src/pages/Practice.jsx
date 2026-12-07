@@ -75,6 +75,7 @@ export default function Practice() {
   const focusElementSlug = searchParams.get("element");
   const focusIdsParam = searchParams.get("ids");
   const focusParam = searchParams.get("focus");
+  const topicParam = searchParams.get("topic");
   const difficultyParam = searchParams.get("difficulty");
   const countParam = Number(searchParams.get("count"));
 
@@ -103,6 +104,7 @@ export default function Practice() {
   const savedPrefs = useMemo(() => readQuizPrefs(), []);
 
   const deriveRouteMode = () => {
+    if (topicParam) return "topic";
     if (focusParam) return focusParam;
     if (focusedElement) return "element";
     if (comparedElements.length > 0) return "compare";
@@ -111,6 +113,9 @@ export default function Practice() {
   };
 
   const [quizMode, setQuizMode] = useState(deriveRouteMode);
+  const [selectedTopic, setSelectedTopic] = useState(() => topicParam || "periodic-table-basics");
+  const [topicBank, setTopicBank] = useState(null);
+  const [topicLoadError, setTopicLoadError] = useState(false);
   const [difficulty, setDifficulty] = useState(() =>
     difficultyParam && QUIZ_DIFFICULTY_META[difficultyParam]
       ? difficultyParam
@@ -129,14 +134,34 @@ export default function Practice() {
   const [completedSession, setCompletedSession] = useState(null);
   const [completedReview, setCompletedReview] = useState([]);
   const [showWorksheet, setShowWorksheet] = useState(false);
+  const [worksheetMode, setWorksheetMode] = useState("student");
 
   const firstOptionRef = useRef(null);
   const nextButtonRef = useRef(null);
   const summaryHeadingRef = useRef(null);
   const shouldFocusQuestionRef = useRef(false);
   const internalUrlSyncRef = useRef(null);
-  const routeKey = JSON.stringify([focusParam, focusElementSlug, focusIdsParam, difficultyParam, countParam]);
+  const routeKey = JSON.stringify([focusParam, topicParam, focusElementSlug, focusIdsParam, difficultyParam, countParam]);
   const hasMountedRouteEffectRef = useRef(false);
+
+  // Lazy-load the 300-question topic bank only when Topic Drills mode is active.
+  useEffect(() => {
+    if (quizMode !== "topic" || topicBank) return;
+    let cancelled = false;
+    import("@/data/topicQuizBank.json")
+      .then((mod) => {
+        if (!cancelled) {
+          setTopicBank(mod.default || mod);
+          setTopicLoadError(false);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setTopicLoadError(true);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [quizMode, topicBank]);
 
   // Sync quiz mode, difficulty, and count if external route search params change after mount.
   useEffect(() => {
@@ -152,6 +177,7 @@ export default function Practice() {
         ? "trends"
         : savedPrefs.mode || (savedSlugs.length > 0 ? "deck" : "trends");
     const nextMode =
+      (topicParam ? "topic" : null) ||
       focusParam ||
       (focusedElement
         ? "element"
@@ -161,6 +187,9 @@ export default function Practice() {
         ? fallbackGeneralMode
         : quizMode);
     setQuizMode(nextMode);
+    if (topicParam) {
+      setSelectedTopic(topicParam);
+    }
     if (difficultyParam && QUIZ_DIFFICULTY_META[difficultyParam]) {
       setDifficulty(difficultyParam);
     }
@@ -173,7 +202,7 @@ export default function Practice() {
     setAnswers([]);
     setCompletedSession(null);
     setCompletedReview([]);
-  }, [focusParam, focusElementSlug, focusIdsParam, difficultyParam, countParam]);
+  }, [focusParam, topicParam, focusElementSlug, focusIdsParam, difficultyParam, countParam]);
 
   // Keep deckSnapshotSlugs synced whenever not actively mid-question in deck mode.
   useEffect(() => {
@@ -212,11 +241,32 @@ export default function Practice() {
     return ELEMENTS.filter((_, idx) => idx % 5 === 0);
   }, [quizMode, difficulty, focusedElement, comparedElements, deckElements]);
 
-  const questions = useMemo(
-    () => buildDeterministicQuiz(pool, questionCount, quizMode, difficulty, roundOffset),
-    [pool, questionCount, quizMode, difficulty, roundOffset]
-  );
+  const questions = useMemo(() => {
+    if (quizMode === "topic") {
+      if (!topicBank || !Array.isArray(topicBank.questions)) return [];
+      const matching = topicBank.questions.filter(
+        (q) => q.topic === selectedTopic && q.difficulty === difficulty
+      );
+      if (matching.length === 0) return [];
+      const limit = Math.min(questionCount, matching.length);
+      const start = (roundOffset * limit) % matching.length;
+      const ordered = [...matching.slice(start), ...matching.slice(0, start)].slice(0, limit);
+      return ordered.map((q) => ({
+        id: q.id,
+        prompt: q.question,
+        options: q.options.map((label, idx) => ({ slug: `${q.id}-opt-${idx}`, label })),
+        correctSlug: `${q.id}-opt-${q.answer_index}`,
+        explanation: q.explanation,
+        sources: q.sources || [],
+        topicLabel: q.topicLabel,
+        difficultyLabel: q.difficultyLabel,
+        target: null,
+      }));
+    }
+    return buildDeterministicQuiz(pool, questionCount, quizMode, difficulty, roundOffset);
+  }, [pool, questionCount, quizMode, difficulty, roundOffset, topicBank, selectedTopic]);
   const safeCurrentIdx = currentIdx < questions.length ? currentIdx : 0;
+  /** @type {any} */
   const currentQ = questions[safeCurrentIdx];
 
   useEffect(() => {
@@ -236,7 +286,13 @@ export default function Practice() {
     const isCorrect = slug === currentQ.correctSlug;
     setAnswers((prev) => [
       ...prev,
-      { index: safeCurrentIdx, question: currentQ, slug: currentQ.target.slug, chosen: slug, isCorrect },
+      {
+        index: safeCurrentIdx,
+        question: currentQ,
+        slug: currentQ.target ? currentQ.target.slug : null,
+        chosen: slug,
+        isCorrect,
+      },
     ]);
   };
 
@@ -248,8 +304,11 @@ export default function Practice() {
     } else {
       const score = answers.filter((a) => a.isCorrect).length;
       const diffLabel = QUIZ_DIFFICULTY_META[difficulty]?.label || "Standard";
+      const activeTopicMeta = topicBank?.topics?.find((t) => t.id === selectedTopic);
       const baseModeLabel =
-        quizMode === "deck"
+        quizMode === "topic"
+          ? `Topic: ${activeTopicMeta?.label || selectedTopic}`
+          : quizMode === "deck"
           ? "Saved Study Deck"
           : quizMode === "trends"
           ? "Periodic Trends & Valence"
@@ -264,10 +323,11 @@ export default function Practice() {
         mode: `${baseModeLabel} · ${diffLabel}`,
         score,
         total: questions.length,
-        perElementResults: answers,
+        perElementResults: answers.filter((a) => Boolean(a.slug)),
       });
       setDeckSnapshotSlugs((prev) => Array.from(new Set([...prev, ...(session.missedSlugs || [])])));
-      writeQuizPrefs({ mode: quizMode, difficulty, count: questionCount, nextRound: roundOffset + 1 });
+      const persistedMode = quizMode === "topic" ? savedPrefs.mode || "trends" : quizMode;
+      writeQuizPrefs({ mode: persistedMode, difficulty, count: questionCount, nextRound: roundOffset + 1 });
       setCompletedReview(answers);
       setCompletedSession(session);
     }
@@ -277,11 +337,13 @@ export default function Practice() {
     newMode = quizMode,
     newDifficulty = difficulty,
     newCount = questionCount,
-    nextRoundOffset = 0
+    nextRoundOffset = 0,
+    nextTopic = selectedTopic
   ) => {
     shouldFocusQuestionRef.current = true;
     setDeckSnapshotSlugs([...savedSlugs]);
     setQuizMode(newMode);
+    setSelectedTopic(nextTopic);
     setDifficulty(newDifficulty);
     setQuestionCount(newCount);
     setRoundOffset(nextRoundOffset);
@@ -292,20 +354,31 @@ export default function Practice() {
     setCompletedReview([]);
     setShowWorksheet(false);
 
-    writeQuizPrefs({ mode: newMode, difficulty: newDifficulty, count: newCount, nextRound: nextRoundOffset });
+    const persistedMode = newMode === "topic" ? savedPrefs.mode || "trends" : newMode;
+    writeQuizPrefs({ mode: persistedMode, difficulty: newDifficulty, count: newCount, nextRound: nextRoundOffset });
 
     // Sync to URL to preserve settings across reload without triggering external-URL reset
     const nextParams = new URLSearchParams(searchParams);
-    if (newMode !== "element" && newMode !== "compare") {
+    if (newMode === "topic") {
+      nextParams.set("topic", nextTopic);
+      nextParams.delete("focus");
+      nextParams.delete("element");
+      nextParams.delete("ids");
+    } else if (newMode !== "element" && newMode !== "compare") {
       nextParams.set("focus", newMode);
+      nextParams.delete("topic");
       nextParams.delete("element");
       nextParams.delete("ids");
     }
     nextParams.set("difficulty", newDifficulty);
     nextParams.set("count", String(newCount));
     const nextRouteKey = JSON.stringify([
-      nextParams.get("focus"), nextParams.get("element"), nextParams.get("ids"),
-      nextParams.get("difficulty"), Number(nextParams.get("count")),
+      nextParams.get("focus"),
+      nextParams.get("topic"),
+      nextParams.get("element"),
+      nextParams.get("ids"),
+      nextParams.get("difficulty"),
+      Number(nextParams.get("count")),
     ]);
     internalUrlSyncRef.current = nextRouteKey !== routeKey ? nextRouteKey : null;
     setSearchParams(nextParams, { replace: true });
@@ -349,10 +422,12 @@ export default function Practice() {
 
   return (
     <div className="min-h-screen bg-[#0b0e14] text-[#e9edf2] flex flex-col">
-      <Navbar />
+      <div className="print:hidden">
+        <Navbar />
+      </div>
 
       <main className="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 print:hidden">
           <div>
             <h1 className="text-2xl sm:text-3xl font-extrabold text-white flex items-center gap-2.5">
               <BrainCircuit className="w-7 h-7 text-[#69db7c]" />
@@ -371,7 +446,7 @@ export default function Practice() {
               }
               setShowWorksheet((v) => !v);
             }}
-            className="px-3.5 py-2 rounded-lg bg-[#161b22] border border-[#ffd43b]/40 text-[#ffd43b] hover:bg-[#ffd43b]/10 text-xs font-semibold flex items-center gap-1.5 shrink-0"
+            className="min-h-[44px] px-3.5 py-2 rounded-lg bg-[#161b22] border border-[#ffd43b]/40 text-[#ffd43b] hover:bg-[#ffd43b]/10 text-xs font-semibold flex items-center gap-1.5 shrink-0"
           >
             <Printer className="w-4 h-4" />
             <span>{showWorksheet ? "Back to Interactive Quiz" : "Teacher Worksheet Generator"}</span>
@@ -379,7 +454,7 @@ export default function Practice() {
         </div>
 
         {/* Mode, Difficulty & Length Controls */}
-        <div className="rounded-xl bg-[#131822] border border-[#242c38] p-4 space-y-3.5">
+        <div className="rounded-xl bg-[#131822] border border-[#242c38] p-4 space-y-3.5 print:hidden">
           {questions.length > 0 && questions.length < questionCount && !completedSession && !showWorksheet && (
             <div className="text-xs text-[#ffd43b] bg-[#ffd43b]/10 border border-[#ffd43b]/30 p-2.5 rounded-lg">
               Showing all {questions.length} unique questions available for your selection (no repeated concepts).
@@ -390,6 +465,7 @@ export default function Practice() {
             {[
               { id: "trends", label: "Periodic Trends & Valence" },
               { id: "all", label: "Mixed Elements" },
+              { id: "topic", label: "Topic Drills (300 Qs)" },
               { id: "deck", label: `My Study Deck (${savedSlugs.length})` },
               ...(focusedElement
                 ? [{ id: "element", label: `Element Focus: ${focusedElement.name} (${focusedElement.symbol})` }]
@@ -410,7 +486,7 @@ export default function Practice() {
                 key={m.id}
                 type="button"
                 onClick={() => resetQuiz(m.id, difficulty, questionCount)}
-                className={`min-h-[38px] px-3.5 py-1.5 rounded-lg text-xs font-semibold border transition-all ${
+                className={`min-h-[44px] px-3.5 py-1.5 rounded-lg text-xs font-semibold border transition-all ${
                   quizMode === m.id
                     ? "bg-[#4f9dff] text-[#07121f] border-[#4f9dff]"
                     : "bg-[#0e121a] text-[#aeb8c4] border-[#242c38] hover:text-white"
@@ -420,6 +496,27 @@ export default function Practice() {
               </button>
             ))}
           </div>
+
+          {quizMode === "topic" && topicBank?.topics && (
+            <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-[#1e2634]" role="group" aria-label="Curated topic drills">
+              <span className="text-xs font-mono text-[#7a8694] mr-1">Drill:</span>
+              {topicBank.topics.map((t) => (
+                <button
+                  key={t.id}
+                  type="button"
+                  aria-pressed={selectedTopic === t.id}
+                  onClick={() => resetQuiz("topic", difficulty, questionCount, 0, t.id)}
+                  className={`min-h-[44px] px-3 py-1.5 rounded-lg text-xs font-medium border transition-all ${
+                    selectedTopic === t.id
+                      ? "bg-[#4f9dff]/20 border-[#4f9dff] text-white"
+                      : "bg-[#0e121a] border-[#242c38] text-[#aeb8c4] hover:text-white"
+                  }`}
+                >
+                  {t.label}
+                </button>
+              ))}
+            </div>
+          )}
 
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-[#1e2634]">
             {/* Difficulty Selector */}
@@ -431,7 +528,7 @@ export default function Practice() {
                   type="button"
                   aria-pressed={difficulty === lvl.id}
                   onClick={() => resetQuiz(quizMode, lvl.id, questionCount)}
-                  className={`min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all ${
+                  className={`min-h-[44px] px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all ${
                     difficulty === lvl.id
                       ? "bg-[#69db7c]/20 border-[#69db7c] text-white"
                       : "bg-[#0e121a] border-[#242c38] text-[#aeb8c4] hover:text-white"
@@ -454,7 +551,7 @@ export default function Practice() {
                   type="button"
                   aria-pressed={questionCount === len}
                   onClick={() => resetQuiz(quizMode, difficulty, len)}
-                  className={`min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-mono font-semibold border transition-all ${
+                  className={`min-h-[44px] px-3 py-1.5 rounded-lg text-xs font-mono font-semibold border transition-all ${
                     questionCount === len
                       ? "bg-[#ffd43b]/20 border-[#ffd43b] text-[#ffd43b]"
                       : "bg-[#0e121a] border-[#242c38] text-[#aeb8c4] hover:text-white"
@@ -472,7 +569,7 @@ export default function Practice() {
                     if (keepWorksheet) setShowWorksheet(true);
                   }}
                   aria-label={`New Set: load next question set (currently Set ${roundOffset + 1})`}
-                  className="min-h-[38px] ml-1 px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-[#0e121a] border border-[#2a323d] text-[#7bb6ff] hover:border-[#4f9dff] hover:text-white inline-flex items-center gap-1.5 transition-colors motion-reduce:transition-none"
+                  className="min-h-[44px] ml-1 px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-[#0e121a] border border-[#2a323d] text-[#7bb6ff] hover:border-[#4f9dff] hover:text-white inline-flex items-center gap-1.5 transition-colors motion-reduce:transition-none"
                 >
                   <RotateCcw className="w-3.5 h-3.5 shrink-0" />
                   <span>New Set (#{roundOffset + 1})</span>
@@ -523,44 +620,99 @@ export default function Practice() {
             </div>
           </div>
         ) : showWorksheet ? (
-          /* Teacher / Student Printable Worksheet + Answer Key */
-          <div className="rounded-2xl bg-[#131822] border border-[#242c38] p-6 space-y-5">
-            <div className="flex items-center justify-between border-b border-[#242c38] pb-4">
+          /* Teacher / Student Printable Worksheet with Separate Student vs Key Modes */
+          <div className="rounded-2xl bg-[#131822] border border-[#242c38] p-6 space-y-5 print:border-0 print:bg-white print:text-black">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#242c38] pb-4 print:border-black/20">
               <div>
-                <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-[#ffd43b]/15 text-[#ffd43b]">
+                <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-[#ffd43b]/15 text-[#ffd43b] print:hidden">
                   Classroom &amp; Self-Study Worksheet
                 </span>
-                <h2 className="text-lg font-bold text-white mt-1">
-                  Printable Chemistry Quiz &amp; Answer Key ({questions.length}{" "}
-                  {questions.length === 1 ? "Question" : "Questions"})
+                <h2 className="text-lg font-bold text-white mt-1 print:text-black">
+                  {worksheetMode === "student" ? "Student Chemistry Worksheet" : "Chemistry Worksheet Answer Key"} (
+                  {questions.length} {questions.length === 1 ? "Question" : "Questions"})
                 </h2>
+                <a
+                  href="/worksheets/"
+                  className="text-xs text-[#7bb6ff] hover:underline print:hidden inline-block mt-1"
+                >
+                  Need pre-formatted A4 or US Letter PDFs? Browse all 20 printable units →
+                </a>
               </div>
-              <button
-                type="button"
-                onClick={() => window.print()}
-                className="px-3.5 py-2 rounded-lg bg-[#4f9dff] text-[#07121f] font-semibold text-xs flex items-center gap-1.5"
-              >
-                <Printer className="w-3.5 h-3.5" />
-                <span>Print / Save PDF</span>
-              </button>
+              <div className="flex flex-wrap items-center gap-2 print:hidden">
+                <button
+                  type="button"
+                  aria-pressed={worksheetMode === "student"}
+                  onClick={() => setWorksheetMode("student")}
+                  className={`min-h-[44px] px-3 py-1.5 rounded-lg text-xs font-semibold border ${
+                    worksheetMode === "student"
+                      ? "bg-[#69db7c]/20 border-[#69db7c] text-white"
+                      : "bg-[#0e121a] border-[#242c38] text-[#aeb8c4]"
+                  }`}
+                >
+                  Student worksheet (no keys)
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={worksheetMode === "key"}
+                  onClick={() => setWorksheetMode("key")}
+                  className={`min-h-[44px] px-3 py-1.5 rounded-lg text-xs font-semibold border ${
+                    worksheetMode === "key"
+                      ? "bg-[#ffd43b]/20 border-[#ffd43b] text-[#ffd43b]"
+                      : "bg-[#0e121a] border-[#242c38] text-[#aeb8c4]"
+                  }`}
+                >
+                  Answer key
+                </button>
+                <button
+                  type="button"
+                  onClick={() => window.print()}
+                  className="min-h-[44px] px-3.5 py-2 rounded-lg bg-[#4f9dff] text-[#07121f] font-semibold text-xs flex items-center gap-1.5"
+                >
+                  <Printer className="w-3.5 h-3.5" />
+                  <span>Print / Save PDF</span>
+                </button>
+              </div>
             </div>
-            <div className="space-y-4">
-              {questions.map((q, idx) => (
-                <div key={q.id} className="p-4 rounded-xl bg-[#0e121a] border border-[#242c38] space-y-2">
-                  <p className="text-sm font-semibold text-white">
-                    {idx + 1}. {q.prompt}
-                  </p>
-                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-[#aeb8c4] pl-4 list-disc">
-                    {q.options.map((opt) => (
-                      <li key={opt.slug}>{opt.label}</li>
-                    ))}
-                  </ul>
-                  <p className="text-xs font-mono text-[#69db7c] pt-1 border-t border-[#1c232d]">
-                    Answer Key: {q.target.name} ({q.target.symbol}): {q.explanation}
-                  </p>
-                </div>
-              ))}
-            </div>
+
+            {worksheetMode === "student" ? (
+              <div className="space-y-4">
+                {questions.map((q, idx) => (
+                  <div
+                    key={q.id}
+                    className="p-4 rounded-xl bg-[#0e121a] border border-[#242c38] space-y-2 break-inside-avoid print:bg-white print:border-black/20"
+                  >
+                    <p className="text-sm font-semibold text-white print:text-black">
+                      {idx + 1}. {q.prompt}
+                    </p>
+                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-[#aeb8c4] pl-4 list-disc print:text-black">
+                      {q.options.map((opt) => (
+                        <li key={opt.slug}>{opt.label}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="space-y-3">
+                {questions.map((q, idx) => {
+                  const correctOpt = q.options.find((o) => o.slug === q.correctSlug);
+                  return (
+                    <div
+                      key={q.id}
+                      className="p-4 rounded-xl bg-[#0e121a] border border-[#242c38] space-y-1.5 break-inside-avoid print:bg-white print:border-black/20"
+                    >
+                      <p className="text-sm font-semibold text-white print:text-black">
+                        {idx + 1}. {q.prompt}
+                      </p>
+                      <p className="text-xs font-mono text-[#69db7c] print:text-black">
+                        Answer: {correctOpt?.label || q.target?.name || ""}
+                      </p>
+                      <p className="text-xs text-[#aeb8c4] print:text-black">{q.explanation}</p>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
           </div>
         ) : completedSession ? (
           /* Quiz Summary, Actionable Chemistry Review & Next-Set Progression */
@@ -634,6 +786,10 @@ export default function Practice() {
 
             <QuizRoundReview items={completedReview} />
           </div>
+        ) : !currentQ ? (
+          <div className="rounded-2xl bg-[#131822] border border-[#242c38] p-6 text-center text-sm text-[#aeb8c4]">
+            {topicLoadError ? "Could not load topic questions. Switch back to another quiz mode above." : "Loading topic questions..."}
+          </div>
         ) : (
           /* Active Question Card */
           <div className="rounded-2xl bg-[#131822] border border-[#242c38] p-5 sm:p-6 space-y-5 shadow-xl">
@@ -641,15 +797,21 @@ export default function Practice() {
               <span>
                 Question {safeCurrentIdx + 1} of {questions.length}
               </span>
-              <span
-                className="px-2 py-0.5 rounded border"
-                style={{
-                  color: CATEGORY_META[currentQ.target.category]?.hex,
-                  borderColor: `${CATEGORY_META[currentQ.target.category]?.hex}44`,
-                }}
-              >
-                Target: Period {currentQ.target.period}
-              </span>
+              {currentQ.target ? (
+                <span
+                  className="px-2 py-0.5 rounded border"
+                  style={{
+                    color: CATEGORY_META[currentQ.target.category]?.hex,
+                    borderColor: `${CATEGORY_META[currentQ.target.category]?.hex}44`,
+                  }}
+                >
+                  Target: Period {currentQ.target.period}
+                </span>
+              ) : (
+                <span className="px-2 py-0.5 rounded border border-[#4f9dff]/40 text-[#7bb6ff]">
+                  {currentQ.topicLabel} · {currentQ.difficultyLabel}
+                </span>
+              )}
             </div>
 
             <h2 className="text-lg sm:text-xl font-bold text-white leading-snug">{currentQ.prompt}</h2>
@@ -697,26 +859,43 @@ export default function Practice() {
                   {currentQ.explanation}
                 </p>
                 <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-                  <div className="flex items-center gap-2">
-                    <Link
-                      to={`/element/${currentQ.target.slug}`}
-                      className="text-xs text-[#7bb6ff] hover:underline"
-                    >
-                      Open {currentQ.target.name} article →
-                    </Link>
-                    <button
-                      type="button"
-                      onClick={() => toggleSavedSlug(currentQ.target.slug)}
-                      className="text-xs px-2.5 py-1 rounded bg-[#1c232d] border border-[#2a323d] text-[#aeb8c4] hover:text-white"
-                    >
-                      {savedSlugs.includes(currentQ.target.slug) ? "Saved in Deck ✓" : "+ Save to Deck"}
-                    </button>
-                  </div>
+                  {currentQ.target ? (
+                    <div className="flex items-center gap-2">
+                      <Link
+                        to={`/element/${currentQ.target.slug}`}
+                        className="text-xs text-[#7bb6ff] hover:underline"
+                      >
+                        Open {currentQ.target.name} article →
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={() => toggleSavedSlug(currentQ.target.slug)}
+                        className="text-xs px-2.5 py-1 rounded bg-[#1c232d] border border-[#2a323d] text-[#aeb8c4] hover:text-white"
+                      >
+                        {savedSlugs.includes(currentQ.target.slug) ? "Saved in Deck ✓" : "+ Save to Deck"}
+                      </button>
+                    </div>
+                  ) : (
+                    <div className="flex flex-wrap items-center gap-2 text-xs text-[#7bb6ff]">
+                      {Array.isArray(currentQ.sources) &&
+                        currentQ.sources.map((src) => (
+                          <a
+                            key={src.url}
+                            href={src.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="hover:underline"
+                          >
+                            {src.title}
+                          </a>
+                        ))}
+                    </div>
+                  )}
                   <button
                     ref={nextButtonRef}
                     type="button"
                     onClick={handleNext}
-                    className="px-4 py-2 rounded-lg bg-[#4f9dff] text-[#07121f] font-semibold text-xs sm:text-sm flex items-center gap-1.5 hover:bg-[#7bb6ff]"
+                    className="min-h-[44px] px-4 py-2 rounded-lg bg-[#4f9dff] text-[#07121f] font-semibold text-xs sm:text-sm flex items-center gap-1.5 hover:bg-[#7bb6ff]"
                   >
                     <span>{safeCurrentIdx + 1 < questions.length ? "Next Question" : "Finish & Save Progress"}</span>
                     <ArrowRight className="w-4 h-4" />

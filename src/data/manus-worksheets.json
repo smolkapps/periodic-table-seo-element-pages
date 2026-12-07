@@ -1,0 +1,1779 @@
+{
+  "sources": [
+    {
+      "id": "S1",
+      "title": "IUPAC Periodic Table of the Elements",
+      "url": "https://iupac.org/what-we-do/periodic-table-of-elements/",
+      "supports": "Official names, symbols, atomic numbers and group numbering.",
+      "accessed": "2026-12-06"
+    },
+    {
+      "id": "S2",
+      "title": "OpenStax Chemistry 2e, 2.3 Atomic Structure and Symbolism",
+      "url": "https://openstax.org/books/chemistry-2e/pages/2-3-atomic-structure-and-symbolism",
+      "supports": "Particle accounting, charge, nuclides, isotopes, symbols and weighted means.",
+      "accessed": "2026-12-06"
+    },
+    {
+      "id": "S3",
+      "title": "OpenStax Chemistry 2e, 2.5 The Periodic Table",
+      "url": "https://openstax.org/books/chemistry-2e/pages/2-5-the-periodic-table",
+      "supports": "First-20 coordinates, period and group structure, family labels.",
+      "accessed": "2026-12-06"
+    },
+    {
+      "id": "S4",
+      "title": "OpenStax Chemistry 2e, 6.4 Electronic Structure of Atoms",
+      "url": "https://openstax.org/books/chemistry-2e/pages/6-4-electronic-structure-of-atoms-electron-configurations",
+      "supports": "Ground-state configurations, orbital capacities, Pauli and Hund rules, main-group valence.",
+      "accessed": "2026-12-06"
+    },
+    {
+      "id": "S5",
+      "title": "OpenStax Chemistry 2e, 6.5 Periodic Variations in Element Properties",
+      "url": "https://openstax.org/books/chemistry-2e/pages/6-5-periodic-variations-in-element-properties",
+      "supports": "Covalent radius data in Table 6.2, rounded first ionization energies from Figure 6.33, successive energies from Table 6.3, trend explanations and isoelectronic size ordering.",
+      "accessed": "2026-12-06"
+    }
+  ],
+  "units": [
+    {
+      "number": 1,
+      "code": "U01",
+      "slug": "u01-read-an-element-tile",
+      "title": "Read an element tile",
+      "topic": "Periodic table basics",
+      "topic_slug": "periodic-table-basics",
+      "a4_unit_pdf": "/worksheets/a4/units/U01-students-and-keys.pdf",
+      "letter_unit_pdf": "/worksheets/us-letter/units/U01-students-and-keys.pdf",
+      "sources": [
+        {
+          "id": "S1",
+          "title": "IUPAC Periodic Table of the Elements",
+          "url": "https://iupac.org/what-we-do/periodic-table-of-elements/",
+          "supports": "Official names, symbols, atomic numbers and group numbering.",
+          "accessed": "2026-12-06"
+        },
+        {
+          "id": "S2",
+          "title": "OpenStax Chemistry 2e, 2.3 Atomic Structure and Symbolism",
+          "url": "https://openstax.org/books/chemistry-2e/pages/2-3-atomic-structure-and-symbolism",
+          "supports": "Particle accounting, charge, nuclides, isotopes, symbols and weighted means.",
+          "accessed": "2026-12-06"
+        },
+        {
+          "id": "S3",
+          "title": "OpenStax Chemistry 2e, 2.5 The Periodic Table",
+          "url": "https://openstax.org/books/chemistry-2e/pages/2-5-the-periodic-table",
+          "supports": "First-20 coordinates, period and group structure, family labels.",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "levels": [
+        {
+          "code": "F",
+          "label": "Foundation",
+          "focus": "Separate atomic number from mass information.",
+          "data": "Tile: carbon | C | atomic number 6 | relative atomic mass 12.01. Atomic number counts protons. Relative atomic mass is a sample-weighted value, not a neutron count.",
+          "questions": [
+            "Label the name, symbol and atomic number. How many protons are in every carbon atom?",
+            "A neutral carbon atom has how many electrons? Explain using charge balance.",
+            "A student writes 12.01 neutrons. Explain the error. If a carbon isotope has mass number 12, calculate its neutrons."
+          ],
+          "print_map": {
+            "sheet_id": "U01-F",
+            "student_pdf_page": 1,
+            "key_pdf_page": 1,
+            "per_unit_student_page": 1,
+            "per_unit_key_page": 4,
+            "by_level_page": 1
+          }
+        },
+        {
+          "code": "A",
+          "label": "Apply",
+          "focus": "Interpret two kinds of numbers without rounding blindly.",
+          "data": "Tiles: chlorine Cl, Z=17, relative atomic mass 35.45; calcium Ca, Z=20, relative atomic mass 40.08. For an isotope, mass number A = protons + neutrons.",
+          "questions": [
+            "For neutral Cl and Ca, list proton and electron counts. Which number on each tile did you use?",
+            "For chlorine-37 and calcium-40, calculate neutron counts and show subtraction.",
+            "Can the tile alone prove that a particular chlorine atom has 18 neutrons? Give a claim and a reason."
+          ],
+          "print_map": {
+            "sheet_id": "U01-A",
+            "student_pdf_page": 2,
+            "key_pdf_page": 2,
+            "per_unit_student_page": 2,
+            "per_unit_key_page": 5,
+            "by_level_page": 1
+          }
+        },
+        {
+          "code": "C",
+          "label": "Challenge",
+          "focus": "Audit claims about a periodic-table tile.",
+          "data": "Tiles: potassium K, Z=19, relative atomic mass 39.10; argon Ar, Z=18, relative atomic mass 39.95. Table order is increasing atomic number.",
+          "questions": [
+            "Which tile comes first in atomic-number order? Why does sorting by the displayed masses fail here?",
+            "An unknown ion has 19 protons and 18 electrons. Identify its element and signed charge. Does ion formation change its place in the table?",
+            "Write a two-sentence correction to: Every potassium atom has mass number 39.10 and exactly 20 neutrons."
+          ],
+          "print_map": {
+            "sheet_id": "U01-C",
+            "student_pdf_page": 3,
+            "key_pdf_page": 3,
+            "per_unit_student_page": 3,
+            "per_unit_key_page": 6,
+            "by_level_page": 1
+          }
+        }
+      ],
+      "related_guides": [
+        {
+          "slug": "read-an-element-tile",
+          "title": "How to read an element tile: chlorine’s three different numbers"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "code": "U02",
+      "slug": "u02-build-a-mini-table",
+      "title": "Build a mini table",
+      "topic": "Periodic table basics",
+      "topic_slug": "periodic-table-basics",
+      "a4_unit_pdf": "/worksheets/a4/units/U02-students-and-keys.pdf",
+      "letter_unit_pdf": "/worksheets/us-letter/units/U02-students-and-keys.pdf",
+      "sources": [
+        {
+          "id": "S1",
+          "title": "IUPAC Periodic Table of the Elements",
+          "url": "https://iupac.org/what-we-do/periodic-table-of-elements/",
+          "supports": "Official names, symbols, atomic numbers and group numbering.",
+          "accessed": "2026-12-06"
+        },
+        {
+          "id": "S3",
+          "title": "OpenStax Chemistry 2e, 2.5 The Periodic Table",
+          "url": "https://openstax.org/books/chemistry-2e/pages/2-5-the-periodic-table",
+          "supports": "First-20 coordinates, period and group structure, family labels.",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "levels": [
+        {
+          "code": "F",
+          "label": "Foundation",
+          "focus": "Arrange elements by their defining number.",
+          "data": "Cards: Li 3, Be 4, B 5, C 6, N 7, O 8, F 9, Ne 10. Each number is Z. Period 2 runs left to right in this order.",
+          "questions": [
+            "Write the cards in increasing atomic-number order. Circle the card with 8 protons.",
+            "A card between C and O is missing. Give its symbol and Z. Explain how the sequence helps.",
+            "Would a carbon atom with one extra neutron move to the next card? Explain."
+          ],
+          "print_map": {
+            "sheet_id": "U02-F",
+            "student_pdf_page": 4,
+            "key_pdf_page": 4,
+            "per_unit_student_page": 1,
+            "per_unit_key_page": 4,
+            "by_level_page": 2
+          }
+        },
+        {
+          "code": "A",
+          "label": "Apply",
+          "focus": "Repair a shuffled segment.",
+          "data": "Cards: Al 13, Na 11, Ar 18, Mg 12, S 16, P 15, Cl 17, Si 14. They belong to period 3. Main-group column labels are 1, 2, 13, 14, 15, 16, 17, 18.",
+          "questions": [
+            "Reconstruct period 3. Put each symbol below the matching supplied group label.",
+            "Which two cards border Si in atomic-number order? State all three Z values.",
+            "A classmate inserts K, Z=19, immediately beside Ar in the same period. Explain what is right and what must change."
+          ],
+          "print_map": {
+            "sheet_id": "U02-A",
+            "student_pdf_page": 5,
+            "key_pdf_page": 5,
+            "per_unit_student_page": 2,
+            "per_unit_key_page": 5,
+            "by_level_page": 2
+          }
+        },
+        {
+          "code": "C",
+          "label": "Challenge",
+          "focus": "Reconstruct a table from constraints.",
+          "data": "Candidate cards: Li 3 (G1 P2), Na 11 (G1 P3), K 19 (G1 P4), F 9 (G17 P2), Cl 17 (G17 P3), Ne 10 (G18 P2), Ar 18 (G18 P3). G means group; P means period.",
+          "questions": [
+            "Draw a grid with groups 1, 17, 18 and periods 2, 3, 4. Place every supplied card. Mark unfilled cells as not supplied, not nonexistent.",
+            "Which candidates share Na’s group? Which share Cl’s period? Explain the different directions.",
+            "Do these seven cards prove that period 4 contains only K? Explain what evidence is missing."
+          ],
+          "print_map": {
+            "sheet_id": "U02-C",
+            "student_pdf_page": 6,
+            "key_pdf_page": 6,
+            "per_unit_student_page": 3,
+            "per_unit_key_page": 6,
+            "by_level_page": 2
+          }
+        }
+      ],
+      "related_guides": []
+    },
+    {
+      "number": 3,
+      "code": "U03",
+      "slug": "u03-coordinates-and-families",
+      "title": "Coordinates and families",
+      "topic": "Groups and periods",
+      "topic_slug": "groups-and-periods",
+      "a4_unit_pdf": "/worksheets/a4/units/U03-students-and-keys.pdf",
+      "letter_unit_pdf": "/worksheets/us-letter/units/U03-students-and-keys.pdf",
+      "sources": [
+        {
+          "id": "S1",
+          "title": "IUPAC Periodic Table of the Elements",
+          "url": "https://iupac.org/what-we-do/periodic-table-of-elements/",
+          "supports": "Official names, symbols, atomic numbers and group numbering.",
+          "accessed": "2026-12-06"
+        },
+        {
+          "id": "S3",
+          "title": "OpenStax Chemistry 2e, 2.5 The Periodic Table",
+          "url": "https://openstax.org/books/chemistry-2e/pages/2-5-the-periodic-table",
+          "supports": "First-20 coordinates, period and group structure, family labels.",
+          "accessed": "2026-12-06"
+        },
+        {
+          "id": "S4",
+          "title": "OpenStax Chemistry 2e, 6.4 Electronic Structure of Atoms",
+          "url": "https://openstax.org/books/chemistry-2e/pages/6-4-electronic-structure-of-atoms-electron-configurations",
+          "supports": "Ground-state configurations, orbital capacities, Pauli and Hund rules, main-group valence.",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "levels": [
+        {
+          "code": "F",
+          "label": "Foundation",
+          "focus": "Read group and period coordinates.",
+          "data": "Coordinates: Li G1 P2; Na G1 P3; Mg G2 P3; F G17 P2; Cl G17 P3; Ne G18 P2. A group is a column. A period is a row.",
+          "questions": [
+            "Choose the pair in group 17. State each period.",
+            "List all supplied period-3 elements. Are they all in one group?",
+            "Which supplied element is directly below Li? Describe what stays the same and what changes."
+          ],
+          "print_map": {
+            "sheet_id": "U03-F",
+            "student_pdf_page": 7,
+            "key_pdf_page": 7,
+            "per_unit_student_page": 1,
+            "per_unit_key_page": 4,
+            "by_level_page": 3
+          }
+        },
+        {
+          "code": "A",
+          "label": "Apply",
+          "focus": "Connect position to a main-group pattern.",
+          "data": "Neutral atoms: Li G1 P2 shells 2,1; Na G1 P3 shells 2,8,1; F G17 P2 shells 2,7; Cl G17 P3 shells 2,8,7. Commas separate occupied shells.",
+          "questions": [
+            "Compare Li with Na. Give one similarity in the outer shell and one difference in occupied shells.",
+            "Use the two group-17 examples to explain why a family can have similar chemical behavior.",
+            "A new card has shells 2,8,8,1. Predict its group and period within this first-20 model and justify both."
+          ],
+          "print_map": {
+            "sheet_id": "U03-A",
+            "student_pdf_page": 8,
+            "key_pdf_page": 8,
+            "per_unit_student_page": 2,
+            "per_unit_key_page": 5,
+            "by_level_page": 3
+          }
+        },
+        {
+          "code": "C",
+          "label": "Challenge",
+          "focus": "Distinguish a useful pattern from an overgeneralization.",
+          "data": "Facts: He G18 P1, 1s^2; Ne G18 P2, 1s^2 2s^2 2p^6; Ar G18 P3, [Ne] 3s^2 3p^6. The first shell holds 2 electrons; s and p subshell capacities are 2 and 6.",
+          "questions": [
+            "Count valence electrons in He, Ne and Ar. Why can all three be in the same group?",
+            "Correct: Every group-18 atom has eight outer-shell electrons. Give the specific exception and reason.",
+            "Would matching period alone predict matching valence patterns? Compare Ne with F, which is also in period 2 and has configuration 1s^2 2s^2 2p^5."
+          ],
+          "print_map": {
+            "sheet_id": "U03-C",
+            "student_pdf_page": 9,
+            "key_pdf_page": 9,
+            "per_unit_student_page": 3,
+            "per_unit_key_page": 6,
+            "by_level_page": 3
+          }
+        }
+      ],
+      "related_guides": [
+        {
+          "slug": "compare-two-elements",
+          "title": "Carbon versus silicon: compare the right things"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "code": "U04",
+      "slug": "u04-family-evidence-cards",
+      "title": "Family evidence cards",
+      "topic": "Groups and periods",
+      "topic_slug": "groups-and-periods",
+      "a4_unit_pdf": "/worksheets/a4/units/U04-students-and-keys.pdf",
+      "letter_unit_pdf": "/worksheets/us-letter/units/U04-students-and-keys.pdf",
+      "sources": [
+        {
+          "id": "S1",
+          "title": "IUPAC Periodic Table of the Elements",
+          "url": "https://iupac.org/what-we-do/periodic-table-of-elements/",
+          "supports": "Official names, symbols, atomic numbers and group numbering.",
+          "accessed": "2026-12-06"
+        },
+        {
+          "id": "S3",
+          "title": "OpenStax Chemistry 2e, 2.5 The Periodic Table",
+          "url": "https://openstax.org/books/chemistry-2e/pages/2-5-the-periodic-table",
+          "supports": "First-20 coordinates, period and group structure, family labels.",
+          "accessed": "2026-12-06"
+        },
+        {
+          "id": "S4",
+          "title": "OpenStax Chemistry 2e, 6.4 Electronic Structure of Atoms",
+          "url": "https://openstax.org/books/chemistry-2e/pages/6-4-electronic-structure-of-atoms-electron-configurations",
+          "supports": "Ground-state configurations, orbital capacities, Pauli and Hund rules, main-group valence.",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "levels": [
+        {
+          "code": "F",
+          "label": "Foundation",
+          "focus": "Sort by a stated family rule.",
+          "data": "Cards: Li G1; Na G1; K G1; Mg G2; Ca G2; F G17; Cl G17; Ne G18. Group-1 metals are alkali metals; group 2 is alkaline earth metals; group 17 is halogens.",
+          "questions": [
+            "Sort the cards into alkali metals, alkaline earth metals, halogens and the remaining card.",
+            "A label reads alkaline earth metal, period 4. Choose Mg (P3) or Ca (P4) and explain.",
+            "Is F a good match for a group-1 family card? Explain with a coordinate, not appearance."
+          ],
+          "print_map": {
+            "sheet_id": "U04-F",
+            "student_pdf_page": 10,
+            "key_pdf_page": 10,
+            "per_unit_student_page": 1,
+            "per_unit_key_page": 4,
+            "by_level_page": 4
+          }
+        },
+        {
+          "code": "A",
+          "label": "Apply",
+          "focus": "Infer a missing coordinate from related cards.",
+          "data": "Rows: Li G1 P2, Be G2 P2, F G17 P2; Na G1 P3, Mg G2 P3, Cl G17 P3; K G1 P4, Ca G2 P4. Similar main-group outer-electron patterns repeat down a group.",
+          "questions": [
+            "Find two vertical pairs and two horizontal pairs. State the shared coordinate for each.",
+            "Which is a stronger family match for Mg: Be or Na? Use both the coordinate and outer-electron pattern.",
+            "A card has G2 and four occupied shells. Identify the supplied element. Explain both clues."
+          ],
+          "print_map": {
+            "sheet_id": "U04-A",
+            "student_pdf_page": 11,
+            "key_pdf_page": 11,
+            "per_unit_student_page": 2,
+            "per_unit_key_page": 5,
+            "by_level_page": 4
+          }
+        },
+        {
+          "code": "C",
+          "label": "Challenge",
+          "focus": "Evaluate family labels with exceptions in view.",
+          "data": "Cards: H G1 P1, 1s^1; Li G1 P2, [He] 2s^1; Na G1 P3, [Ne] 3s^1; He G18 P1, 1s^2. Hydrogen is a nonmetal; Li and Na are metals.",
+          "questions": [
+            "Give one electron-structure similarity among H, Li and Na, then one reason not to call all three alkali metals.",
+            "A student sorts H with He because both are P1. Does that make them one family? Explain using groups and configurations.",
+            "Write a family-sorting rule that handles these four cards without hiding the hydrogen exception."
+          ],
+          "print_map": {
+            "sheet_id": "U04-C",
+            "student_pdf_page": 12,
+            "key_pdf_page": 12,
+            "per_unit_student_page": 3,
+            "per_unit_key_page": 6,
+            "by_level_page": 4
+          }
+        }
+      ],
+      "related_guides": [
+        {
+          "slug": "family-resemblance",
+          "title": "Family resemblance on paper: three element families and one awkward guest"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "code": "U05",
+      "slug": "u05-fill-the-electron-address",
+      "title": "Fill the electron address",
+      "topic": "Electron configurations",
+      "topic_slug": "electron-configurations",
+      "a4_unit_pdf": "/worksheets/a4/units/U05-students-and-keys.pdf",
+      "letter_unit_pdf": "/worksheets/us-letter/units/U05-students-and-keys.pdf",
+      "sources": [
+        {
+          "id": "S4",
+          "title": "OpenStax Chemistry 2e, 6.4 Electronic Structure of Atoms",
+          "url": "https://openstax.org/books/chemistry-2e/pages/6-4-electronic-structure-of-atoms-electron-configurations",
+          "supports": "Ground-state configurations, orbital capacities, Pauli and Hund rules, main-group valence.",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "levels": [
+        {
+          "code": "F",
+          "label": "Foundation",
+          "focus": "Build configurations for small neutral atoms.",
+          "data": "Use ground states. Fill in order 1s, 2s, 2p. Capacities: s=2, p=6. A caret gives electron count, so 1s^2 means two electrons in 1s. Z: Li 3, C 6, Ne 10.",
+          "questions": [
+            "Write full configurations for Li, C and Ne. Check each total against Z.",
+            "Which supplied atoms occupy a p subshell? Which has a full second shell?",
+            "Repair 1s^3 for lithium. State the capacity rule it breaks."
+          ],
+          "print_map": {
+            "sheet_id": "U05-F",
+            "student_pdf_page": 13,
+            "key_pdf_page": 13,
+            "per_unit_student_page": 1,
+            "per_unit_key_page": 4,
+            "by_level_page": 5
+          }
+        },
+        {
+          "code": "A",
+          "label": "Apply",
+          "focus": "Move between full and core notation.",
+          "data": "Order through Z=20: 1s, 2s, 2p, 3s, 3p, 4s. Capacities: s=2, p=6. [Ne] represents 10 electrons; [Ar] represents 18. Z: Mg 12, P 15, Ca 20.",
+          "questions": [
+            "Write core notation for Mg, P and Ca. Show electron totals.",
+            "Expand P into full notation. Identify its highest occupied principal shell.",
+            "A student writes Ca as [Ar] 3d^2. Correct the ground-state address and explain why total count alone is insufficient."
+          ],
+          "print_map": {
+            "sheet_id": "U05-A",
+            "student_pdf_page": 14,
+            "key_pdf_page": 14,
+            "per_unit_student_page": 2,
+            "per_unit_key_page": 5,
+            "by_level_page": 5
+          }
+        },
+        {
+          "code": "C",
+          "label": "Challenge",
+          "focus": "Audit configurations for count and permitted subshells.",
+          "data": "Ground-state sequence through Ca: 1s, 2s, 2p, 3s, 3p, 4s. No 1p subshell exists. s capacity=2; p capacity=6. Targets: O Z8, Na Z11, K Z19.",
+          "questions": [
+            "Audit O: 1s^2 2s^2 2p^5. Give its count and the corrected configuration.",
+            "Audit Na: 1s^2 2s^2 2p^6 3s^1 and K: [Ar] 3d^1. Which is a correct ground state? Repair the other.",
+            "Explain why 1s^2 1p^6 is not a valid way to represent oxygen even though its exponents sum to 8."
+          ],
+          "print_map": {
+            "sheet_id": "U05-C",
+            "student_pdf_page": 15,
+            "key_pdf_page": 15,
+            "per_unit_student_page": 3,
+            "per_unit_key_page": 6,
+            "by_level_page": 5
+          }
+        }
+      ],
+      "related_guides": [
+        {
+          "slug": "electron-shorthand",
+          "title": "How to read electron configuration shorthand, from neon to argon"
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "code": "U06",
+      "slug": "u06-orbitals-not-just-totals",
+      "title": "Orbitals, not just totals",
+      "topic": "Electron configurations",
+      "topic_slug": "electron-configurations",
+      "a4_unit_pdf": "/worksheets/a4/units/U06-students-and-keys.pdf",
+      "letter_unit_pdf": "/worksheets/us-letter/units/U06-students-and-keys.pdf",
+      "sources": [
+        {
+          "id": "S4",
+          "title": "OpenStax Chemistry 2e, 6.4 Electronic Structure of Atoms",
+          "url": "https://openstax.org/books/chemistry-2e/pages/6-4-electronic-structure-of-atoms-electron-configurations",
+          "supports": "Ground-state configurations, orbital capacities, Pauli and Hund rules, main-group valence.",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "levels": [
+        {
+          "code": "F",
+          "label": "Foundation",
+          "focus": "Distinguish shells, subshells and electrons.",
+          "data": "Carbon: 1s^2 2s^2 2p^2. The leading number labels a principal shell. A p subshell has 3 orbitals, each holding at most 2 electrons. An s subshell has 1 orbital.",
+          "questions": [
+            "How many electrons are in shell 1? In shell 2? Show which terms you combined.",
+            "How many orbitals are available in 2p? What is its maximum electron capacity?",
+            "Does 2p^2 mean two p orbitals or two electrons? Explain both parts of the notation."
+          ],
+          "print_map": {
+            "sheet_id": "U06-F",
+            "student_pdf_page": 16,
+            "key_pdf_page": 16,
+            "per_unit_student_page": 1,
+            "per_unit_key_page": 4,
+            "by_level_page": 6
+          }
+        },
+        {
+          "code": "A",
+          "label": "Apply",
+          "focus": "Use Hund’s rule in orbital boxes.",
+          "data": "For equal-energy p orbitals, put one electron in each with parallel spins before pairing. Each orbital holds at most two electrons with opposite spins. N: [He] 2s^2 2p^3; O: [He] 2s^2 2p^4.",
+          "questions": [
+            "Draw three 2p boxes for N and fill them with arrows. Count unpaired electrons.",
+            "Draw the 2p boxes for O. Count paired and unpaired 2p electrons.",
+            "A drawing for N puts a pair in one box, a single electron in the next and leaves the third empty. Why is the count right but the ground-state arrangement wrong?"
+          ],
+          "print_map": {
+            "sheet_id": "U06-A",
+            "student_pdf_page": 17,
+            "key_pdf_page": 17,
+            "per_unit_student_page": 2,
+            "per_unit_key_page": 5,
+            "by_level_page": 6
+          }
+        },
+        {
+          "code": "C",
+          "label": "Challenge",
+          "focus": "Distinguish two orbital rules with diagnostic examples.",
+          "data": "Pauli rule: at most two electrons per orbital, with opposite spins. Hund rule: maximize parallel unpaired spins in equal-energy orbitals before pairing. Consider only the three 2p orbitals.",
+          "questions": [
+            "For 2p^4, sketch a valid lowest-energy box arrangement. State how many p orbitals are occupied and how many electrons are unpaired.",
+            "Diagram A: [up up] [up] [ ]. Diagram B: [up down] [up] [ ]. Both count three electrons. Diagnose each for a p^3 ground state.",
+            "Can a p^6 subshell have an unpaired electron while obeying Pauli? Explain using orbitals and capacity."
+          ],
+          "print_map": {
+            "sheet_id": "U06-C",
+            "student_pdf_page": 18,
+            "key_pdf_page": 18,
+            "per_unit_student_page": 3,
+            "per_unit_key_page": 6,
+            "by_level_page": 6
+          }
+        }
+      ],
+      "related_guides": [
+        {
+          "slug": "model-an-orbital",
+          "title": "What an orbital drawing can and cannot tell you"
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "code": "U07",
+      "slug": "u07-outer-shell-detectives",
+      "title": "Outer-shell detectives",
+      "topic": "Valence electrons",
+      "topic_slug": "valence-electrons",
+      "a4_unit_pdf": "/worksheets/a4/units/U07-students-and-keys.pdf",
+      "letter_unit_pdf": "/worksheets/us-letter/units/U07-students-and-keys.pdf",
+      "sources": [
+        {
+          "id": "S4",
+          "title": "OpenStax Chemistry 2e, 6.4 Electronic Structure of Atoms",
+          "url": "https://openstax.org/books/chemistry-2e/pages/6-4-electronic-structure-of-atoms-electron-configurations",
+          "supports": "Ground-state configurations, orbital capacities, Pauli and Hund rules, main-group valence.",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "levels": [
+        {
+          "code": "F",
+          "label": "Foundation",
+          "focus": "Find valence electrons in a shell list.",
+          "data": "Neutral first-20 main-group atoms: Li 2,1; O 2,6; Na 2,8,1; Cl 2,8,7. Here valence electrons are in the outermost occupied shell.",
+          "questions": [
+            "Give the valence-electron count for each atom.",
+            "Which two have equal valence counts but different total electrons? Give both totals.",
+            "A student calls all 11 Na electrons valence electrons. Correct the statement using core and outer electrons."
+          ],
+          "print_map": {
+            "sheet_id": "U07-F",
+            "student_pdf_page": 19,
+            "key_pdf_page": 19,
+            "per_unit_student_page": 1,
+            "per_unit_key_page": 4,
+            "by_level_page": 7
+          }
+        },
+        {
+          "code": "A",
+          "label": "Apply",
+          "focus": "Read outer-shell counts from configurations.",
+          "data": "Mg [Ne] 3s^2; Si [Ne] 3s^2 3p^2; S [Ne] 3s^2 3p^4; Ar [Ne] 3s^2 3p^6. [Ne] is a 10-electron core.",
+          "questions": [
+            "For each atom, report valence electrons and total electrons.",
+            "Which share a highest occupied shell? Does that mean their valence counts match?",
+            "For these main-group atoms, match valence counts to groups 2, 14, 16 and 18. Explain the 10-offset for groups 13 to 18."
+          ],
+          "print_map": {
+            "sheet_id": "U07-A",
+            "student_pdf_page": 20,
+            "key_pdf_page": 20,
+            "per_unit_student_page": 2,
+            "per_unit_key_page": 5,
+            "by_level_page": 7
+          }
+        },
+        {
+          "code": "C",
+          "label": "Challenge",
+          "focus": "Define the scope of a valence rule.",
+          "data": "He 1s^2; Be [He] 2s^2; Ca [Ar] 4s^2; Ne [He] 2s^2 2p^6. Use the highest occupied shell definition for these main-group atoms only.",
+          "questions": [
+            "Identify every supplied atom with two valence electrons. Are they all in one group?",
+            "Compare He with Ne. What feature is shared even though their valence counts differ?",
+            "Write a qualified version of: Valence electrons always equal the group number. Include an example that disproves the original."
+          ],
+          "print_map": {
+            "sheet_id": "U07-C",
+            "student_pdf_page": 21,
+            "key_pdf_page": 21,
+            "per_unit_student_page": 3,
+            "per_unit_key_page": 6,
+            "by_level_page": 7
+          }
+        }
+      ],
+      "related_guides": []
+    },
+    {
+      "number": 8,
+      "code": "U08",
+      "slug": "u08-lewis-dots-and-electron-budgets",
+      "title": "Lewis dots and electron budgets",
+      "topic": "Valence electrons",
+      "topic_slug": "valence-electrons",
+      "a4_unit_pdf": "/worksheets/a4/units/U08-students-and-keys.pdf",
+      "letter_unit_pdf": "/worksheets/us-letter/units/U08-students-and-keys.pdf",
+      "sources": [
+        {
+          "id": "S4",
+          "title": "OpenStax Chemistry 2e, 6.4 Electronic Structure of Atoms",
+          "url": "https://openstax.org/books/chemistry-2e/pages/6-4-electronic-structure-of-atoms-electron-configurations",
+          "supports": "Ground-state configurations, orbital capacities, Pauli and Hund rules, main-group valence.",
+          "accessed": "2026-12-06"
+        },
+        {
+          "id": "S2",
+          "title": "OpenStax Chemistry 2e, 2.3 Atomic Structure and Symbolism",
+          "url": "https://openstax.org/books/chemistry-2e/pages/2-3-atomic-structure-and-symbolism",
+          "supports": "Particle accounting, charge, nuclides, isotopes, symbols and weighted means.",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "levels": [
+        {
+          "code": "F",
+          "label": "Foundation",
+          "focus": "Represent a main-group atom with Lewis dots.",
+          "data": "Symbols and valence counts: H 1; C 4; O 6; Ne 8. Draw one dot on each of four sides before pairing. A Lewis symbol shows valence electrons only.",
+          "questions": [
+            "Draw Lewis symbols for H and C. Count the dots on each.",
+            "Draw Lewis symbols for O and Ne. How many paired sides does each have?",
+            "Should carbon have six dots because Z=6? Explain what the other two electrons represent."
+          ],
+          "print_map": {
+            "sheet_id": "U08-F",
+            "student_pdf_page": 22,
+            "key_pdf_page": 22,
+            "per_unit_student_page": 1,
+            "per_unit_key_page": 4,
+            "by_level_page": 8
+          }
+        },
+        {
+          "code": "A",
+          "label": "Apply",
+          "focus": "Track valence electrons when main-group ions form.",
+          "data": "Neutral Na: 2,8,1; Mg: 2,8,2; O: 2,6; Cl: 2,8,7. For this exercise, seek the nearby filled-shell ion by loss or gain, without changing protons.",
+          "questions": [
+            "Predict loss or gain and the common simple ion for Na and Mg. Give final electron totals.",
+            "Predict loss or gain and the common simple ion for O and Cl. Give final electron totals.",
+            "Why is Cl- negative even though it has a filled outer shell? Use counts, not the word stable alone."
+          ],
+          "print_map": {
+            "sheet_id": "U08-A",
+            "student_pdf_page": 23,
+            "key_pdf_page": 23,
+            "per_unit_student_page": 2,
+            "per_unit_key_page": 5,
+            "by_level_page": 8
+          }
+        },
+        {
+          "code": "C",
+          "label": "Challenge",
+          "focus": "Keep a total electron budget across a formula unit.",
+          "data": "Z: Mg 12, O 8, Na 11, Cl 17. Simple ions: Mg2+, O2-, Na+, Cl-. This is paper bookkeeping, not an experiment. Count all electrons, not only Lewis dots.",
+          "questions": [
+            "Compare total electrons in a neutral Mg atom plus a neutral O atom with the total in Mg2+ plus O2-. Show both sums.",
+            "Do the same for Na and Cl, then their ions. How many electrons move from one atom to the other in this model?",
+            "A student removes two dots from Mg but adds only one to O while claiming a neutral pair of ions. Diagnose both the electron-budget and charge errors."
+          ],
+          "print_map": {
+            "sheet_id": "U08-C",
+            "student_pdf_page": 24,
+            "key_pdf_page": 24,
+            "per_unit_student_page": 3,
+            "per_unit_key_page": 6,
+            "by_level_page": 8
+          }
+        }
+      ],
+      "related_guides": []
+    },
+    {
+      "number": 9,
+      "code": "U09",
+      "slug": "u09-size-patterns-with-evidence",
+      "title": "Size patterns with evidence",
+      "topic": "Periodic trends",
+      "topic_slug": "periodic-trends",
+      "a4_unit_pdf": "/worksheets/a4/units/U09-students-and-keys.pdf",
+      "letter_unit_pdf": "/worksheets/us-letter/units/U09-students-and-keys.pdf",
+      "sources": [
+        {
+          "id": "S5",
+          "title": "OpenStax Chemistry 2e, 6.5 Periodic Variations in Element Properties",
+          "url": "https://openstax.org/books/chemistry-2e/pages/6-5-periodic-variations-in-element-properties",
+          "supports": "Covalent radius data in Table 6.2, rounded first ionization energies from Figure 6.33, successive energies from Table 6.3, trend explanations and isoelectronic size ordering.",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "levels": [
+        {
+          "code": "F",
+          "label": "Foundation",
+          "focus": "Read a radius dataset before stating a trend.",
+          "data": "Covalent radii from source S5, in pm: F 64, Cl 99, Br 114, I 133. These are same-definition radii down group 17. pm is picometer.",
+          "questions": [
+            "Put the four atoms in increasing radius order. Identify the largest and smallest.",
+            "Calculate the increase from F to Cl and from Br to I, including units.",
+            "State the trend down this group and explain using occupied shells. Does it mean equal increases each step?"
+          ],
+          "print_map": {
+            "sheet_id": "U09-F",
+            "student_pdf_page": 25,
+            "key_pdf_page": 25,
+            "per_unit_student_page": 1,
+            "per_unit_key_page": 4,
+            "by_level_page": 9
+          }
+        },
+        {
+          "code": "A",
+          "label": "Apply",
+          "focus": "Use a defined radius and explain the mechanism.",
+          "data": "Covalent radii, pm: F 64; Cl 99; Br 114; I 133. Covalent radius is half the distance between identical bonded nuclei. Down this group the occupied principal-shell level increases.",
+          "questions": [
+            "Calculate the distance between nuclei in Cl2 and I2 using the supplied definition.",
+            "A student predicts that I is smaller than F because its nucleus has more protons. Explain why this is incomplete down a group.",
+            "Calculate I radius divided by F radius to two decimal places. Use the result in a comparative sentence."
+          ],
+          "print_map": {
+            "sheet_id": "U09-A",
+            "student_pdf_page": 26,
+            "key_pdf_page": 26,
+            "per_unit_student_page": 2,
+            "per_unit_key_page": 5,
+            "by_level_page": 9
+          }
+        },
+        {
+          "code": "C",
+          "label": "Challenge",
+          "focus": "Separate a trend prediction from a measurement.",
+          "data": "Same-definition covalent radii, pm: F 64, Cl 99, Br 114, I 133. An unknown same-group atom X below I has no measured radius supplied. Across a period, radius generally decreases as effective nuclear charge rises.",
+          "questions": [
+            "Would you predict X larger or smaller than I? Can these data justify an exact value of 152 pm?",
+            "A graph uses equally spaced element labels and a vertical radius axis. Give the four plot coordinates and a suitable labeled vertical scale.",
+            "Explain why a down-group size trend and an across-period size trend need not point in the same direction."
+          ],
+          "print_map": {
+            "sheet_id": "U09-C",
+            "student_pdf_page": 27,
+            "key_pdf_page": 27,
+            "per_unit_student_page": 3,
+            "per_unit_key_page": 6,
+            "by_level_page": 9
+          }
+        }
+      ],
+      "related_guides": []
+    },
+    {
+      "number": 10,
+      "code": "U10",
+      "slug": "u10-ionization-energy-is-not-a-slogan",
+      "title": "Ionization energy is not a slogan",
+      "topic": "Periodic trends",
+      "topic_slug": "periodic-trends",
+      "a4_unit_pdf": "/worksheets/a4/units/U10-students-and-keys.pdf",
+      "letter_unit_pdf": "/worksheets/us-letter/units/U10-students-and-keys.pdf",
+      "sources": [
+        {
+          "id": "S5",
+          "title": "OpenStax Chemistry 2e, 6.5 Periodic Variations in Element Properties",
+          "url": "https://openstax.org/books/chemistry-2e/pages/6-5-periodic-variations-in-element-properties",
+          "supports": "Covalent radius data in Table 6.2, rounded first ionization energies from Figure 6.33, successive energies from Table 6.3, trend explanations and isoelectronic size ordering.",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "levels": [
+        {
+          "code": "F",
+          "label": "Foundation",
+          "focus": "Read energy data with units.",
+          "data": "Rounded first ionization energies, kJ/mol: Li 520; Na 490; K 420. First ionization removes one electron from a neutral gaseous ground-state atom.",
+          "questions": [
+            "Rank the three atoms from easiest to hardest to remove the first electron.",
+            "Calculate the difference between Li and K. State which requires more energy.",
+            "State the pattern down group 1 represented here. Explain using distance and shielding."
+          ],
+          "print_map": {
+            "sheet_id": "U10-F",
+            "student_pdf_page": 28,
+            "key_pdf_page": 28,
+            "per_unit_student_page": 1,
+            "per_unit_key_page": 4,
+            "by_level_page": 10
+          }
+        },
+        {
+          "code": "A",
+          "label": "Apply",
+          "focus": "Recognize exceptions in real rounded data.",
+          "data": "Rounded first ionization energies, kJ/mol: Be 900, B 800, C 1090, N 1400, O 1310. These are consecutive period-2 elements.",
+          "questions": [
+            "Identify both steps where first ionization energy decreases instead of increasing. Give the numerical drops.",
+            "Which is easiest and which is hardest to ionize in this set? Explain how you chose.",
+            "Rewrite: Ionization energy always increases from left to right. Make the rule consistent with these data."
+          ],
+          "print_map": {
+            "sheet_id": "U10-A",
+            "student_pdf_page": 29,
+            "key_pdf_page": 29,
+            "per_unit_student_page": 2,
+            "per_unit_key_page": 5,
+            "by_level_page": 10
+          }
+        },
+        {
+          "code": "C",
+          "label": "Challenge",
+          "focus": "Use successive energies to infer valence structure.",
+          "data": "Successive ionization energies from S5, rounded here, kJ/mol: K: 419, 3052, 4420; Ca: 590, 1145, 4912. Each successive step removes an electron from the already charged gaseous species.",
+          "questions": [
+            "Locate the largest jump shown for each element. Infer how many valence electrons are removed before a core electron.",
+            "Calculate IE2/IE1 for K and IE3/IE2 for Ca to one decimal place.",
+            "Why does this support K+ and Ca2+ as common simple ions without proving that atoms can never lose more electrons?"
+          ],
+          "print_map": {
+            "sheet_id": "U10-C",
+            "student_pdf_page": 30,
+            "key_pdf_page": 30,
+            "per_unit_student_page": 3,
+            "per_unit_key_page": 6,
+            "by_level_page": 10
+          }
+        }
+      ],
+      "related_guides": [
+        {
+          "slug": "trends-with-evidence",
+          "title": "Periodic trends from evidence: when the arrow needs an argument"
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "code": "U11",
+      "slug": "u11-count-the-charge",
+      "title": "Count the charge",
+      "topic": "Ions",
+      "topic_slug": "ions",
+      "a4_unit_pdf": "/worksheets/a4/units/U11-students-and-keys.pdf",
+      "letter_unit_pdf": "/worksheets/us-letter/units/U11-students-and-keys.pdf",
+      "sources": [
+        {
+          "id": "S2",
+          "title": "OpenStax Chemistry 2e, 2.3 Atomic Structure and Symbolism",
+          "url": "https://openstax.org/books/chemistry-2e/pages/2-3-atomic-structure-and-symbolism",
+          "supports": "Particle accounting, charge, nuclides, isotopes, symbols and weighted means.",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "levels": [
+        {
+          "code": "F",
+          "label": "Foundation",
+          "focus": "Compute charge from particle counts.",
+          "data": "Signed charge in elementary-charge units = protons - electrons. Cards: A 11p 10e; B 9p 10e; C 12p 12e. Positive ions are cations; negative ions are anions.",
+          "questions": [
+            "Calculate the signed charge of A, B and C. Show the subtraction.",
+            "Classify each as cation, anion or neutral.",
+            "Did A gain or lose electrons relative to its neutral atom? How many?"
+          ],
+          "print_map": {
+            "sheet_id": "U11-F",
+            "student_pdf_page": 31,
+            "key_pdf_page": 31,
+            "per_unit_student_page": 1,
+            "per_unit_key_page": 4,
+            "by_level_page": 11
+          }
+        },
+        {
+          "code": "A",
+          "label": "Apply",
+          "focus": "Translate between ion notation and counts.",
+          "data": "Z values: Al 13, O 8, Ca 20, Cl 17. Ion notation 3+ means charge +3, not three protons. Electron count = Z - signed charge.",
+          "questions": [
+            "Find electrons in Al3+, O2-, Ca2+ and Cl-. Show at least one negative-charge calculation.",
+            "Identify two pairs with equal electron totals. Do equal totals make them the same element?",
+            "A student changes Al to another element after removing three electrons. Explain the mistake."
+          ],
+          "print_map": {
+            "sheet_id": "U11-A",
+            "student_pdf_page": 32,
+            "key_pdf_page": 32,
+            "per_unit_student_page": 2,
+            "per_unit_key_page": 5,
+            "by_level_page": 11
+          }
+        },
+        {
+          "code": "C",
+          "label": "Challenge",
+          "focus": "Solve inverse ion-count problems.",
+          "data": "Atomic numbers: N 7, O 8, F 9, Na 11, Mg 12, Al 13. All six selected ions in the questions have 10 electrons. Charge = Z - 10.",
+          "questions": [
+            "Determine the charge and notation for the N, O and F ions with 10 electrons.",
+            "Determine the charge and notation for the Na, Mg and Al ions with 10 electrons.",
+            "A mystery member of this set has charge 2+ and 10 electrons. Prove its identity from arithmetic rather than from a family shortcut."
+          ],
+          "print_map": {
+            "sheet_id": "U11-C",
+            "student_pdf_page": 33,
+            "key_pdf_page": 33,
+            "per_unit_student_page": 3,
+            "per_unit_key_page": 6,
+            "by_level_page": 11
+          }
+        }
+      ],
+      "related_guides": [
+        {
+          "slug": "ions-without-guessing",
+          "title": "Ions without guessing: charge bookkeeping and the isotope distinction"
+        }
+      ]
+    },
+    {
+      "number": 12,
+      "code": "U12",
+      "slug": "u12-equal-electrons-different-ions",
+      "title": "Equal electrons, different ions",
+      "topic": "Ions",
+      "topic_slug": "ions",
+      "a4_unit_pdf": "/worksheets/a4/units/U12-students-and-keys.pdf",
+      "letter_unit_pdf": "/worksheets/us-letter/units/U12-students-and-keys.pdf",
+      "sources": [
+        {
+          "id": "S2",
+          "title": "OpenStax Chemistry 2e, 2.3 Atomic Structure and Symbolism",
+          "url": "https://openstax.org/books/chemistry-2e/pages/2-3-atomic-structure-and-symbolism",
+          "supports": "Particle accounting, charge, nuclides, isotopes, symbols and weighted means.",
+          "accessed": "2026-12-06"
+        },
+        {
+          "id": "S5",
+          "title": "OpenStax Chemistry 2e, 6.5 Periodic Variations in Element Properties",
+          "url": "https://openstax.org/books/chemistry-2e/pages/6-5-periodic-variations-in-element-properties",
+          "supports": "Covalent radius data in Table 6.2, rounded first ionization energies from Figure 6.33, successive energies from Table 6.3, trend explanations and isoelectronic size ordering.",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "levels": [
+        {
+          "code": "F",
+          "label": "Foundation",
+          "focus": "Compare a neutral atom with its ion.",
+          "data": "Na has Z11; Cl has Z17. Cards: neutral Na, Na+, neutral Cl, Cl-. Forming these ions changes electrons, not nuclei.",
+          "questions": [
+            "Give protons and electrons for all four cards.",
+            "For each element, name which card has more electrons. Did either gain protons?",
+            "Explain why plus in Na+ does not mean one electron was added."
+          ],
+          "print_map": {
+            "sheet_id": "U12-F",
+            "student_pdf_page": 34,
+            "key_pdf_page": 34,
+            "per_unit_student_page": 1,
+            "per_unit_key_page": 4,
+            "by_level_page": 12
+          }
+        },
+        {
+          "code": "A",
+          "label": "Apply",
+          "focus": "Build an isoelectronic set.",
+          "data": "Atomic numbers: O 8, F 9, Ne 10, Na 11, Mg 12. Species: O2-, F-, Ne, Na+, Mg2+. Isoelectronic means the same electron configuration, not the same nucleus.",
+          "questions": [
+            "Calculate the electron count of every supplied species.",
+            "Write their shared ground-state configuration.",
+            "Which is neutral, and which has the largest proton count? Explain why those are different questions."
+          ],
+          "print_map": {
+            "sheet_id": "U12-A",
+            "student_pdf_page": 35,
+            "key_pdf_page": 35,
+            "per_unit_student_page": 2,
+            "per_unit_key_page": 5,
+            "by_level_page": 12
+          }
+        },
+        {
+          "code": "C",
+          "label": "Challenge",
+          "focus": "Explain size order within an isoelectronic series.",
+          "data": "Species and Z: O2- 8, F- 9, Na+ 11, Mg2+ 12. Each has 10 electrons. Within this isoelectronic series, greater nuclear charge draws the same electron population more tightly.",
+          "questions": [
+            "Rank these four ions from largest to smallest radius. Explain your ordering rule.",
+            "A student says Mg2+ must be largest because magnesium has the most protons. Diagnose the direction error.",
+            "Would the same proton-count-only rule safely rank arbitrary ions with different occupied shells? Explain its boundary."
+          ],
+          "print_map": {
+            "sheet_id": "U12-C",
+            "student_pdf_page": 36,
+            "key_pdf_page": 36,
+            "per_unit_student_page": 3,
+            "per_unit_key_page": 6,
+            "by_level_page": 12
+          }
+        }
+      ],
+      "related_guides": []
+    },
+    {
+      "number": 13,
+      "code": "U13",
+      "slug": "u13-identity-from-nuclear-clues",
+      "title": "Identity from nuclear clues",
+      "topic": "Element identification",
+      "topic_slug": "element-identification",
+      "a4_unit_pdf": "/worksheets/a4/units/U13-students-and-keys.pdf",
+      "letter_unit_pdf": "/worksheets/us-letter/units/U13-students-and-keys.pdf",
+      "sources": [
+        {
+          "id": "S1",
+          "title": "IUPAC Periodic Table of the Elements",
+          "url": "https://iupac.org/what-we-do/periodic-table-of-elements/",
+          "supports": "Official names, symbols, atomic numbers and group numbering.",
+          "accessed": "2026-12-06"
+        },
+        {
+          "id": "S2",
+          "title": "OpenStax Chemistry 2e, 2.3 Atomic Structure and Symbolism",
+          "url": "https://openstax.org/books/chemistry-2e/pages/2-3-atomic-structure-and-symbolism",
+          "supports": "Particle accounting, charge, nuclides, isotopes, symbols and weighted means.",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "levels": [
+        {
+          "code": "F",
+          "label": "Foundation",
+          "focus": "Choose an element from its proton number.",
+          "data": "Reference: C 6, N 7, O 8, Ne 10, Na 11, Mg 12. Each number is Z. Element identity depends on protons.",
+          "questions": [
+            "Identify A with 8 protons and B with 11 protons. Give names and symbols.",
+            "C has 12 protons and 10 electrons. Identify its element and charge.",
+            "D has 6 protons and 7 neutrons. Is it carbon or nitrogen? Explain the decisive evidence."
+          ],
+          "print_map": {
+            "sheet_id": "U13-F",
+            "student_pdf_page": 37,
+            "key_pdf_page": 37,
+            "per_unit_student_page": 1,
+            "per_unit_key_page": 4,
+            "by_level_page": 13
+          }
+        },
+        {
+          "code": "A",
+          "label": "Apply",
+          "focus": "Combine mass number and neutron evidence.",
+          "data": "Reference Z: C 6, O 8, Na 11, Mg 12, Cl 17. For each isotope, Z = mass number A - neutrons. Assume neutral unless a charge is stated.",
+          "questions": [
+            "Unknown X has A=23 and 12 neutrons. Identify the element, then give electrons.",
+            "Unknown Y has A=37 and 20 neutrons. It has 18 electrons. Identify the isotope and charge.",
+            "Unknown Z has A=24, 12 neutrons and 12 electrons. Explain whether it is neutral and which element it is."
+          ],
+          "print_map": {
+            "sheet_id": "U13-A",
+            "student_pdf_page": 38,
+            "key_pdf_page": 38,
+            "per_unit_student_page": 2,
+            "per_unit_key_page": 5,
+            "by_level_page": 13
+          }
+        },
+        {
+          "code": "C",
+          "label": "Challenge",
+          "focus": "Check whether the evidence determines one identity.",
+          "data": "Candidates: O Z8, Ne Z10, Na Z11, Mg Z12, Al Z13. Clue cards: X has 10 electrons only; Y has 10 electrons and charge 2+; W has A=27 and 14 neutrons.",
+          "questions": [
+            "Can X be uniquely identified? Give two candidate species that satisfy its clue.",
+            "Determine Y uniquely and explain why the added charge clue resolves the ambiguity.",
+            "Determine W’s element. Is its charge determined? State one additional datum that would determine charge."
+          ],
+          "print_map": {
+            "sheet_id": "U13-C",
+            "student_pdf_page": 39,
+            "key_pdf_page": 39,
+            "per_unit_student_page": 3,
+            "per_unit_key_page": 6,
+            "by_level_page": 13
+          }
+        }
+      ],
+      "related_guides": []
+    },
+    {
+      "number": 14,
+      "code": "U14",
+      "slug": "u14-who-fits-every-clue",
+      "title": "Who fits every clue?",
+      "topic": "Element identification",
+      "topic_slug": "element-identification",
+      "a4_unit_pdf": "/worksheets/a4/units/U14-students-and-keys.pdf",
+      "letter_unit_pdf": "/worksheets/us-letter/units/U14-students-and-keys.pdf",
+      "sources": [
+        {
+          "id": "S1",
+          "title": "IUPAC Periodic Table of the Elements",
+          "url": "https://iupac.org/what-we-do/periodic-table-of-elements/",
+          "supports": "Official names, symbols, atomic numbers and group numbering.",
+          "accessed": "2026-12-06"
+        },
+        {
+          "id": "S3",
+          "title": "OpenStax Chemistry 2e, 2.5 The Periodic Table",
+          "url": "https://openstax.org/books/chemistry-2e/pages/2-5-the-periodic-table",
+          "supports": "First-20 coordinates, period and group structure, family labels.",
+          "accessed": "2026-12-06"
+        },
+        {
+          "id": "S4",
+          "title": "OpenStax Chemistry 2e, 6.4 Electronic Structure of Atoms",
+          "url": "https://openstax.org/books/chemistry-2e/pages/6-4-electronic-structure-of-atoms-electron-configurations",
+          "supports": "Ground-state configurations, orbital capacities, Pauli and Hund rules, main-group valence.",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "levels": [
+        {
+          "code": "F",
+          "label": "Foundation",
+          "focus": "Cross-check two coordinates.",
+          "data": "Candidates: Li Z3 G1 P2; Na Z11 G1 P3; Mg Z12 G2 P3; Cl Z17 G17 P3; Ne Z10 G18 P2.",
+          "questions": [
+            "Which candidate is in period 3 and group 2? Show how each clue narrows the choice.",
+            "Which is in group 1 but not period 3? Name one rejected candidate and why.",
+            "A card claims Z10 and group 17. Can any candidate satisfy both? Correct the group for Z10."
+          ],
+          "print_map": {
+            "sheet_id": "U14-F",
+            "student_pdf_page": 40,
+            "key_pdf_page": 40,
+            "per_unit_student_page": 1,
+            "per_unit_key_page": 4,
+            "by_level_page": 14
+          }
+        },
+        {
+          "code": "A",
+          "label": "Apply",
+          "focus": "Use configurations as independent evidence.",
+          "data": "Candidates: Mg Z12 G2 P3; Si Z14 G14 P3; S Z16 G16 P3; Cl Z17 G17 P3; Ar Z18 G18 P3. [Ne] is a 10-electron core.",
+          "questions": [
+            "Identify [Ne] 3s^2 3p^4. Use the electron total and group as separate checks.",
+            "Which candidate has four valence electrons and three occupied shells? Write its configuration.",
+            "A report claims the same neutral atom is G17 and [Ne] 3s^2 3p^6. Explain the contradiction and give two ways to repair one clue."
+          ],
+          "print_map": {
+            "sheet_id": "U14-A",
+            "student_pdf_page": 41,
+            "key_pdf_page": 41,
+            "per_unit_student_page": 2,
+            "per_unit_key_page": 5,
+            "by_level_page": 14
+          }
+        },
+        {
+          "code": "C",
+          "label": "Challenge",
+          "focus": "Decide whether clues agree, conflict or leave ambiguity.",
+          "data": "Candidates: Li Z3 G1 P2; Na Z11 G1 P3; Mg Z12 G2 P3; F Z9 G17 P2; Cl Z17 G17 P3; Ar Z18 G18 P3. Common simple ions considered: Li+, Na+, Mg2+, F-, Cl-. Ar is neutral.",
+          "questions": [
+            "Case A: one valence electron and period 3, neutral ground state. Identify the candidate and explain.",
+            "Case B: 10 electrons and a positive charge, using only the common simple ions listed. Is the answer unique? Name all candidate ions satisfying the clues.",
+            "Case C: 12 protons and group 1. Is this underdetermined or inconsistent? Give the smallest one-clue correction."
+          ],
+          "print_map": {
+            "sheet_id": "U14-C",
+            "student_pdf_page": 42,
+            "key_pdf_page": 42,
+            "per_unit_student_page": 3,
+            "per_unit_key_page": 6,
+            "by_level_page": 14
+          }
+        }
+      ],
+      "related_guides": [
+        {
+          "slug": "unknown-element-workshop",
+          "title": "The missing labels: a mystery-element evidence workshop"
+        }
+      ]
+    },
+    {
+      "number": 15,
+      "code": "U15",
+      "slug": "u15-symbols-in-both-directions",
+      "title": "Symbols in both directions",
+      "topic": "Chemical symbols quiz",
+      "topic_slug": "chemical-symbols-quiz",
+      "a4_unit_pdf": "/worksheets/a4/units/U15-students-and-keys.pdf",
+      "letter_unit_pdf": "/worksheets/us-letter/units/U15-students-and-keys.pdf",
+      "sources": [
+        {
+          "id": "S1",
+          "title": "IUPAC Periodic Table of the Elements",
+          "url": "https://iupac.org/what-we-do/periodic-table-of-elements/",
+          "supports": "Official names, symbols, atomic numbers and group numbering.",
+          "accessed": "2026-12-06"
+        },
+        {
+          "id": "S2",
+          "title": "OpenStax Chemistry 2e, 2.3 Atomic Structure and Symbolism",
+          "url": "https://openstax.org/books/chemistry-2e/pages/2-3-atomic-structure-and-symbolism",
+          "supports": "Particle accounting, charge, nuclides, isotopes, symbols and weighted means.",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "levels": [
+        {
+          "code": "F",
+          "label": "Foundation",
+          "focus": "Recall symbols with a compact reference.",
+          "data": "Reference: hydrogen H, helium He, carbon C, nitrogen N, oxygen O, neon Ne. Element symbols start with a capital letter; any second letter is lowercase.",
+          "questions": [
+            "Write symbols for hydrogen, helium and nitrogen.",
+            "Write names for C, O and Ne.",
+            "Repair HE and ne as element symbols. Explain the capitalization rule."
+          ],
+          "print_map": {
+            "sheet_id": "U15-F",
+            "student_pdf_page": 43,
+            "key_pdf_page": 43,
+            "per_unit_student_page": 1,
+            "per_unit_key_page": 4,
+            "by_level_page": 15
+          }
+        },
+        {
+          "code": "A",
+          "label": "Apply",
+          "focus": "Use names that do not directly reveal symbols.",
+          "data": "Reference pairs: sodium Na, potassium K, iron Fe, copper Cu, silver Ag, gold Au. Cover the reference for an optional retrieval attempt, then uncover to check.",
+          "questions": [
+            "Write the symbols for sodium, iron and silver, then check with the reference.",
+            "Give the element names for K, Cu and Au.",
+            "Correct: sodium S, potassium P, iron I. Explain why guessing the initial alone is unreliable."
+          ],
+          "print_map": {
+            "sheet_id": "U15-A",
+            "student_pdf_page": 44,
+            "key_pdf_page": 44,
+            "per_unit_student_page": 2,
+            "per_unit_key_page": 5,
+            "by_level_page": 15
+          }
+        },
+        {
+          "code": "C",
+          "label": "Challenge",
+          "focus": "Discriminate case-sensitive chemical notation.",
+          "data": "Reference: cobalt Co; carbon C; oxygen O; chlorine Cl; calcium Ca; copper Cu. A subscript or following numeral counts atoms in a formula; a chemical symbol identifies one element.",
+          "questions": [
+            "Explain the difference between Co and CO, naming each element involved.",
+            "Rewrite these as the intended element symbols: cobalt CO, chlorine CL, calcium ca, copper CU.",
+            "A text message uses co without context. Can you safely treat it as a correctly written symbol for cobalt? Give a careful correction."
+          ],
+          "print_map": {
+            "sheet_id": "U15-C",
+            "student_pdf_page": 45,
+            "key_pdf_page": 45,
+            "per_unit_student_page": 3,
+            "per_unit_key_page": 6,
+            "by_level_page": 15
+          }
+        }
+      ],
+      "related_guides": [
+        {
+          "slug": "memorize-the-table",
+          "title": "How to memorize the periodic table without losing the chemistry"
+        }
+      ]
+    },
+    {
+      "number": 16,
+      "code": "U16",
+      "slug": "u16-the-symbol-copy-editor",
+      "title": "The symbol copy editor",
+      "topic": "Chemical symbols quiz",
+      "topic_slug": "chemical-symbols-quiz",
+      "a4_unit_pdf": "/worksheets/a4/units/U16-students-and-keys.pdf",
+      "letter_unit_pdf": "/worksheets/us-letter/units/U16-students-and-keys.pdf",
+      "sources": [
+        {
+          "id": "S1",
+          "title": "IUPAC Periodic Table of the Elements",
+          "url": "https://iupac.org/what-we-do/periodic-table-of-elements/",
+          "supports": "Official names, symbols, atomic numbers and group numbering.",
+          "accessed": "2026-12-06"
+        },
+        {
+          "id": "S2",
+          "title": "OpenStax Chemistry 2e, 2.3 Atomic Structure and Symbolism",
+          "url": "https://openstax.org/books/chemistry-2e/pages/2-3-atomic-structure-and-symbolism",
+          "supports": "Particle accounting, charge, nuclides, isotopes, symbols and weighted means.",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "levels": [
+        {
+          "code": "F",
+          "label": "Foundation",
+          "focus": "Check a short classroom label set.",
+          "data": "Approved reference: magnesium Mg; aluminum Al (also spelled aluminium); silicon Si; sulfur S; chlorine Cl; argon Ar.",
+          "questions": [
+            "Fix MG, AL and SI as the intended element symbols.",
+            "A tray label pairs sulfur with Si. Correct the pair, then name the element actually represented by Si.",
+            "Create two correct name-symbol labels from the reference that were not used in task 1."
+          ],
+          "print_map": {
+            "sheet_id": "U16-F",
+            "student_pdf_page": 46,
+            "key_pdf_page": 46,
+            "per_unit_student_page": 1,
+            "per_unit_key_page": 4,
+            "by_level_page": 16
+          }
+        },
+        {
+          "code": "A",
+          "label": "Apply",
+          "focus": "Locate both symbol and name mismatches.",
+          "data": "Approved reference: calcium Ca; carbon C; cobalt Co; copper Cu; chlorine Cl; chromium Cr. Draft labels: calcium C, carbon Ca, cobalt Co, copper Cu, chlorine CL, chromium Cr.",
+          "questions": [
+            "Classify every draft label as correct or needing repair. Give the corrected version of each incorrect label.",
+            "Why could exchanging C and Ca cause more than a typographic error?",
+            "Write a two-step checking routine that would catch both capitalization and name-symbol mismatches in this set."
+          ],
+          "print_map": {
+            "sheet_id": "U16-A",
+            "student_pdf_page": 47,
+            "key_pdf_page": 47,
+            "per_unit_student_page": 2,
+            "per_unit_key_page": 5,
+            "by_level_page": 16
+          }
+        },
+        {
+          "code": "C",
+          "label": "Challenge",
+          "focus": "Distinguish symbol validity from correct pairing.",
+          "data": "Reference: iron Fe, fluorine F, phosphorus P, lead Pb, sulfur S, silicon Si, tin Sn. Draft: iron F; fluorine Fe; phosphorus P; lead Pb; sulfur Si; silicon S; tin SN.",
+          "questions": [
+            "How many pairs are entirely correct? Repair all incorrect pairs.",
+            "Which wrong pairs use valid symbols for a different element, rather than invalid capitalization?",
+            "A checker validates only the pattern uppercase letter plus optional lowercase letter. Which errors in this draft can it catch, and which require a name-symbol dictionary?"
+          ],
+          "print_map": {
+            "sheet_id": "U16-C",
+            "student_pdf_page": 48,
+            "key_pdf_page": 48,
+            "per_unit_student_page": 3,
+            "per_unit_key_page": 6,
+            "by_level_page": 16
+          }
+        }
+      ],
+      "related_guides": [
+        {
+          "slug": "element-symbols",
+          "title": "Why is sodium Na? Read the language of element symbols"
+        }
+      ]
+    },
+    {
+      "number": 17,
+      "code": "U17",
+      "slug": "u17-particle-accounting",
+      "title": "Particle accounting",
+      "topic": "Atomic structure",
+      "topic_slug": "atomic-structure",
+      "a4_unit_pdf": "/worksheets/a4/units/U17-students-and-keys.pdf",
+      "letter_unit_pdf": "/worksheets/us-letter/units/U17-students-and-keys.pdf",
+      "sources": [
+        {
+          "id": "S2",
+          "title": "OpenStax Chemistry 2e, 2.3 Atomic Structure and Symbolism",
+          "url": "https://openstax.org/books/chemistry-2e/pages/2-3-atomic-structure-and-symbolism",
+          "supports": "Particle accounting, charge, nuclides, isotopes, symbols and weighted means.",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "levels": [
+        {
+          "code": "F",
+          "label": "Foundation",
+          "focus": "Use particle roles and locations.",
+          "data": "Proton: charge +1, nucleus. Neutron: charge 0, nucleus. Electron: charge -1, outside nucleus. Z = protons; A = protons + neutrons.",
+          "questions": [
+            "An atom contains 6 protons, 6 neutrons and 6 electrons. Find Z, A and total signed charge.",
+            "Which particles contribute to A? Which particles determine net charge?",
+            "Sketch a labeled accounting model with a nucleus containing 6p and 6n and an outside region containing 6e. State one limitation."
+          ],
+          "print_map": {
+            "sheet_id": "U17-F",
+            "student_pdf_page": 49,
+            "key_pdf_page": 49,
+            "per_unit_student_page": 1,
+            "per_unit_key_page": 4,
+            "by_level_page": 17
+          }
+        },
+        {
+          "code": "A",
+          "label": "Apply",
+          "focus": "Complete several independent particle records.",
+          "data": "Use Z=p, A=p+n and charge=p-e. Records: X Z=8 A=18 neutral; Y p=12 n=13 e=10; W Z=17 A=35 charge 1-.",
+          "questions": [
+            "For X, determine protons, neutrons and electrons.",
+            "For Y, determine Z, A and signed charge. Show both sums or differences.",
+            "For W, determine protons, neutrons and electrons. Explain the electron calculation for a negative ion."
+          ],
+          "print_map": {
+            "sheet_id": "U17-A",
+            "student_pdf_page": 50,
+            "key_pdf_page": 50,
+            "per_unit_student_page": 2,
+            "per_unit_key_page": 5,
+            "by_level_page": 17
+          }
+        },
+        {
+          "code": "C",
+          "label": "Challenge",
+          "focus": "Resolve apparently inconsistent particle records.",
+          "data": "A record must satisfy Z=p, A=p+n, charge=p-e. Draft X: Z12, A24, p12, n12, e10, charge 2-. Draft Y: Z8, A18, p8, n8, e8, neutral.",
+          "questions": [
+            "For X, keep the particle counts. Which field must change, and to what?",
+            "For Y, keep Z, A and neutrality. Which particle count must change?",
+            "Could you instead repair Y by changing only its mass number while keeping all particle counts? Give the repair and explain why both versions cannot describe the same isotope."
+          ],
+          "print_map": {
+            "sheet_id": "U17-C",
+            "student_pdf_page": 51,
+            "key_pdf_page": 51,
+            "per_unit_student_page": 3,
+            "per_unit_key_page": 6,
+            "by_level_page": 17
+          }
+        }
+      ],
+      "related_guides": []
+    },
+    {
+      "number": 18,
+      "code": "U18",
+      "slug": "u18-what-changes-what-stays",
+      "title": "What changes, what stays?",
+      "topic": "Atomic structure",
+      "topic_slug": "atomic-structure",
+      "a4_unit_pdf": "/worksheets/a4/units/U18-students-and-keys.pdf",
+      "letter_unit_pdf": "/worksheets/us-letter/units/U18-students-and-keys.pdf",
+      "sources": [
+        {
+          "id": "S2",
+          "title": "OpenStax Chemistry 2e, 2.3 Atomic Structure and Symbolism",
+          "url": "https://openstax.org/books/chemistry-2e/pages/2-3-atomic-structure-and-symbolism",
+          "supports": "Particle accounting, charge, nuclides, isotopes, symbols and weighted means.",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "levels": [
+        {
+          "code": "F",
+          "label": "Foundation",
+          "focus": "Predict the effect of changing one particle count.",
+          "data": "Start with a neutral carbon-12 atom: 6p, 6n, 6e. Treat each change independently from the same starting atom. Adding or removing electrons does not alter the nucleus.",
+          "questions": [
+            "Remove one electron. Give new p, n, e and charge. Is the element still carbon?",
+            "Add one neutron. Give new p, n, e and mass number.",
+            "In a paper model, change the proton count from 6 to 7 while leaving 6n and 6e. Which defining number changes? Is it still carbon?"
+          ],
+          "print_map": {
+            "sheet_id": "U18-F",
+            "student_pdf_page": 52,
+            "key_pdf_page": 52,
+            "per_unit_student_page": 1,
+            "per_unit_key_page": 4,
+            "by_level_page": 18
+          }
+        },
+        {
+          "code": "A",
+          "label": "Apply",
+          "focus": "Classify changes as ion, isotope or different element.",
+          "data": "Starting particle record: 11p, 12n, 11e. Compare independent records A: 11p 12n 10e; B: 11p 13n 11e; C: 12p 12n 11e. Sodium Z11, magnesium Z12.",
+          "questions": [
+            "For A, state what changed and classify its relation to the start.",
+            "For B, state what changed and calculate both starting and new mass numbers.",
+            "For C, identify the element, charge and mass number. Explain why electron count alone would miss its changed identity."
+          ],
+          "print_map": {
+            "sheet_id": "U18-A",
+            "student_pdf_page": 53,
+            "key_pdf_page": 53,
+            "per_unit_student_page": 2,
+            "per_unit_key_page": 5,
+            "by_level_page": 18
+          }
+        },
+        {
+          "code": "C",
+          "label": "Challenge",
+          "focus": "Use invariants to diagnose a proposed transformation.",
+          "data": "Paper records: Start 8p 8n 8e; End X 8p 10n 10e; End Y 9p 8n 8e. No physical procedure is being proposed. Z fixes identity; A=p+n; charge=p-e.",
+          "questions": [
+            "Describe every change from Start to X. Give isotope identity and charge at both ends.",
+            "Describe every change from Start to Y. Can electron transfer alone account for it?",
+            "A report says X is a new element because A changed. Write a correction that distinguishes isotope, element and ion evidence."
+          ],
+          "print_map": {
+            "sheet_id": "U18-C",
+            "student_pdf_page": 54,
+            "key_pdf_page": 54,
+            "per_unit_student_page": 3,
+            "per_unit_key_page": 6,
+            "by_level_page": 18
+          }
+        }
+      ],
+      "related_guides": [
+        {
+          "slug": "feedback-after-a-quiz",
+          "title": "After the chemistry quiz: make feedback something students do"
+        }
+      ]
+    },
+    {
+      "number": 19,
+      "code": "U19",
+      "slug": "u19-same-element-different-nuclei",
+      "title": "Same element, different nuclei",
+      "topic": "Isotopes",
+      "topic_slug": "isotopes",
+      "a4_unit_pdf": "/worksheets/a4/units/U19-students-and-keys.pdf",
+      "letter_unit_pdf": "/worksheets/us-letter/units/U19-students-and-keys.pdf",
+      "sources": [
+        {
+          "id": "S2",
+          "title": "OpenStax Chemistry 2e, 2.3 Atomic Structure and Symbolism",
+          "url": "https://openstax.org/books/chemistry-2e/pages/2-3-atomic-structure-and-symbolism",
+          "supports": "Particle accounting, charge, nuclides, isotopes, symbols and weighted means.",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "levels": [
+        {
+          "code": "F",
+          "label": "Foundation",
+          "focus": "Recognize isotope pairs.",
+          "data": "Reference: carbon Z6, nitrogen Z7, oxygen Z8. Cards: A 6p 6n; B 6p 7n; C 7p 7n; D 8p 8n. All cards represent neutral atoms.",
+          "questions": [
+            "Calculate the mass number of every card.",
+            "Which pair represents isotopes of one element? Name both isotopes.",
+            "Why are B and C not isotopes of the same element even though they both have seven neutrons?"
+          ],
+          "print_map": {
+            "sheet_id": "U19-F",
+            "student_pdf_page": 55,
+            "key_pdf_page": 55,
+            "per_unit_student_page": 1,
+            "per_unit_key_page": 4,
+            "by_level_page": 19
+          }
+        },
+        {
+          "code": "A",
+          "label": "Apply",
+          "focus": "Separate mass number from element identity and charge.",
+          "data": "Z values: Mg12, Al13. Cards: P Mg-24 neutral; Q Mg-25 with charge 2+; R Mg-26 neutral; S Al-25 neutral. Isotope names give mass numbers, not exact masses in u.",
+          "questions": [
+            "Find protons, neutrons and electrons for P and Q.",
+            "Which three cards are isotopes of the same element? Does Q’s charge exclude it from that set?",
+            "Q and S both have A=25. Explain why that does not make them the same isotope."
+          ],
+          "print_map": {
+            "sheet_id": "U19-A",
+            "student_pdf_page": 56,
+            "key_pdf_page": 56,
+            "per_unit_student_page": 2,
+            "per_unit_key_page": 5,
+            "by_level_page": 19
+          }
+        },
+        {
+          "code": "C",
+          "label": "Challenge",
+          "focus": "Classify relations between nuclide records.",
+          "data": "Records: A 6p 8n 6e; B 7p 7n 7e; C 6p 7n 6e; D 6p 8n 4e. Isotopes share Z but differ in neutron number. An ion’s charge does not change its nuclide.",
+          "questions": [
+            "Name the nuclides of A, B, C and D and state their charges.",
+            "Which pairs contain different isotopes of the same element? Which pair contains the same nuclide in different charge states?",
+            "Compare A and B. What number is shared, what number differs, and why can mass number alone not identify an element?"
+          ],
+          "print_map": {
+            "sheet_id": "U19-C",
+            "student_pdf_page": 57,
+            "key_pdf_page": 57,
+            "per_unit_student_page": 3,
+            "per_unit_key_page": 6,
+            "by_level_page": 19
+          }
+        }
+      ],
+      "related_guides": []
+    },
+    {
+      "number": 20,
+      "code": "U20",
+      "slug": "u20-isotope-mixtures-and-weighted-means",
+      "title": "Isotope mixtures and weighted means",
+      "topic": "Isotopes",
+      "topic_slug": "isotopes",
+      "a4_unit_pdf": "/worksheets/a4/units/U20-students-and-keys.pdf",
+      "letter_unit_pdf": "/worksheets/us-letter/units/U20-students-and-keys.pdf",
+      "sources": [
+        {
+          "id": "S2",
+          "title": "OpenStax Chemistry 2e, 2.3 Atomic Structure and Symbolism",
+          "url": "https://openstax.org/books/chemistry-2e/pages/2-3-atomic-structure-and-symbolism",
+          "supports": "Particle accounting, charge, nuclides, isotopes, symbols and weighted means.",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "levels": [
+        {
+          "code": "F",
+          "label": "Foundation",
+          "focus": "Calculate a weighted mean from a model sample.",
+          "data": "Invented teaching mixture, not a claim about natural abundances: 10 beads represent one element. Eight beads have model mass 10 u and two have model mass 11 u. Use these masses as exact for this exercise.",
+          "questions": [
+            "Count each type and convert the counts into percentages.",
+            "Calculate total model mass and mean mass per bead. Show your working and units.",
+            "Does a mean of 10.2 u imply that one bead has mass 10.2 u? Explain using the two supplied masses."
+          ],
+          "print_map": {
+            "sheet_id": "U20-F",
+            "student_pdf_page": 58,
+            "key_pdf_page": 58,
+            "per_unit_student_page": 1,
+            "per_unit_key_page": 4,
+            "by_level_page": 20
+          }
+        },
+        {
+          "code": "A",
+          "label": "Apply",
+          "focus": "Compare mixtures using fractional abundance.",
+          "data": "Two invented model mixtures of the same element. Isotope masses for this exercise: 20 u and 22 u. Sample A: 75% light, 25% heavy. Sample B: 40% light, 60% heavy. These are not natural-abundance data.",
+          "questions": [
+            "Calculate weighted means for A and B. Use fractions, not whole percentages, in the formula.",
+            "Which sample has the higher mean, and by how much? Explain using abundance.",
+            "A student reports (20 + 22)/2 = 21 u for both samples. Explain when that shortcut would be valid and why it fails here."
+          ],
+          "print_map": {
+            "sheet_id": "U20-A",
+            "student_pdf_page": 59,
+            "key_pdf_page": 59,
+            "per_unit_student_page": 2,
+            "per_unit_key_page": 5,
+            "by_level_page": 20
+          }
+        },
+        {
+          "code": "C",
+          "label": "Challenge",
+          "focus": "Solve an inverse mixture and test its limits.",
+          "data": "Invented two-isotope model: exact exercise masses 10 u and 11 u. A sample has mean mass 10.7 u. Let x be the fraction of mass-10 atoms, so 1-x is the fraction of mass-11 atoms. No natural element or abundance is implied.",
+          "questions": [
+            "Set up and solve an equation for x. Convert both isotope fractions to percentages.",
+            "Verify your solution by recomputing the weighted mean. Could this two-isotope model give a mean of 11.3 u? Explain.",
+            "The heavier fraction rises by 10 percentage points. Predict and calculate the new mean, then distinguish percentage points from percent change."
+          ],
+          "print_map": {
+            "sheet_id": "U20-C",
+            "student_pdf_page": 60,
+            "key_pdf_page": 60,
+            "per_unit_student_page": 3,
+            "per_unit_key_page": 6,
+            "by_level_page": 20
+          }
+        }
+      ],
+      "related_guides": [
+        {
+          "slug": "isotope-detective",
+          "title": "Isotope detective: what an average can reveal"
+        }
+      ]
+    }
+  ]
+}
