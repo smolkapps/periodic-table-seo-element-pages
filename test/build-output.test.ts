@@ -225,8 +225,16 @@ d("static build output", () => {
     expect(xml).toContain("Oganesson");
   });
 
-  it("emits a custom 404 page", () => {
-    expect(existsSync(join(DIST, "404.html"))).toBe(true);
+  it("emits a custom 404 page without self-canonicalizing missing routes", () => {
+    const notFoundPath = join(DIST, "404.html");
+    expect(existsSync(notFoundPath)).toBe(true);
+    const html = readFileSync(notFoundPath, "utf8");
+    expect(html).toContain('name="robots" content="noindex,nofollow"');
+    expect(html).toContain('name="referrer" content="no-referrer"');
+    expect(html).not.toContain('rel="canonical"');
+    expect(html).toContain('href="/elements/"');
+    expect(html).toContain('href="/compare/"');
+    expect(html).toContain('href="/study/"');
   });
 
   it("emits a static compare page with the default comparison prerendered", () => {

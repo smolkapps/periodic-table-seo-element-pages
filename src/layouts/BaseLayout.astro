@@ -15,6 +15,8 @@ interface Props {
   /** Alt text for the social-card image. */
   ogImageAlt?: string;
   noindex?: boolean;
+  /** Omit canonical and og:url (e.g. on 404 pages so missing URLs don't canonicalize to /404/). */
+  omitCanonical?: boolean;
   /** Suppress outbound Referer only on a page that needs this media policy. */
   referrerPolicy?: "no-referrer";
 }
@@ -27,6 +29,7 @@ const {
   ogImagePath = "/og-default.png",
   ogImageAlt,
   noindex = false,
+  omitCanonical = false,
   referrerPolicy,
 } = Astro.props;
 
@@ -55,7 +58,7 @@ const fullTitle = title === SITE.name ? SITE.title : `${title} | ${SITE.name}`;
     {referrerPolicy && <meta name="referrer" content={referrerPolicy} />}
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {!omitCanonical && <link rel="canonical" href={canonical} />}
     {noindex && <meta name="robots" content="noindex,nofollow" />}
 
     <meta name="theme-color" content={SITE.themeColor} />
@@ -67,7 +70,7 @@ const fullTitle = title === SITE.name ? SITE.title : `${title} | ${SITE.name}`;
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
+    {!omitCanonical && <meta property="og:url" content={canonical} />}
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
