@@ -1,0 +1,47 @@
+{
+  "id": "smolkin-app-periodic-table",
+  "name": "ElementaLearn",
+  "url": "https://elementalearn.com/",
+  "hook": "A periodic table you can study with",
+  "notes": "Recorded in the site's Study lab. The first question of a five-question trends quiz is the same for every new visitor; the expect step fails if that changes. In the 9:16 cut the table scrolls sideways, so the site's own Grp 13–18 button brings fluorine into view.",
+  "theme": { "background": "#1d2838", "text": "#ffffff", "pulse": "#f5a623" },
+  "color_scheme": "dark",
+  "poster_at": 5,
+  "scenes": [
+    {
+      "type": "web",
+      "url": "https://elementalearn.com/study/",
+      "ready": ".pt-cell[data-symbol='Au']",
+      "steps": [
+        { "do": "scroll", "target": "#pt-search", "offset": 84, "only": "16x9", "record": false },
+        { "do": "scroll", "target": "#pt-search", "offset": 104, "only": "9x16", "record": false },
+        { "do": "pause", "seconds": 2.3 },
+        { "do": "click", "target": ".flex-wrap > span + button + button", "caption": "Color the table by electronegativity" },
+        { "do": "expect", "target": ".pt-cell[data-symbol='F']", "text": "3.98" },
+        { "do": "pause", "seconds": 1, "only": "9x16" },
+        { "do": "click", "target": "button.font-mono:nth-of-type(3)", "only": "9x16" },
+        { "do": "scroll", "target": ".pt-cell[data-symbol='He']", "offset": 200, "only": "9x16" },
+        { "do": "pause", "seconds": 2.2 },
+        { "do": "click", "target": ".pt-cell[data-symbol='O']", "caption": "Open an element to see its electrons" },
+        { "do": "wait", "target": "[role='dialog']" },
+        { "do": "expect", "target": "[role='dialog']", "text": "[He] 2s2 2p4" },
+        { "do": "pause", "seconds": 2.6 }
+      ]
+    },
+    {
+      "type": "web",
+      "url": "https://elementalearn.com/study/#/practice?focus=trends&count=5",
+      "ready": "h2 + div > button",
+      "caption": "Then quiz yourself",
+      "steps": [
+        { "do": "scroll", "target": "h2:has(+ div > button)", "offset": 90, "record": false },
+        { "do": "expect", "target": "h2:has(+ div > button)", "text": "electronegativity of 3.98", "in_view": true },
+        { "do": "pause", "seconds": 1.8 },
+        { "do": "click", "target": "h2 + div > button:nth-child(1)" },
+        { "do": "scroll", "target": "h2 + div + div", "offset": 236, "only": "9x16" },
+        { "do": "expect", "target": "h2 + div + div", "text": "Correct! Fluorine", "in_view": true },
+        { "do": "pause", "seconds": 2.4, "caption": "Each answer is explained" }
+      ]
+    }
+  ]
+}
