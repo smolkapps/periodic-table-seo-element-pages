@@ -2,10 +2,22 @@
 import "../styles/global.css";
 import { SITE, absUrl } from "../config";
 import JsonLd from "../components/JsonLd.astro";
+import LanguageSwitcher from "../components/LanguageSwitcher.astro";
+import {
+  ACTIVE,
+  DEFAULT_LOCALE,
+  byCode,
+  getLocalePack,
+  localeAbsUrl,
+  localePath,
+  stripLocaleFromPathname,
+  type LocaleCode,
+} from "../i18n";
 
 interface Props {
   title: string;
   description: string;
+  locale?: LocaleCode;
   /** Per-page JSON-LD object(s). */
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   /** Override the canonical path (defaults to the current path). */
@@ -22,6 +34,7 @@ interface Props {
 const {
   title,
   description,
+  locale = DEFAULT_LOCALE,
   jsonLd,
   canonicalPath,
   ogImagePath = "/og-default.png",
@@ -30,33 +43,51 @@ const {
   referrerPolicy,
 } = Astro.props;
 
-// canonicalPath (when passed) is site-root-relative WITHOUT the base, so it
-// goes through absUrl() to gain `<origin><base>`. Astro.url.pathname already
-// INCLUDES the base (e.g. /apps/periodic-table/element/iron/), so it is
-// resolved against the bare origin directly — running it through absUrl()
-// would double the base.
+const localeInfo = byCode(locale);
+const pack = getLocalePack(locale);
+const ui = pack.ui;
+
 const canonical = canonicalPath
   ? absUrl(canonicalPath)
   : new URL(Astro.url.pathname, SITE.url).href;
-// Social crawlers (Facebook, X, Slack, iMessage) don't render SVG og:images,
-// so cards are always prerendered 1200×630 PNGs. ogImagePath is base-less.
 const ogImage = absUrl(ogImagePath);
 const ogAlt = ogImageAlt ?? `${SITE.name}: ${title}`;
-// Pages titled with the site name itself (the home page) get the full
-// marketing title; everything else gets a "Page | Site" pattern.
-const fullTitle = title === SITE.name ? SITE.title : `${title} | ${SITE.name}`;
+const fullTitle =
+  title === SITE.name ? ui.siteTitle : `${title} | ${SITE.name}`;
+const isDefaultOgCard = ogImagePath === "/og-default.png" || ogImagePath.startsWith("/og/");
+const routeKey = noindex ? "" : stripLocaleFromPathname(Astro.url.pathname);
 ---
 
 <!doctype html>
-<html lang={SITE.locale}>
+<html lang={localeInfo.code} dir={localeInfo.dir}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
     {referrerPolicy && <meta name="referrer" content={referrerPolicy} />}
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex,nofollow" />}
+
+    {
+      !noindex && (
+        <>
+          {ACTIVE.map((alt) => (
+            <link
+              rel="alternate"
+              hreflang={alt.code}
+              href={localeAbsUrl(alt.code, routeKey)}
+            />
+          ))}
+          <link
+            rel="alternate"
+            hreflang="x-default"
+            href={localeAbsUrl(DEFAULT_LOCALE, routeKey)}
+          />
+        </>
+      )
+    }
 
     <meta name="theme-color" content={SITE.themeColor} />
     <meta name="author" content={SITE.author} />
@@ -65,12 +96,18 @@ const fullTitle = title === SITE.name ? SITE.title : `${title} | ${SITE.name}`;
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:locale" content={localeInfo.ogLocale} />
+    {
+      ACTIVE.filter((alt) => alt.code !== localeInfo.code).map((alt) => (
+        <meta property="og:locale:alternate" content={alt.ogLocale} />
+      ))
+    }
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    {isDefaultOgCard && <meta property="og:image:width" content="1200" />}
+    {isDefaultOgCard && <meta property="og:image:height" content="630" />}
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:alt" content={ogAlt} />
 
@@ -109,16 +146,23 @@ const fullTitle = title === SITE.name ? SITE.title : `${title} | ${SITE.name}`;
     }
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main">{ui.skipToContent}</a>
     <header class="site-header">
       <div class="container">
-        <a class="brand" href="/">{SITE.name}</a>
-        <nav aria-label="Primary">
-          <a href="/elements/">All elements</a>
-          <a href="/compare/">Compare</a>
-          <a href="/study/#/practice">Practice quizzes</a>
-          <a href="/study/">Study lab</a>
-        </nav>
+        <a class="brand" href={localePath(locale, "")}>{SITE.name}</a>
+        <div class="header-controls">
+          <nav aria-label={ui.primaryNavLabel}>
+            <a href={localePath(locale, "elements/")}>{ui.navAllElements}</a>
+            <a href={localePath(locale, "compare/")}>{ui.navCompare}</a>
+            <a href="/study/#/practice">{ui.navPracticeQuizzes}</a>
+            <a href="/study/">{ui.navStudyLab}</a>
+          </nav>
+          <LanguageSwitcher
+            locale={locale}
+            routeKey={routeKey}
+            label={ui.langSwitcherLabel}
+          />
+        </div>
       </div>
     </header>
 
@@ -129,14 +173,19 @@ const fullTitle = title === SITE.name ? SITE.title : `${title} | ${SITE.name}`;
     <footer class="site-footer">
       <div class="container">
         <p>
-          © 2025 Smolk Apps. Built by <a href={SITE.authorUrl}>{SITE.author}</a>.
-          Reference sources: <a href="https://iupac.org/what-we-do/periodic-table-of-elements/">IUPAC</a>
-          and <a href="https://www.nist.gov/pml/atomic-spectra-database">NIST</a>.
-          <a href="https://github.com/smolkapps/periodic-table-seo-element-pages">Source code</a>
-          under the MIT license.
+          {ui.footerCreditPrefix}{" "}
+          {ui.footerBuiltBy} <a href={SITE.authorUrl}>{SITE.author}</a>.{" "}
+          {ui.footerSourcesLabel}{" "}
+          <a href="https://iupac.org/what-we-do/periodic-table-of-elements/">IUPAC</a>{" "}
+          {ui.footerAnd}{" "}
+          <a href="https://www.nist.gov/pml/atomic-spectra-database">NIST</a>.{" "}
+          <a href="https://github.com/smolkapps/periodic-table-seo-element-pages">{ui.footerSourceCode}</a>{" "}
+          {ui.footerLicenseSuffix}
         </p>
-        <nav aria-label="About ElementaLearn">
-          <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a>
+        <nav aria-label={ui.footerNavLabel}>
+          <a href={localePath(locale, "about/")}>{ui.footerAbout}</a> ·{" "}
+          <a href={localePath(locale, "privacy/")}>{ui.footerPrivacy}</a> ·{" "}
+          <a href={localePath(locale, "terms/")}>{ui.footerTerms}</a>
         </nav>
       </div>
     </footer>

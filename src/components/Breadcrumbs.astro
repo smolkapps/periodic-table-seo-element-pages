@@ -5,11 +5,12 @@ interface Crumb {
 }
 interface Props {
   items: Crumb[];
+  ariaLabel?: string;
 }
-const { items } = Astro.props;
+const { items, ariaLabel = "Breadcrumb" } = Astro.props;
 ---
 
-<nav class="crumbs" aria-label="Breadcrumb">
+<nav class="crumbs" aria-label={ariaLabel}>
   <ol>
     {
       items.map((item, index) => (

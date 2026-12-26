@@ -1,25 +1,71 @@
 ---
 import BaseLayout from "./BaseLayout.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
-import { SITE, absUrl } from "../config";
+import { SITE } from "../config";
 import { breadcrumbList } from "../lib/breadcrumbs";
+import {
+  DEFAULT_LOCALE,
+  formatTemplate,
+  getLocalePack,
+  localeAbsUrl,
+  localePath,
+  type LocaleCode,
+} from "../i18n";
 
 interface Props {
   title: string;
   description: string;
+  locale?: LocaleCode;
+  /** Canonical English path (e.g. "/privacy/") for the governing-law notice on non-English legal pages. */
+  governingEnglishPath?: string;
 }
-const { title, description } = Astro.props;
+const {
+  title,
+  description,
+  locale = DEFAULT_LOCALE,
+  governingEnglishPath,
+} = Astro.props;
+const pack = getLocalePack(locale);
+const ui = pack.ui;
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
 const breadcrumbs = breadcrumbList([
-  { name: "Home", url: absUrl() },
+  { name: ui.breadcrumbHome, url: localeAbsUrl(locale, "") },
   { name: title, url: canonical },
 ]);
+const governingHtml =
+  locale !== DEFAULT_LOCALE &&
+  governingEnglishPath &&
+  ui.legalGoverningBannerHtml
+    ? formatTemplate(ui.legalGoverningBannerHtml, {
+        englishHref: governingEnglishPath,
+      })
+    : "";
 ---
 
-<BaseLayout title={title} description={description} jsonLd={breadcrumbs}>
+<BaseLayout
+  title={title}
+  description={description}
+  locale={locale}
+  jsonLd={breadcrumbs}
+>
   <article class="container information-page">
-    <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: title }]} />
+    <Breadcrumbs
+      ariaLabel={ui.breadcrumbLabel}
+      items={[
+        { name: ui.breadcrumbHome, href: localePath(locale, "") },
+        { name: title },
+      ]}
+    />
     <h1>{title}</h1>
+    {
+      governingHtml && (
+        <aside
+          class="legal-governing-banner"
+          role="note"
+          set:html={governingHtml}
+        />
+      )
+    }
     <slot />
   </article>
 </BaseLayout>

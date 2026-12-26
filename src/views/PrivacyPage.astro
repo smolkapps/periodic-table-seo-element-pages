@@ -1,0 +1,40 @@
+---
+import InformationLayout from "../layouts/InformationLayout.astro";
+import {
+  DEFAULT_LOCALE,
+  formatTemplate,
+  getLocalePack,
+  localePath,
+  type LocaleCode,
+} from "../i18n";
+
+interface Props {
+  locale?: LocaleCode;
+}
+const { locale = DEFAULT_LOCALE } = Astro.props;
+const pack = getLocalePack(locale);
+const ui = pack.ui;
+
+const localPara2Html = formatTemplate(ui.privacyLocalPara2Html, {
+  savedHref: "/study/#/saved",
+});
+---
+
+<InformationLayout
+  title={ui.privacyTitle}
+  description={ui.privacyMetaDesc}
+  locale={locale}
+  governingEnglishPath={localePath(DEFAULT_LOCALE, "privacy/")}
+>
+  <p>{ui.privacyUpdated}</p>
+  <h2>{ui.privacyLocalHeading}</h2>
+  <p>{ui.privacyLocalPara1}</p>
+  <p set:html={localPara2Html} />
+  <h2>{ui.privacyAnalyticsHeading}</h2>
+  <p>{ui.privacyAnalyticsPara1}</p>
+  <p set:html={ui.privacyAnalyticsPara2Html} />
+  <h2>{ui.privacyExternalHeading}</h2>
+  <p>{ui.privacyExternalPara}</p>
+  <h2>{ui.privacyClassroomHeading}</h2>
+  <p set:html={ui.privacyClassroomParaHtml} />
+</InformationLayout>

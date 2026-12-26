@@ -1,19 +1,24 @@
 /**
- * Element-comparison logic — the testable heart of the compare feature.
+ * Element-comparison logic — pure, deterministic, and locale-aware.
  *
- * Everything the /compare page renders (server-side for the default trio, and
- * client-side when the user changes the selection) is derived from these pure
- * functions, so the side-by-side comparison is fully covered by unit tests
- * without a browser and never drifts between the static page and the live UI.
+ * Defaults to `EN_PACK` so unit tests and the default client bundle stay
+ * lightweight without bundling all 23 locale packs into browser JS.
  */
 
 import {
   ELEMENTS,
   type Element,
-  categoryLabel,
   getElementBySlug,
 } from "./elements";
-import { formatMass, highlightFor } from "./article";
+import {
+  categoryLabelFor,
+  formatMass,
+  highlightFor,
+} from "./article";
+import { densityForZ, formatDensityValue } from "../data/density";
+import { toSuperscriptConfig } from "../i18n/bidi";
+import { EN_PACK } from "../i18n/packs/en";
+import type { LocalePack } from "../i18n/types";
 
 /** How many elements can be compared at once (min 2 for a meaningful diff). */
 export const MIN_COMPARE = 2;
@@ -29,12 +34,7 @@ export const DEFAULT_COMPARE_SLUGS: readonly string[] = [
 /** One property row of the comparison table. */
 export interface ComparisonRow {
   label: string;
-  /** Rendered value per element, aligned to the comparison's element order. */
   values: string[];
-  /**
-   * Index of the element holding the greatest value for numeric rows, so the UI
-   * can highlight it. `null` for non-numeric rows or when the max is tied.
-   */
   maxIndex: number | null;
 }
 
@@ -43,7 +43,34 @@ export interface Comparison {
   rows: ComparisonRow[];
 }
 
-/** Numeric extractor per element, or null when the row isn't numerically rankable. */
+/** Compact JSON payload serialized onto localized /<locale>/compare/ pages. */
+export interface ClientCompareLocaleData {
+  code: string;
+  elementBasePath: string;
+  hintTwoDifferent: string;
+  hintAtLeastTwo: string;
+  fBlockLabel: string;
+  notEstablished: string;
+  antiquity: string;
+  names: Record<string, string>;
+  categories: Record<string, string>;
+  phases: Record<string, string>;
+  highlights: Record<string, string>;
+  factLabels: {
+    atomicNumber: string;
+    symbol: string;
+    atomicMass: string;
+    category: string;
+    group: string;
+    period: string;
+    phaseAtStp: string;
+    densityAtStp: string;
+    electronConfiguration: string;
+    discovered: string;
+    notability: string;
+  };
+}
+
 type Numeric = ((el: Element) => number) | null;
 
 interface RowSpec {
@@ -52,41 +79,27 @@ interface RowSpec {
   numeric: Numeric;
 }
 
-const ROW_SPECS: RowSpec[] = [
-  { label: "Atomic number", value: (e) => String(e.number), numeric: (e) => e.number },
-  { label: "Symbol", value: (e) => e.symbol, numeric: null },
-  { label: "Atomic mass", value: (e) => formatMass(e), numeric: (e) => e.atomicMass },
-  { label: "Category", value: (e) => categoryLabel(e.category), numeric: null },
-  // Group and Period are positional coordinates in the table, not "greater is
-  // better" quantities, so neither is highlighted. Keeping them consistent
-  // avoids implying that a higher period/group is somehow the "winning" value.
-  { label: "Group", value: (e) => (e.group !== null ? String(e.group) : "f-block"), numeric: null },
-  { label: "Period", value: (e) => String(e.period), numeric: null },
-  { label: "Phase at STP", value: (e) => capitalize(e.phase), numeric: null },
-  { label: "Electron configuration", value: (e) => e.electronConfig, numeric: null },
-  {
-    label: "Discovered",
-    value: (e) =>
-      e.discoveredYear !== null ? String(e.discoveredYear) : "Antiquity",
-    numeric: (e) => e.discoveredYear ?? -Infinity,
-  },
-  // The curated highlight (uses/notability) — deliberately distinct from the
-  // "Discovered" row above, which carries the discovery year/discoverer.
-  { label: "Notability", value: (e) => sentenceCase(highlightFor(e)), numeric: null },
-];
+const NO_TRAILING_PERIOD_CODES = new Set(["th"]);
+const CJK_FULL_STOP_CODES = new Set(["ja", "zh-Hans", "zh-Hant"]);
+const DANDA_CODES = new Set(["hi"]);
+const MYANMAR_STOP_CODES = new Set(["my"]);
 
-function capitalize(s: string): string {
-  return s.length === 0 ? s : s[0]!.toUpperCase() + s.slice(1);
+function sentenceCaseForLocale(s: string, code: string): string {
+  if (!s) return s;
+  const first = s[0]!;
+  const cased =
+    first.toLowerCase() !== first.toUpperCase()
+      ? first.toUpperCase() + s.slice(1)
+      : s;
+  if (/[.。।။]$/.test(cased) || NO_TRAILING_PERIOD_CODES.has(code)) {
+    return cased;
+  }
+  if (CJK_FULL_STOP_CODES.has(code)) return `${cased}。`;
+  if (DANDA_CODES.has(code)) return `${cased}।`;
+  if (MYANMAR_STOP_CODES.has(code)) return `${cased}။`;
+  return `${cased}.`;
 }
 
-function sentenceCase(s: string): string {
-  return capitalize(s) + (s.endsWith(".") ? "" : ".");
-}
-
-/**
- * Index of the single maximum in `nums`, or null when the list is empty or the
- * maximum is shared by more than one element (a tie has no clear "winner").
- */
 function argMax(nums: number[]): number | null {
   if (nums.length === 0) return null;
   let best = 0;
@@ -102,13 +115,86 @@ function argMax(nums: number[]): number | null {
   return ties > 0 ? null : best;
 }
 
-/**
- * Build the side-by-side comparison for a list of elements. Deterministic: the
- * same elements (in the same order) always produce the same rows, so the static
- * page and the interactive re-render agree exactly.
- */
-export function buildComparison(elements: Element[]): Comparison {
-  const rows: ComparisonRow[] = ROW_SPECS.map((spec) => {
+function rowSpecsFor(pack: LocalePack | ClientCompareLocaleData): RowSpec[] {
+  const isPack = "article" in pack;
+  const fl = isPack ? pack.article.factLabels : pack.factLabels;
+  const code = pack.code;
+  const fBlock = isPack
+    ? code === "en"
+      ? "f-block"
+      : pack.ui.elementFBlockLabel
+    : pack.fBlockLabel;
+  const notEst = isPack ? pack.article.notEstablished : pack.notEstablished;
+  const antiq = isPack ? pack.article.antiquity : pack.antiquity;
+
+  return [
+    {
+      label: fl.atomicNumber,
+      value: (e) => String(e.number),
+      numeric: (e) => e.number,
+    },
+    { label: fl.symbol, value: (e) => e.symbol, numeric: null },
+    {
+      label: fl.atomicMass,
+      value: (e) => formatMass(e),
+      numeric: (e) => e.atomicMass,
+    },
+    {
+      label: fl.category,
+      value: (e) =>
+        isPack
+          ? categoryLabelFor(e.category, pack)
+          : (pack.categories[e.category] ?? e.category),
+      numeric: null,
+    },
+    {
+      label: fl.group,
+      value: (e) => (e.group !== null ? String(e.group) : fBlock),
+      numeric: null,
+    },
+    { label: fl.period, value: (e) => String(e.period), numeric: null },
+    {
+      label: fl.phaseAtStp,
+      value: (e) => pack.phases[e.phase] ?? e.phase,
+      numeric: null,
+    },
+    {
+      label: fl.densityAtStp,
+      value: (e) => formatDensityValue(e.number) ?? notEst,
+      numeric: (e) => densityForZ(e.number) ?? -Infinity,
+    },
+    {
+      label: fl.electronConfiguration,
+      value: (e) =>
+        code === "en" ? e.electronConfig : toSuperscriptConfig(e.electronConfig),
+      numeric: null,
+    },
+    {
+      label: fl.discovered,
+      value: (e) =>
+        e.discoveredYear !== null ? String(e.discoveredYear) : antiq,
+      numeric: (e) => e.discoveredYear ?? -Infinity,
+    },
+    {
+      label: fl.notability,
+      value: (e) =>
+        sentenceCaseForLocale(
+          isPack
+            ? highlightFor(e, pack)
+            : (pack.highlights[e.symbol] ?? e.name),
+          code,
+        ),
+      numeric: null,
+    },
+  ];
+}
+
+export function buildComparison(
+  elements: Element[],
+  pack: LocalePack | ClientCompareLocaleData = EN_PACK,
+): Comparison {
+  const specs = rowSpecsFor(pack);
+  const rows: ComparisonRow[] = specs.map((spec) => {
     const values = elements.map(spec.value);
     const maxIndex =
       spec.numeric && elements.length > 1
@@ -119,11 +205,39 @@ export function buildComparison(elements: Element[]): Comparison {
   return { elements, rows };
 }
 
-/**
- * Resolve a list of URL-supplied slugs into a valid, de-duplicated element list,
- * capped at MAX_COMPARE. Unknown slugs are dropped. If nothing valid resolves,
- * falls back to the default trio so the page always renders a comparison.
- */
+export function toClientCompareLocaleData(
+  pack: LocalePack,
+  elementBasePath: string,
+): ClientCompareLocaleData {
+  const fl = pack.article.factLabels;
+  return {
+    code: pack.code,
+    elementBasePath,
+    hintTwoDifferent: pack.ui.compareHintTwoDifferent,
+    hintAtLeastTwo: pack.ui.compareHintAtLeastTwo,
+    fBlockLabel: pack.code === "en" ? "f-block" : pack.ui.elementFBlockLabel,
+    notEstablished: pack.article.notEstablished,
+    antiquity: pack.article.antiquity,
+    names: { ...pack.names },
+    categories: { ...pack.categories },
+    phases: { ...pack.phases },
+    highlights: { ...pack.highlights },
+    factLabels: {
+      atomicNumber: fl.atomicNumber,
+      symbol: fl.symbol,
+      atomicMass: fl.atomicMass,
+      category: fl.category,
+      group: fl.group,
+      period: fl.period,
+      phaseAtStp: fl.phaseAtStp,
+      densityAtStp: fl.densityAtStp,
+      electronConfiguration: fl.electronConfiguration,
+      discovered: fl.discovered,
+      notability: fl.notability,
+    },
+  };
+}
+
 export function resolveComparisonSlugs(slugs: string[]): Element[] {
   const seen = new Set<string>();
   const out: Element[] = [];
@@ -142,5 +256,4 @@ export function resolveComparisonSlugs(slugs: string[]): Element[] {
   return out;
 }
 
-/** All elements ordered by atomic number — used to populate the pickers. */
 export const COMPARE_OPTIONS: readonly Element[] = ELEMENTS;

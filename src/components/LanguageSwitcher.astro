@@ -1,0 +1,100 @@
+---
+import {
+  ACTIVE,
+  byCode,
+  localePath,
+  type LocaleCode,
+} from "../i18n";
+
+interface Props {
+  locale: LocaleCode;
+  routeKey: string;
+  label: string;
+}
+
+const { locale, routeKey, label } = Astro.props;
+const current = byCode(locale);
+---
+
+<details class="lang-switcher js-lang-switcher">
+  <summary
+    class="icon-btn lang-summary"
+    aria-label={`${label}: ${current.native}`}
+  >
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="12" r="10"></circle>
+      <path d="M2 12h20"></path>
+      <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+    </svg>
+    <span class="lang-current">{current.native}</span>
+    <svg
+      class="lang-chevron"
+      width="12"
+      height="12"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <polyline points="6 9 12 15 18 9"></polyline>
+    </svg>
+  </summary>
+
+  <div class="lang-menu" role="region" aria-label={label}>
+    <ul class="lang-list">
+      {
+        ACTIVE.map((item) => {
+          const isCurrent = item.code === locale;
+          return (
+            <li>
+              <a
+                href={localePath(item.code, routeKey)}
+                lang={item.code}
+                dir={item.dir}
+                hreflang={item.code}
+                class={isCurrent ? "lang-link active" : "lang-link"}
+                aria-current={isCurrent ? "true" : undefined}
+              >
+                <span class="lang-native">{item.native}</span>
+                <span class="lang-code">{item.code}</span>
+              </a>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </div>
+</details>
+
+<script>
+  for (const details of document.querySelectorAll<HTMLDetailsElement>(
+    ".js-lang-switcher",
+  )) {
+    const summary = details.querySelector("summary");
+    details.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && details.open) {
+        e.preventDefault();
+        details.open = false;
+        summary?.focus();
+      }
+    });
+    document.addEventListener("click", (e) => {
+      if (details.open && !details.contains(e.target as Node)) {
+        details.open = false;
+      }
+    });
+  }
+</script>

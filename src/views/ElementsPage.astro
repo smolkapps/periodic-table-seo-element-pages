@@ -1,0 +1,85 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { elementsByCategory, CATEGORY_META } from "../lib/elements";
+import {
+  categoryLabelFor,
+  elementNameFor,
+  formatMass,
+} from "../lib/article";
+import {
+  DEFAULT_LOCALE,
+  getLocalePack,
+  localeAbsUrl,
+  localePath,
+  type LocaleCode,
+} from "../i18n";
+
+interface Props {
+  locale?: LocaleCode;
+}
+const { locale = DEFAULT_LOCALE } = Astro.props;
+const pack = getLocalePack(locale);
+const ui = pack.ui;
+const grouped = elementsByCategory();
+
+const itemList = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: ui.elementsItemListName,
+  inLanguage: locale,
+  itemListElement: [...grouped.values()].flat().map((el) => ({
+    "@type": "ListItem",
+    position: el.number,
+    url: localeAbsUrl(locale, `element/${el.slug}/`),
+    name: elementNameFor(el, pack),
+  })),
+};
+---
+
+<BaseLayout
+  title={ui.elementsMetaTitle}
+  description={ui.elementsMetaDesc}
+  locale={locale}
+  jsonLd={itemList}
+>
+  <div class="container">
+    <div class="hero-copy">
+      <h1>{ui.elementsHeading}</h1>
+      <p>{ui.elementsLead}</p>
+    </div>
+
+    {
+      [...grouped.entries()].map(([cat, els]) =>
+        els.length === 0 ? null : (
+          <section style="margin-block:2rem;">
+            <h2
+              class="cat-heading"
+              style={`--cat-border:var(${CATEGORY_META[cat].cssVar});`}
+            >
+              {categoryLabelFor(cat, pack)}
+              <span style="color:var(--ink-faint);font-weight:400;font-size:.9rem;">
+                {" "}
+                ({els.length})
+              </span>
+            </h2>
+            <ul style="list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.4rem 1rem;padding:0;margin-top:.75rem;">
+              {els.map((el) => (
+                <li>
+                  <a href={localePath(locale, `element/${el.slug}/`)}>
+                    <strong dir="ltr">{el.symbol}</strong>{" "}
+                    {elementNameFor(el, pack)}{" "}
+                    <span style="color:var(--ink-faint);">
+                      <bdi dir="ltr">
+                        {el.number} · {formatMass(el)}
+                      </bdi>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ),
+      )
+    }
+  </div>
+</BaseLayout>

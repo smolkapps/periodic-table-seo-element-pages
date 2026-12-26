@@ -1,26 +1,13 @@
 /**
- * Client-side glue for the interactive periodic table on the home page.
+ * Client-side glue for the interactive periodic table on `/` and `/<locale>/`.
  *
- * Behaviour:
- *  - Filter cells live by name/symbol/number/category, with a match count and
- *    an explicit "no matches" empty state (Escape clears the filter).
- *  - Roving-tabindex keyboard navigation: the table is one tab stop; arrow
- *    keys / Home / End move between element cells (logic in ../lib/grid-nav.ts).
- *  - Click a cell -> open the slide-in "more info" panel and embed THAT
- *    element's article by fetching its own static page (/element/<slug>) and
- *    lifting its <article> markup. The dedicated page is the single source of
- *    truth, so the panel never drifts from the indexable content.
- *  - Panel header controls (right-aligned): Share (Web Share API + clipboard
- *    fallback) and "Show more →" (link to the full element page).
- *  - The panel is a modal dialog: `inert` while closed, focus is trapped while
- *    open, and Escape / backdrop / close button dismiss it and restore focus.
- *
- * All element-specific logic that can be pure lives in ../lib/share.ts and
- * ../lib/grid-nav.ts, which are unit-tested. This file is the thin DOM layer.
+ * Reads localized templates and the localized `/element/` base path from
+ * `data-*` attributes emitted by `PeriodicTable.astro` / `HomePage.astro`,
+ * falling back to English defaults when omitted (e.g. in JSDOM unit tests).
  */
 
 import { SITE } from "../config";
-import { shareOrCopy, shareFeedback, type SharePayload } from "../lib/share";
+import { shareOrCopy, shareFeedback, type SharePayload, type ShareOutcome } from "../lib/share";
 import {
   isNavKey,
   nextCellIndex,
@@ -43,6 +30,12 @@ interface PanelState {
 
 const articleCache = new Map<string, string>();
 
+function tpl(template: string, vars: Record<string, string | number>): string {
+  return template.replace(/\{(\w+)\}/g, (m, k: string) =>
+    Object.prototype.hasOwnProperty.call(vars, k) ? String(vars[k]) : m,
+  );
+}
+
 export function initInteractiveTable(): void {
   const search = document.querySelector<HTMLInputElement>("#pt-search");
   const searchStatus = document.querySelector<HTMLElement>(".js-search-status");
@@ -62,10 +55,44 @@ export function initInteractiveTable(): void {
 
   if (!panel || !backdrop || !panelBody) return;
 
+  const elementBase =
+    panel.dataset.elementBase ?? `${import.meta.env.BASE_URL || "/"}element/`;
+  const msgNoMatches =
+    table?.dataset.msgNoMatches ??
+    "No elements match “{query}”. Press Escape to clear.";
+  const msgShownCount =
+    table?.dataset.msgShownCount ?? "{shown} of {total} elements shown";
+  const msgElementSub = panel.dataset.msgElementSub ?? "Element {number}";
+  const msgLoading = panel.dataset.msgLoading ?? "Loading article…";
+  const msgUnavailable =
+    panel.dataset.msgUnavailable ??
+    "Article unavailable. Open the full page instead.";
+  const msgLoadError =
+    panel.dataset.msgLoadError ??
+    "Could not load the article here. Use “Show more →” to open the full page.";
+  const shareTitleTpl =
+    panel.dataset.shareTitleTpl ??
+    `{name} ({symbol}): Electron Configuration, Properties & Quiz | ${SITE.name}`;
+  const shareTextTpl =
+    panel.dataset.shareTextTpl ??
+    "{name}: element {number} on the periodic table.";
+
+  function localizedToast(outcome: ShareOutcome): string {
+    if (outcome === "shared" && toast?.dataset.msgShared) {
+      return toast.dataset.msgShared;
+    }
+    if (outcome === "copied" && toast?.dataset.msgCopied) {
+      return toast.dataset.msgCopied;
+    }
+    if (outcome === "unavailable" && toast?.dataset.msgUnavailable) {
+      return toast.dataset.msgUnavailable;
+    }
+    return shareFeedback(outcome);
+  }
+
   let lastFocused: HTMLElement | null = null;
   let current: PanelState | null = null;
 
-  // ---- Roving-tabindex keyboard navigation over the grid ----
   const navCells = (): NavCell[] =>
     cells.map((c) => ({
       x: Number(c.dataset.x),
@@ -95,8 +122,6 @@ export function initInteractiveTable(): void {
     cells[to]?.focus();
   });
 
-  // Clicking (or programmatically focusing) a cell makes it the tab stop, so
-  // tabbing away and back returns to where the user left off.
   table?.addEventListener("focusin", (e) => {
     const target = e.target as HTMLElement;
     if (!target.classList.contains("js-cell")) return;
@@ -104,7 +129,6 @@ export function initInteractiveTable(): void {
     if (i !== -1) setTabStop(i);
   });
 
-  // ---- Live filter ----
   function applyFilter(): void {
     if (!search) return;
     const q = search.value.trim().toLowerCase();
@@ -114,18 +138,15 @@ export function initInteractiveTable(): void {
       cell.hidden = q.length > 0 && !hay.includes(q);
       if (!cell.hidden) shown++;
     }
-    // Hide the decorative f-block placeholders while a filter is active — a
-    // handful of matches next to dashed "57–71" boxes reads as clutter.
     table?.classList.toggle("filtering", q.length > 0);
     if (searchStatus) {
       searchStatus.textContent =
         q.length === 0
           ? ""
           : shown === 0
-            ? `No elements match “${search.value.trim()}”. Press Escape to clear.`
-            : `${shown} of ${cells.length} elements shown`;
+            ? tpl(msgNoMatches, { query: search.value.trim() })
+            : tpl(msgShownCount, { shown, total: cells.length });
     }
-    // Keep the tab stop on a visible cell so keyboard users can reach results.
     const stop = cells.findIndex((c) => c.tabIndex === 0);
     if (stop === -1 || cells[stop]!.hidden) {
       const first = firstVisibleIndex(navCells());
@@ -142,7 +163,6 @@ export function initInteractiveTable(): void {
     }
   });
 
-  // ---- Toast helper ----
   let toastTimer: ReturnType<typeof setTimeout> | undefined;
   function showToast(msg: string): void {
     if (!toast) return;
@@ -152,16 +172,19 @@ export function initInteractiveTable(): void {
     toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
   }
 
-  // ---- Panel open/close ----
+  function elementHref(slug: string): string {
+    return `${elementBase}${slug}/`;
+  }
+
   function openPanel(state: PanelState, trigger: HTMLElement): void {
     current = state;
-    // Automatic event attributes on links navigate after tracking, overriding
-    // the drawer's progressive enhancement. Record the activation directly.
     window.umami?.track("element-open", { element: state.slug });
     lastFocused = trigger;
     if (panelTitle) panelTitle.textContent = `${state.name} (${state.symbol})`;
-    if (panelSub) panelSub.textContent = `Element ${state.number}`;
-    if (panelMore) panelMore.href = `/element/${state.slug}/`;
+    if (panelSub) {
+      panelSub.textContent = tpl(msgElementSub, { number: state.number });
+    }
+    if (panelMore) panelMore.href = elementHref(state.slug);
 
     backdrop!.classList.add("open");
     panel!.classList.add("open");
@@ -181,7 +204,6 @@ export function initInteractiveTable(): void {
     lastFocused?.focus();
   }
 
-  // Trap Tab inside the open dialog (aria-modal promises this).
   panel.addEventListener("keydown", (e) => {
     if (e.key !== "Tab") return;
     const focusables = Array.from(
@@ -201,40 +223,53 @@ export function initInteractiveTable(): void {
     }
   });
 
-  // ---- Embed the element's article by fetching its dedicated page ----
   async function loadArticle(slug: string): Promise<void> {
     if (!panelBody) return;
-    const cached = articleCache.get(slug);
+    const url = elementHref(slug);
+    const cached = articleCache.get(url);
     if (cached) {
       panelBody.innerHTML = cached;
       return;
     }
-    panelBody.innerHTML = '<p class="loading">Loading article…</p>';
+    const p = document.createElement("p");
+    p.className = "loading";
+    p.textContent = msgLoading;
+    panelBody.replaceChildren(p);
     try {
-      const res = await fetch(`/element/${slug}/`, { credentials: "same-origin" });
+      const res = await fetch(url, { credentials: "same-origin" });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const html = await res.text();
       const doc = new DOMParser().parseFromString(html, "text/html");
       const article = doc.querySelector(".article");
-      const markup = article
-        ? article.outerHTML
-        : "<p>Article unavailable. Open the full page instead.</p>";
-      articleCache.set(slug, markup);
-      // Only write if the user hasn't navigated to a different element.
-      if (current?.slug === slug) panelBody.innerHTML = markup;
+      if (article) {
+        const markup = article.outerHTML;
+        articleCache.set(url, markup);
+        if (current?.slug === slug) panelBody.innerHTML = markup;
+      } else if (current?.slug === slug) {
+        const fallback = document.createElement("p");
+        fallback.textContent = msgUnavailable;
+        panelBody.replaceChildren(fallback);
+      }
     } catch {
       if (current?.slug === slug) {
-        panelBody.innerHTML =
-          '<p>Could not load the article here. Use “Show more →” to open the full page.</p>';
+        const err = document.createElement("p");
+        err.textContent = msgLoadError;
+        panelBody.replaceChildren(err);
       }
     }
   }
 
-  // ---- Wire cells ----
   for (const cell of cells) {
     cell.addEventListener("click", (event) => {
-      // Keep real links available to crawlers, no-JS users and new-tab gestures.
-      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+      ) {
+        return;
+      }
       event.preventDefault();
       openPanel(
         {
@@ -248,42 +283,38 @@ export function initInteractiveTable(): void {
     });
   }
 
-  // ---- Share from panel ----
   panelShare?.addEventListener("click", async () => {
     if (!current) return;
     const payload: SharePayload = {
-      title: `${current.name} (${current.symbol}): Electron Configuration, Properties & Quiz | ${SITE.name}`,
-      text: `${current.name}: element ${current.number} on the periodic table.`,
-      // import.meta.env.BASE_URL (= the Astro `base`, e.g. /apps/periodic-table/)
-      // is inlined at build time; include it so the shared link keeps the
-      // deployment subpath instead of resolving to the origin root.
-      url: new URL(
-        `${import.meta.env.BASE_URL}element/${current.slug}/`,
-        window.location.origin,
-      ).href,
+      title: tpl(shareTitleTpl, {
+        name: current.name,
+        symbol: current.symbol,
+        number: current.number,
+      }),
+      text: tpl(shareTextTpl, {
+        name: current.name,
+        symbol: current.symbol,
+        number: current.number,
+      }),
+      url: new URL(elementHref(current.slug), window.location.origin).href,
     };
     const outcome = await shareOrCopy(navigator, payload);
-    showToast(shareFeedback(outcome));
+    showToast(localizedToast(outcome));
   });
 
-  // ---- Dismiss ----
   panelClose?.addEventListener("click", closePanel);
   backdrop.addEventListener("click", closePanel);
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && panel.classList.contains("open")) closePanel();
   });
 
-  // ---- Standalone share buttons elsewhere on the page (element pages reuse this) ----
   wireStandaloneShareButtons(showToast);
 }
 
-/**
- * Wire any `.js-share` buttons (used on element detail pages). Reads the share
- * payload from data-* attributes. Exposed so element pages can call it too.
- */
 export function wireStandaloneShareButtons(
   showToast: (msg: string) => void,
 ): void {
+  const toast = document.querySelector<HTMLElement>(".js-toast");
   const buttons = document.querySelectorAll<HTMLButtonElement>(".js-share");
   for (const btn of buttons) {
     btn.addEventListener("click", async () => {
@@ -293,7 +324,15 @@ export function wireStandaloneShareButtons(
         url: btn.dataset.shareUrl ?? window.location.href,
       };
       const outcome = await shareOrCopy(navigator, payload);
-      showToast(shareFeedback(outcome));
+      const msg =
+        outcome === "shared" && toast?.dataset.msgShared
+          ? toast.dataset.msgShared
+          : outcome === "copied" && toast?.dataset.msgCopied
+            ? toast.dataset.msgCopied
+            : outcome === "unavailable" && toast?.dataset.msgUnavailable
+              ? toast.dataset.msgUnavailable
+              : shareFeedback(outcome);
+      showToast(msg);
     });
   }
 }

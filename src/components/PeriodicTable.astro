@@ -1,42 +1,86 @@
 ---
 import { buildGrid, CATEGORY_META, type Element } from "../lib/elements";
+import { categoryLabelFor, elementNameFor } from "../lib/article";
+import {
+  DEFAULT_LOCALE,
+  formatTemplate,
+  getLocalePack,
+  isRtl,
+  localePath,
+  type LocaleCode,
+} from "../i18n";
 
+interface Props {
+  locale?: LocaleCode;
+}
+const { locale = DEFAULT_LOCALE } = Astro.props;
+const pack = getLocalePack(locale);
+const rtl = isRtl(locale);
 const grid = buildGrid();
 
-// Build a CSS custom property string per cell for its grid coords + accent.
 function cellStyle(el: Element): string {
   const accent = CATEGORY_META[el.category].cssVar;
   return `--x:${el.xpos};--y:${el.ypos};--cell-accent:var(${accent});`;
 }
+
+function searchHaystack(el: Element): string {
+  const locName = elementNameFor(el, pack);
+  const locCat = categoryLabelFor(el.category, pack);
+  const alias = pack.searchAliases?.[el.symbol] ?? "";
+  return [
+    locName,
+    el.name,
+    el.symbol,
+    String(el.number),
+    locCat,
+    CATEGORY_META[el.category].label,
+    alias,
+  ]
+    .filter(Boolean)
+    .join(" ")
+    .toLowerCase();
+}
 ---
 
 <div class="pt-scroll">
-  {/* role="group" (not ARIA grid): these are element links laid out with CSS
-      grid; table-ui.ts adds roving-tabindex arrow-key navigation on top. */}
-  <div class="periodic-table js-periodic-table" role="group" aria-label="Periodic table of the elements">
+  <div
+    class="periodic-table js-periodic-table"
+    role="group"
+    aria-label={pack.ui.periodicTableAria}
+    data-msg-no-matches={pack.ui.searchNoMatches}
+    data-msg-shown-count={pack.ui.searchShownCount}
+  >
     {
-      grid.map(({ element }) => (
-        <a
-          href={`/element/${element.slug}/`}
-          class="pt-cell js-cell"
-          style={cellStyle(element)}
-          data-slug={element.slug}
-          data-symbol={element.symbol}
-          data-number={element.number}
-          data-name={element.name}
-          data-x={element.xpos}
-          data-y={element.ypos}
-          data-search={`${element.name} ${element.symbol} ${element.number} ${CATEGORY_META[element.category].label}`.toLowerCase()}
-          aria-label={`${element.name}, symbol ${element.symbol}, atomic number ${element.number}. Open details.`}
-        >
-          <span class="num">{element.number}</span>
-          <span class="sym">{element.symbol}</span>
-          <span class="nm">{element.name}</span>
-        </a>
-      ))
+      grid.map(({ element }) => {
+        const displayName = elementNameFor(element, pack);
+        return (
+          <a
+            href={localePath(locale, `element/${element.slug}/`)}
+            class="pt-cell js-cell"
+            style={cellStyle(element)}
+            data-slug={element.slug}
+            data-symbol={element.symbol}
+            data-number={element.number}
+            data-name={displayName}
+            data-x={element.xpos}
+            data-y={element.ypos}
+            data-search={searchHaystack(element)}
+            aria-label={formatTemplate(pack.ui.cellAriaTemplate, {
+              name: displayName,
+              symbol: element.symbol,
+              number: element.number,
+            })}
+          >
+            <span class="num">{element.number}</span>
+            <span class="sym">{element.symbol}</span>
+            <span class="nm" dir={rtl ? "rtl" : undefined}>
+              {displayName}
+            </span>
+          </a>
+        );
+      })
     }
 
-    {/* Detached f-block leader placeholders in the main body. */}
     <div class="pt-placeholder" style="--x:3;--y:6;" aria-hidden="true">57–71</div>
     <div class="pt-placeholder" style="--x:3;--y:7;" aria-hidden="true">89–103</div>
     <div class="fblock-spacer" style="grid-row:8;" aria-hidden="true"></div>

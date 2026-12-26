@@ -1,27 +1,49 @@
 ---
+import { SITE } from "../config";
 import type { Element } from "../lib/elements";
-import { buildShareData } from "../lib/elements";
-import { absUrl } from "../config";
+import {
+  categoryLabelFor,
+  elementNameFor,
+  elementPageTitle,
+} from "../lib/article";
+import {
+  DEFAULT_LOCALE,
+  formatTemplate,
+  getLocalePack,
+  localeAbsUrl,
+  type LocaleCode,
+} from "../i18n";
 
 interface Props {
   element: Element;
-  /** Visible label; defaults to "Share". */
   label?: string;
+  locale?: LocaleCode;
 }
-const { element, label = "Share" } = Astro.props;
-// Pass the origin WITH the deployment base so the shared/copied link resolves
-// to the canonical subpath (/apps/periodic-table/element/<slug>/), not the
-// origin root. absUrl() ends with "/"; buildShareData trims it before appending.
-const share = buildShareData(element, absUrl());
+const { element, locale = DEFAULT_LOCALE, label } = Astro.props;
+const pack = getLocalePack(locale);
+const displayName = elementNameFor(element, pack);
+const catLabel = categoryLabelFor(element.category, pack);
+const visibleLabel = label ?? pack.ui.elementShareButton;
+const shareTitle = `${elementPageTitle(element, pack)} | ${SITE.name}`;
+const shareText = formatTemplate(pack.ui.elementShareTextTemplate, {
+  name: displayName,
+  number: element.number,
+  category: locale === "en" ? catLabel.toLowerCase() : catLabel,
+  mass: element.atomicMass,
+});
+const shareUrl = localeAbsUrl(locale, `element/${element.slug}/`);
+const shareAria = formatTemplate(pack.ui.elementShareAria, {
+  name: displayName,
+});
 ---
 
 <button
   class="icon-btn js-share"
   type="button"
-  data-share-title={share.title}
-  data-share-text={share.text}
-  data-share-url={share.url}
-  aria-label={`Share ${element.name}`}
+  data-share-title={shareTitle}
+  data-share-text={shareText}
+  data-share-url={shareUrl}
+  aria-label={shareAria}
 >
   <svg
     width="15"
@@ -40,5 +62,5 @@ const share = buildShareData(element, absUrl());
     <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
     <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
   </svg>
-  {label}
+  {visibleLabel}
 </button>

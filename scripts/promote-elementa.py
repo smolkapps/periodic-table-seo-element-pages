@@ -91,10 +91,17 @@ def main():
                     raise RuntimeError('Public icon MIME mismatch: ' + name)
                 if name.endswith('.webmanifest') and mime != 'application/manifest+json':
                     raise RuntimeError('Public manifest MIME mismatch')
-            for name in ['/', '/study/', '/element/oxygen/']:
+            html_routes = ['/', '/study/', '/element/oxygen/',
+                           *[f'/{loc}/' for loc in ('ar', 'he', 'zh-Hant', 'my') if f'{loc}/index.html' in manifest['files']]]
+            for name in html_routes:
                 data, mime = fetch(name + '?revision=' + revision)
                 if mime != 'text/html' or b'<title>' not in data:
                     raise RuntimeError('Public page check failed: ' + name)
+            for mirror in ['llms.txt', 'index.json']:
+                if mirror in manifest['files']:
+                    data, _ = fetch('/' + mirror + '?revision=' + revision)
+                    if hashlib.sha256(data).hexdigest() != manifest['files'][mirror]:
+                        raise RuntimeError('Public mirror mismatch: ' + mirror)
         except Exception:
             try:
                 exchange(stage, LIVE)

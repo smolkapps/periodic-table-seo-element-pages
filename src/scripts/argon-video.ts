@@ -8,13 +8,20 @@ export function initArgonVideos(root: ParentNode = document): void {
     const label = section.querySelector<HTMLElement>("[data-video-label]");
     if (!button || !player || !host || !status || !label) continue;
 
+    const msgLoading = section.dataset.msgLoading ?? "Starting the video…";
+    const msgPlaying = section.dataset.msgPlaying ?? "Playing video.";
+    const msgFailed =
+      section.dataset.msgFailed ??
+      "The video couldn’t start. Try again, use its controls, or watch the original on X.";
+    const msgRetry = section.dataset.msgRetry ?? "Try again";
+
     const showFailure = () => {
       host.setAttribute("aria-busy", "false");
-      status.textContent = "The video couldn’t start. Try again, use its controls, or watch the original on X.";
+      status.textContent = msgFailed;
       button.disabled = false;
       button.hidden = false;
       button.classList.add("retry-video");
-      label.textContent = "Try again";
+      label.textContent = msgRetry;
     };
 
     button.addEventListener("click", () => {
@@ -22,9 +29,7 @@ export function initArgonVideos(root: ParentNode = document): void {
       button.hidden = true;
       player.hidden = false;
       host.setAttribute("aria-busy", "true");
-      status.textContent = "Starting the video…";
-      // Assign no source until the user asks, then play in this same event.
-      // The hosting page uses no-referrer for this public CDN's media requests.
+      status.textContent = msgLoading;
       if (!player.getAttribute("src")) player.src = player.dataset.videoSource!;
       else if (player.error) player.load();
       player.focus({ preventScroll: true });
@@ -36,15 +41,18 @@ export function initArgonVideos(root: ParentNode = document): void {
         host.setAttribute("aria-busy", "false");
         button.disabled = false;
         button.hidden = true;
-        status.textContent = "Playing video.";
+        status.textContent = msgPlaying;
       }
     });
     player.addEventListener("pause", () => {
-      if (player.currentTime > 0 && !player.ended) status.textContent = "Paused. Use the video controls to resume.";
+      if (player.currentTime > 0 && !player.ended && !section.dataset.msgPlaying) {
+        status.textContent = "Paused. Use the video controls to resume.";
+      }
     });
-    player.addEventListener("ended", () => { status.textContent = "Video finished."; });
+    player.addEventListener("ended", () => {
+      if (!section.dataset.msgPlaying) status.textContent = "Video finished.";
+    });
     player.addEventListener("error", showFailure);
-    // Do not offer a dead first click while the deferred module initializes.
     button.disabled = false;
   }
 }

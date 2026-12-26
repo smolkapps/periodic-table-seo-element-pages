@@ -1,0 +1,22 @@
+---
+import ElementDetailPage from "../../../views/ElementDetailPage.astro";
+import { ELEMENTS, type Element } from "../../../lib/elements";
+import { NON_DEFAULT_LOCALES, type LocaleCode } from "../../../i18n";
+
+export function getStaticPaths() {
+  return NON_DEFAULT_LOCALES.flatMap((locale) =>
+    ELEMENTS.map((element) => ({
+      params: { locale, slug: element.slug },
+      props: { locale, element },
+    })),
+  );
+}
+
+interface Props {
+  locale: LocaleCode;
+  element: Element;
+}
+const { locale, element } = Astro.props;
+---
+
+<ElementDetailPage element={element} locale={locale} />

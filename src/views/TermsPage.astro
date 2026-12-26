@@ -1,0 +1,45 @@
+---
+import InformationLayout from "../layouts/InformationLayout.astro";
+import {
+  DEFAULT_LOCALE,
+  formatTemplate,
+  getLocalePack,
+  localePath,
+  type LocaleCode,
+} from "../i18n";
+
+interface Props {
+  locale?: LocaleCode;
+}
+const { locale = DEFAULT_LOCALE } = Astro.props;
+const pack = getLocalePack(locale);
+const ui = pack.ui;
+
+const backupsHtml = formatTemplate(ui.termsBackupsParaHtml, {
+  savedHref: "/study/#/saved",
+});
+const contactHtml = formatTemplate(ui.termsContactParaHtml, {
+  privacyHref: localePath(locale, "privacy/"),
+});
+---
+
+<InformationLayout
+  title={ui.termsTitle}
+  description={ui.termsMetaDesc}
+  locale={locale}
+  governingEnglishPath={localePath(DEFAULT_LOCALE, "terms/")}
+>
+  <p>{ui.termsUpdated}</p>
+  <h2>{ui.termsEduHeading}</h2>
+  <p>{ui.termsEduPara}</p>
+  <h2>{ui.termsDataHeading}</h2>
+  <p>{ui.termsDataPara}</p>
+  <h2>{ui.termsBackupsHeading}</h2>
+  <p set:html={backupsHtml} />
+  <h2>{ui.termsSourceHeading}</h2>
+  <p set:html={ui.termsSourceParaHtml} />
+  <h2>{ui.termsWarrantyHeading}</h2>
+  <p>{ui.termsWarrantyPara}</p>
+  <h2>{ui.termsContactHeading}</h2>
+  <p set:html={contactHtml} />
+</InformationLayout>

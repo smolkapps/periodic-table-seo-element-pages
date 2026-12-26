@@ -1,0 +1,222 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PeriodicTable from "../components/PeriodicTable.astro";
+import ArgonVideo from "../components/ArgonVideo.astro";
+import { SITE } from "../config";
+import { ELEMENTS, CATEGORY_META, type Category } from "../lib/elements";
+import { categoryLabelFor, elementNameFor } from "../lib/article";
+import {
+  DEFAULT_LOCALE,
+  getLocalePack,
+  localeAbsUrl,
+  localePath,
+  type LocaleCode,
+} from "../i18n";
+
+interface Props {
+  locale?: LocaleCode;
+}
+const { locale = DEFAULT_LOCALE } = Astro.props;
+const pack = getLocalePack(locale);
+const ui = pack.ui;
+
+const cats = Object.entries(CATEGORY_META) as [
+  Category,
+  (typeof CATEGORY_META)[Category],
+][];
+
+const webSite = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: SITE.name,
+  alternateName: ui.siteTitle,
+  description: ui.siteDescription,
+  inLanguage: locale,
+  url: localeAbsUrl(locale, ""),
+};
+
+const itemList = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: ui.elementsItemListName,
+  numberOfItems: ELEMENTS.length,
+  itemListElement: ELEMENTS.map((el) => ({
+    "@type": "ListItem",
+    position: el.number,
+    url: localeAbsUrl(locale, `element/${el.slug}/`),
+    name: elementNameFor(el, pack),
+  })),
+};
+
+const shareTitleTpl = `${pack.article.pageTitle("{name}", "{symbol}")} | ${SITE.name}`;
+const shareTextTpl = ui.elementShareTextTemplate
+  .replace(", {category}", "")
+  .replace("، {category}", "")
+  .replace("、{category}", "")
+  .replace(", atomic mass {mass}", "")
+  .replace(/\{mass\}|\{category\}/g, "")
+  .trim();
+---
+
+<BaseLayout
+  title={SITE.name}
+  description={ui.siteDescription}
+  locale={locale}
+  jsonLd={[webSite, itemList]}
+  referrerPolicy="no-referrer"
+>
+  <div class="container">
+    <div class="hero-copy">
+      <h1>{ui.homeHeroTitle}</h1>
+      <p>{ui.homeHeroLead}</p>
+      <div class="study-actions" aria-label={ui.homeExploreLabLabel}>
+        <a
+          class="icon-btn study-primary"
+          href="/study/#/practice?focus=trends&count=5"
+          data-umami-event="practice-open"
+        >{ui.homeCtaQuiz} <span class="ix" aria-hidden="true">→</span></a>
+        <a class="icon-btn" href="/study/#/?element=oxygen">{ui.homeCtaAtom}</a>
+        <a class="icon-btn" href="/study/#/compare?ids=iron,gold,oxygen">{ui.homeCtaCompare}</a>
+      </div>
+    </div>
+
+    <section class="study-features" aria-label={ui.homeFeaturesLabel}>
+      <a href="/study/#/?element=oxygen">
+        <strong>{ui.homeFeature1Title}</strong>
+        <span>{ui.homeFeature1Desc}</span>
+      </a>
+      <a href="/study/#/practice">
+        <strong>{ui.homeFeature2Title}</strong>
+        <span>{ui.homeFeature2Desc}</span>
+      </a>
+      <a href="/study/#/saved">
+        <strong>{ui.homeFeature3Title}</strong>
+        <span>{ui.homeFeature3Desc}</span>
+      </a>
+    </section>
+
+    <ArgonVideo locale={locale} />
+
+    <h2 class="reference-heading">{ui.homeLookupHeading}</h2>
+
+    <div class="search-box">
+      <label for="pt-search" class="visually-hidden">{ui.searchLabel}</label>
+      <input
+        id="pt-search"
+        type="search"
+        placeholder={ui.searchPlaceholder}
+        autocomplete="off"
+      />
+      <p class="search-status js-search-status" role="status" aria-live="polite"></p>
+    </div>
+
+    <PeriodicTable locale={locale} />
+
+    <div class="legend" aria-label={ui.legendAria}>
+      {
+        cats.map(([cat, meta]) => (
+          <span class="legend-item" data-category={cat}>
+            <span
+              class="legend-swatch"
+              style={`--swatch:var(${meta.cssVar});`}
+            />
+            {categoryLabelFor(cat, pack)}
+          </span>
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="panel-backdrop js-backdrop"></div>
+  <aside
+    class="info-panel js-panel"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="panel-title"
+    data-element-base={localePath(locale, "element/")}
+    data-msg-element-sub={ui.panelElementSub}
+    data-msg-loading={ui.panelLoading}
+    data-msg-unavailable={ui.panelUnavailable}
+    data-msg-load-error={ui.panelLoadError}
+    data-share-title-tpl={shareTitleTpl}
+    data-share-text-tpl={locale === "en" ? "{name}: element {number} on the periodic table." : shareTextTpl}
+    inert
+  >
+    <div class="panel-head">
+      <div class="titles">
+        <h2 id="panel-title" class="js-panel-title">{ui.panelDefaultTitle}</h2>
+        <span class="sub js-panel-sub"></span>
+      </div>
+      <div class="panel-actions">
+        <button
+          class="icon-btn js-panel-share"
+          type="button"
+          aria-label={ui.panelShareAria}
+        >
+          <svg
+            width="15"
+            height="15"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="18" cy="5" r="3"></circle>
+            <circle cx="6" cy="12" r="3"></circle>
+            <circle cx="18" cy="19" r="3"></circle>
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+          </svg>
+          {ui.panelShareLabel}
+        </button>
+        <a
+          class="icon-btn js-panel-more"
+          href="#"
+          aria-label={ui.panelShowMoreAria}
+        >
+          {ui.panelShowMoreLabel} <span class="ix" aria-hidden="true">→</span>
+        </a>
+        <button
+          class="icon-btn js-panel-close"
+          type="button"
+          aria-label={ui.panelCloseAria}
+        >
+          <svg
+            width="15"
+            height="15"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="panel-body js-panel-body">
+      <p>{ui.panelPlaceholder}</p>
+    </div>
+  </aside>
+
+  <div
+    class="toast js-toast"
+    role="status"
+    aria-live="polite"
+    data-msg-shared={ui.shareToastShared}
+    data-msg-copied={ui.shareToastCopied}
+    data-msg-unavailable={ui.shareToastUnavailable}
+  ></div>
+</BaseLayout>
+
+<script>
+  import { initInteractiveTable } from "../scripts/table-ui";
+  initInteractiveTable();
+</script>

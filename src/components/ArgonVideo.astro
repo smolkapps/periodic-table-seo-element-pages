@@ -1,20 +1,39 @@
 ---
+import {
+  DEFAULT_LOCALE,
+  getLocalePack,
+  type LocaleCode,
+} from "../i18n";
+
+interface Props {
+  locale?: LocaleCode;
+}
+const { locale = DEFAULT_LOCALE } = Astro.props;
+const pack = getLocalePack(locale);
+const ui = pack.ui;
+const isNonEn = locale !== DEFAULT_LOCALE;
+
 const originalPost = "https://x.com/GoogleDeepMind/status/2112557925264752930";
-// Public MP4 variant observed in this exact post's X syndication metadata.
 const videoSource = "https://video.twimg.com/amplify_video/2112556446218862593/vid/avc1/1280x720/Jg_oHGtDOkoBttrU.mp4";
 ---
 
-<section class="argon-video" aria-labelledby="argon-video-title" data-argon-video>
+<section
+  class="argon-video"
+  aria-labelledby="argon-video-title"
+  data-argon-video
+  data-msg-loading={isNonEn ? ui.videoStatusLoading : undefined}
+  data-msg-playing={isNonEn ? ui.videoStatusPlaying : undefined}
+  data-msg-failed={isNonEn ? ui.videoStatusFailed : undefined}
+  data-msg-retry={isNonEn ? ui.videoRetryLabel : undefined}
+>
   <div class="video-copy">
-    <p class="eyebrow">The elements, in motion</p>
-    <h2 id="argon-video-title">A periodic table you can see and hear</h2>
-    <p>
-      Google DeepMind’s demo pairs a 3D periodic table with electron animations
-      and light spectra.
-    </p>
+    <p class="eyebrow">{ui.videoEyebrow}</p>
+    <h2 id="argon-video-title">{ui.videoTitle}</h2>
+    <p>{ui.videoLead}</p>
     <p class="video-credit">
-      Video: <a href={originalPost} target="_blank" rel="noopener noreferrer">Google DeepMind on X</a>.
-      Built with Gemini 4 Argon in Antigravity. Song: “The Elements” by Tom Lehrer.
+      {ui.videoCreditPrefix}{" "}
+      <a href={originalPost} target="_blank" rel="noopener noreferrer">{ui.videoCreditLink}</a>.{" "}
+      {ui.videoCreditMiddle} {ui.videoCreditSong}
     </p>
   </div>
 
@@ -25,26 +44,26 @@ const videoSource = "https://video.twimg.com/amplify_video/2112556446218862593/v
           <circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="2" />
           <path d="M26 20 45 32 26 44Z" fill="currentColor" />
         </svg>
-        <span data-video-label>Play video</span>
-        <small>88 seconds · Google DeepMind</small>
+        <span data-video-label>{ui.videoPlayLabel}</span>
+        <small>{ui.videoDurationMeta}</small>
       </button>
       <video
         class="argon-player"
         data-video-player
         data-video-source={videoSource}
-        aria-label="Google DeepMind’s 3D periodic table video"
+        aria-label={ui.videoAriaLabel}
         controls
         playsinline
         preload="none"
         tabindex="0"
         hidden
       >
-        <p>Your browser cannot play this video. <a href={originalPost}>Watch the original on X</a>.</p>
+        <p>{ui.videoFallbackPrefix} <a href={originalPost}>{ui.videoWatchOnX}</a>.</p>
       </video>
     </div>
     <figcaption>
-      <span data-video-status role="status">Play the 88-second video here.</span>
-      <a href={originalPost} target="_blank" rel="noopener noreferrer">Watch the original on X ↗</a>
+      <span data-video-status role="status">{ui.videoStatusIdle}</span>
+      <a href={originalPost} target="_blank" rel="noopener noreferrer">{ui.videoWatchOnX} ↗</a>
     </figcaption>
   </figure>
 </section>
@@ -65,7 +84,7 @@ const videoSource = "https://video.twimg.com/amplify_video/2112556446218862593/v
     background: var(--surface, #161b22);
     color: var(--ink, #e9edf2);
   }
-  .eyebrow { color: var(--accent, #4f9dff); font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; }
+  .eyebrow { color: var(--accent, #4f9dff); font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; }
   h2 { margin: .5rem 0 1rem; line-height: 1.15; font-size: clamp(1.6rem, 3vw, 2.4rem); }
   .video-copy > p + p { margin-top: 1rem; }
   .video-credit, figcaption { font-size: .85rem; color: var(--ink-soft, #aeb8c4); }

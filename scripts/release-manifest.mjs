@@ -6,11 +6,12 @@ import { pathToFileURL } from 'node:url';
 export const REPOSITORY = 'smolkapps/periodic-table-seo-element-pages';
 export const ORIGIN = 'https://elementalearn.com';
 export const REQUIRED = ['index.html', 'element/oxygen/index.html', 'element/sulfur/index.html',
+  'ar/index.html', 'he/index.html', 'zh-Hant/index.html', 'my/index.html',
   'study/index.html', 'study/sw.js', 'study/manifest.json', 'site.webmanifest',
   'favicon.svg', 'og-default.png', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png',
   'study/icons/apple-touch-icon-180.png', 'study/icons/icon-192.png', 'study/icons/icon-512.png',
   'study/icons/icon-512-maskable.png',
-  'robots.txt', 'llms.txt', 'sitemap-index.xml', '404.html'];
+  'robots.txt', 'llms.txt', 'index.json', 'sitemap.xml', 'sitemap-index.xml', '404.html'];
 
 export function releaseIdentity(revision, runId) {
   if (!/^[a-f0-9]{40}$/.test(revision)) throw new Error('Release needs a full Git revision');

@@ -11,7 +11,7 @@
   --rule: #2a323d;
   --ink: #e9edf2;
   --ink-soft: #aeb8c4;
-  --ink-faint: #7a8694;
+  --ink-faint: #8b97a6;
   --accent: #4f9dff;
   --accent-hover: #7bb6ff;
 
@@ -27,10 +27,21 @@
   --cat-lanthanide: #f783ac;
   --cat-actinide: #e599f7;
 
-  /* Type scale (fluid) */
+  /* Broad multi-script UI & prose font stacks across macOS/iOS, Windows,
+     Android, and Linux (Latin, Cyrillic, Arabic, Hebrew, Devanagari, Thai,
+     Burmese, CJK). */
   --font-ui:
-    "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
-  --font-serif: Georgia, "Times New Roman", Cambria, serif;
+    "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto,
+    "PingFang TC", "PingFang SC", "Hiragino Sans", "Apple SD Gothic Neo",
+    "Geeza Pro", "Arial Hebrew", "Kohinoor Devanagari", "Thonburi",
+    "Myanmar Sangam MN", "Myanmar MN", "Noto Sans", "Noto Sans CJK JP",
+    "Noto Sans CJK SC", "Noto Sans CJK TC", "Noto Sans CJK KR",
+    "Noto Sans Arabic", "Noto Sans Hebrew", "Noto Sans Devanagari",
+    "Noto Sans Thai", "Noto Sans Myanmar", "Padauk", Helvetica, Arial,
+    sans-serif;
+  --font-serif:
+    Georgia, "Times New Roman", Cambria, "Noto Serif", "Hiragino Mincho ProN",
+    "Songti SC", "PMingLiU", serif;
   --font-mono: "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
   --step--1: clamp(0.8rem, 0.75rem + 0.2vw, 0.9rem);
   --step-0: clamp(0.95rem, 0.9rem + 0.25vw, 1.05rem);
@@ -48,11 +59,23 @@
   --radius: 8px;
   --maxw: 72rem;
 
-  /* Native form controls, scrollbars, etc. render dark to match the theme. */
   color-scheme: dark;
 }
 
-/* Reset-ish */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161b22;
+    --surface-2: #1c232d;
+    --rule: #2a323d;
+    --ink: #e9edf2;
+    --ink-soft: #aeb8c4;
+    --ink-faint: #8b97a6;
+    color-scheme: dark;
+  }
+}
+
+/* Reset */
 *,
 *::before,
 *::after {
@@ -85,6 +108,61 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
+
+/* Tall-script & non-Latin typography adjustments (Burmese `my`, Thai `th`,
+   Hindi `hi`, Vietnamese `vi`, Arabic `ar`, Hebrew `he`). Prevents clipping
+   of stacked medials, tone marks, and vowel matras. */
+:lang(my) body {
+  line-height: 1.88;
+}
+:lang(th) body,
+:lang(hi) body,
+:lang(ar) body {
+  line-height: 1.75;
+}
+:lang(my) h1,
+:lang(my) h2,
+:lang(my) h3 {
+  line-height: 1.48;
+}
+:lang(th) h1,
+:lang(th) h2,
+:lang(th) h3,
+:lang(hi) h1,
+:lang(hi) h2,
+:lang(hi) h3,
+:lang(ar) h1,
+:lang(ar) h2,
+:lang(ar) h3 {
+  line-height: 1.35;
+}
+:lang(my) .article,
+:lang(th) .article,
+:lang(hi) .article,
+:lang(ar) .article,
+:lang(he) .article,
+:lang(ja) .article,
+:lang(ko) .article,
+:lang(zh-Hans) .article,
+:lang(zh-Hant) .article {
+  font-family: var(--font-ui);
+}
+:lang(my) .icon-btn,
+:lang(th) .icon-btn,
+:lang(hi) .icon-btn,
+:lang(ar) .icon-btn {
+  line-height: 1.45;
+  padding-block: 7px;
+}
+
+/* Directional navigation arrow mirroring in RTL (single source of truth). */
+.ix {
+  display: inline-block;
+}
+[dir="rtl"] .ix {
+  transform: scaleX(-1);
+}
+
 img,
 svg {
   display: block;
@@ -114,20 +192,20 @@ p {
   border-radius: 4px;
 }
 
-/* Skip link */
+/* Skip link (logical inline positioning for LTR + RTL) */
 .skip-link {
   position: absolute;
-  left: -9999px;
+  inset-inline-start: -9999px;
   top: 0;
   background: var(--accent);
   color: #07121f;
   padding: var(--space-xs) var(--space-s);
   z-index: 100;
-  border-radius: 0 0 var(--radius) 0;
+  border-end-end-radius: var(--radius);
   font-weight: 600;
 }
 .skip-link:focus {
-  left: 0;
+  inset-inline-start: 0;
 }
 
 /* Layout helpers */
@@ -149,8 +227,15 @@ p {
   padding-block: var(--space-s);
   flex-wrap: wrap;
 }
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-m);
+  flex-wrap: wrap;
+}
 .site-header nav {
   display: flex;
+  align-items: center;
   gap: var(--space-m);
   flex-wrap: wrap;
 }
@@ -175,12 +260,124 @@ p {
 }
 
 /* ============================================================================
+   Accessible SVG Globe Language Switcher
+   ========================================================================== */
+.lang-switcher {
+  position: relative;
+}
+.lang-summary {
+  list-style: none;
+  user-select: none;
+  white-space: nowrap;
+}
+.lang-summary::-webkit-details-marker {
+  display: none;
+}
+.lang-switcher[open] .lang-summary {
+  border-color: var(--accent);
+  color: var(--accent-hover);
+}
+.lang-switcher[open] .lang-chevron {
+  transform: rotate(180deg);
+}
+.lang-chevron {
+  transition: transform 0.15s ease;
+}
+.lang-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  inset-inline-end: 0;
+  width: min(340px, calc(100vw - 2rem));
+  max-height: min(420px, 70dvh);
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 55%);
+  padding: 6px;
+  z-index: 80;
+}
+.lang-menu[hidden] {
+  display: none;
+}
+.lang-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3px;
+}
+@media (max-width: 680px) {
+  .lang-menu {
+    position: fixed;
+    top: 4.5rem;
+    inset-inline: var(--space-m);
+    width: auto;
+    max-height: min(420px, calc(100dvh - 6rem));
+  }
+}
+@media (max-width: 420px) {
+  .lang-list {
+    grid-template-columns: 1fr;
+  }
+}
+.lang-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 5px;
+  color: var(--ink);
+  font-size: 0.84rem;
+  line-height: 1.35;
+}
+.lang-link:hover {
+  background: var(--surface-2);
+  text-decoration: none;
+  color: var(--accent-hover);
+}
+.lang-link.active {
+  background: var(--surface-2);
+  border: 1px solid var(--accent);
+  font-weight: 600;
+}
+.lang-native {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lang-code {
+  color: var(--ink-faint);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  flex: none;
+}
+
+/* Two-tier governing-law notice on localized Privacy & Terms pages */
+.legal-governing-banner {
+  margin-block: 0 var(--space-m);
+  padding: var(--space-s) var(--space-m);
+  border: 1px solid var(--rule);
+  border-inline-start: 4px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink-soft);
+  font-size: var(--step--1);
+}
+
+/* ============================================================================
    Periodic table grid
+   IUPAC 18-column quantum layout always keeps Group 1 on column 1 and Group 18
+   on column 18 (`direction: ltr`) so spatial trends and arrow-key navigation
+   remain universally accurate across LTR and RTL pages.
    ========================================================================== */
 .pt-scroll {
   overflow-x: auto;
   padding-block: var(--space-m);
   -webkit-overflow-scrolling: touch;
+  direction: ltr;
 }
 .periodic-table {
   display: grid;
@@ -188,9 +385,7 @@ p {
   grid-auto-rows: minmax(44px, auto);
   gap: 4px;
   min-width: 880px;
-}
-/* The f-block sits in rows 9 & 10 with a small visual gap from the main block. */
-.periodic-table {
+  direction: ltr;
   --fblock-gap: 10px;
 }
 .pt-cell {
@@ -221,8 +416,6 @@ p {
   color: var(--ink);
   text-decoration: none;
 }
-/* Desktop hover only — iOS keeps :hover "stuck" on the last-tapped cell,
-   which left it offset by 2px (translateY) after a tap. */
 @media (hover: hover) {
   .pt-cell:hover {
     transform: translateY(-2px);
@@ -231,8 +424,6 @@ p {
     z-index: 2;
   }
 }
-/* Keyboard focus: highlight without the translate, so the programmatic
-   refocus when the panel closes (table-ui.ts) doesn't leave the cell shifted. */
 .pt-cell:focus-visible {
   box-shadow: 0 6px 16px rgb(0 0 0 / 40%);
   border-color: var(--cell-accent, var(--accent));
@@ -251,12 +442,17 @@ p {
 .pt-cell .nm {
   font-size: 0.55rem;
   color: var(--ink-soft);
-  line-height: 1.05;
+  line-height: 1.15;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-/* f-block leader cells (placeholders pointing at the detached rows) */
+:lang(my) .pt-cell .nm,
+:lang(th) .pt-cell .nm,
+:lang(hi) .pt-cell .nm,
+:lang(ar) .pt-cell .nm {
+  line-height: 1.38;
+}
 .pt-placeholder {
   grid-column: var(--x);
   grid-row: var(--y);
@@ -298,7 +494,7 @@ p {
 }
 
 /* ============================================================================
-   "More info" slide-in panel (embeds the element's article)
+   "More info" slide-in panel (logical inline-end drawer for LTR + RTL)
    ========================================================================== */
 .panel-backdrop {
   position: fixed;
@@ -316,11 +512,11 @@ p {
 .info-panel {
   position: fixed;
   top: 0;
-  right: 0;
+  inset-inline-end: 0;
   height: 100dvh;
   width: min(560px, 100vw);
   background: var(--surface);
-  border-left: 1px solid var(--rule);
+  border-inline-start: 1px solid var(--rule);
   box-shadow: -12px 0 40px rgb(0 0 0 / 45%);
   transform: translateX(100%);
   transition: transform 0.22s ease;
@@ -329,7 +525,12 @@ p {
   flex-direction: column;
   overflow: hidden;
 }
-.info-panel.open {
+[dir="rtl"] .info-panel {
+  box-shadow: 12px 0 40px rgb(0 0 0 / 45%);
+  transform: translateX(-100%);
+}
+.info-panel.open,
+[dir="rtl"] .info-panel.open {
   transform: translateX(0);
 }
 .panel-head {
@@ -352,6 +553,7 @@ p {
   display: flex;
   gap: var(--space-xs);
   flex: none;
+  flex-wrap: wrap;
 }
 .icon-btn {
   display: inline-flex;
@@ -369,6 +571,7 @@ p {
 .icon-btn:hover {
   border-color: var(--accent);
   color: var(--accent-hover);
+  text-decoration: none;
 }
 .panel-body {
   padding: var(--space-m);
@@ -411,7 +614,7 @@ p {
 }
 .facts th,
 .facts td {
-  text-align: left;
+  text-align: start;
   padding: 8px 10px;
   border-bottom: 1px solid var(--rule);
   vertical-align: top;
@@ -420,10 +623,12 @@ p {
   color: var(--ink-faint);
   font-weight: 600;
   width: 42%;
-  white-space: nowrap;
 }
 .facts td {
   color: var(--ink);
+  font-family: var(--font-ui);
+}
+.facts td bdi {
   font-family: var(--font-mono);
 }
 
@@ -440,13 +645,14 @@ p {
   height: 120px;
   border-radius: var(--radius);
   border: 1px solid var(--rule);
-  border-left: 6px solid var(--tile-accent, var(--accent));
+  border-inline-start: 6px solid var(--tile-accent, var(--accent));
   background: var(--surface-2);
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   flex: none;
+  direction: ltr;
 }
 .element-tile .num {
   color: var(--ink-faint);
@@ -475,6 +681,9 @@ p {
   margin-block: var(--space-m);
   flex-wrap: wrap;
 }
+.toolbar-end {
+  margin-inline-start: auto;
+}
 .prevnext {
   display: flex;
   justify-content: space-between;
@@ -487,7 +696,7 @@ p {
   max-width: 48%;
 }
 
-/* Breadcrumbs. Separators are CSS so they are not extra unnamed items. */
+/* Breadcrumbs */
 .crumbs {
   font-size: var(--step--1);
   color: var(--ink-faint);
@@ -503,7 +712,10 @@ p {
 }
 .crumbs li:not(:last-child)::after {
   content: "›";
-  margin-left: 0.35rem;
+  margin-inline-start: 0.35rem;
+}
+[dir="rtl"] .crumbs li:not(:last-child)::after {
+  content: "‹";
 }
 .crumbs a {
   color: var(--ink-soft);
@@ -522,7 +734,7 @@ p {
 }
 .article .sources ul {
   margin: 0.4rem 0 0;
-  padding-left: 1.2rem;
+  padding-inline-start: 1.2rem;
 }
 .article .sources li {
   margin: 0.2rem 0;
@@ -561,13 +773,48 @@ p {
   color: var(--ink-soft);
   max-width: 60ch;
 }
-.study-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-block: 20px 28px; }
-.study-primary { background: var(--accent); color: var(--surface); font-weight: 700; }
-.study-features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-block: 24px 36px; }
-.study-features a { display: grid; gap: 8px; padding: 20px; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--surface); color: var(--ink); }
-.study-features span { color: var(--ink-soft); font-size: var(--step--1); }
-.reference-heading { margin-top: 32px; }
-@media (max-width: 650px) { .study-features { grid-template-columns: 1fr; } }
+.study-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-block: 20px 28px;
+}
+.study-primary {
+  background: var(--accent);
+  color: #07121f;
+  font-weight: 700;
+}
+.study-primary:hover {
+  background: var(--accent-hover);
+  color: #07121f;
+}
+.study-features {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-block: 24px 36px;
+}
+.study-features a {
+  display: grid;
+  gap: 8px;
+  padding: 20px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+}
+.study-features span {
+  color: var(--ink-soft);
+  font-size: var(--step--1);
+}
+.reference-heading {
+  margin-top: 32px;
+}
+@media (max-width: 650px) {
+  .study-features {
+    grid-template-columns: 1fr;
+  }
+}
 .search-box {
   margin-block: var(--space-m);
 }
@@ -592,8 +839,6 @@ p {
 .pt-cell[hidden] {
   display: none;
 }
-/* While a filter is active, hide the decorative f-block placeholders so the
-   remaining matches read as a clean result set. */
 .periodic-table.filtering .pt-placeholder,
 .periodic-table.filtering .fblock-spacer {
   display: none;
@@ -611,8 +856,12 @@ p {
 }
 
 /* ============================================================================
-   Compare page
+   Compare page & Elements directory
    ========================================================================== */
+.cat-heading {
+  border-inline-start: 4px solid var(--cat-border, var(--accent));
+  padding-inline-start: 0.6rem;
+}
 .cmp-pickers {
   display: flex;
   flex-wrap: wrap;
@@ -651,7 +900,7 @@ p {
 }
 .cmp-table th,
 .cmp-table td {
-  text-align: left;
+  text-align: start;
   padding: 8px 12px;
   border-bottom: 1px solid var(--rule);
   vertical-align: top;
@@ -667,6 +916,9 @@ p {
 }
 .cmp-table td {
   color: var(--ink);
+  font-family: var(--font-ui);
+}
+.cmp-table td bdi {
   font-family: var(--font-mono);
 }
 .cmp-table td.cmp-max {
@@ -679,10 +931,11 @@ p {
   text-align: center;
   padding: 1px 6px;
   border-radius: 4px;
-  border-left: 3px solid var(--cmp-accent, var(--accent));
+  border-inline-start: 3px solid var(--cmp-accent, var(--accent));
   background: var(--surface-2);
   font-family: var(--font-mono);
   font-weight: 700;
+  direction: ltr;
 }
 .cmp-hint,
 .cmp-note,

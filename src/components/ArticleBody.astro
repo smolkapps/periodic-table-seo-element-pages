@@ -1,14 +1,23 @@
 ---
 import type { Element } from "../lib/elements";
-import { buildArticle } from "../lib/article";
+import { buildArticle, elementNameFor } from "../lib/article";
+import {
+  DEFAULT_LOCALE,
+  formatTemplate,
+  getLocalePack,
+  isScientificLtrValue,
+  type LocaleCode,
+} from "../i18n";
 
 interface Props {
   element: Element;
-  /** Whether to render the facts table (shown on page; also in panel). */
   showFacts?: boolean;
+  locale?: LocaleCode;
 }
-const { element, showFacts = true } = Astro.props;
-const article = buildArticle(element);
+const { element, showFacts = true, locale = DEFAULT_LOCALE } = Astro.props;
+const pack = getLocalePack(locale);
+const article = buildArticle(element, pack);
+const displayName = elementNameFor(element, pack);
 ---
 
 <div class="article">
@@ -27,13 +36,19 @@ const article = buildArticle(element);
     showFacts && (
       <table class="facts">
         <caption class="visually-hidden">
-          Key properties of {element.name}
+          {formatTemplate(pack.ui.elementFactsCaption, { name: displayName })}
         </caption>
         <tbody>
           {article.facts.map((fact) => (
             <tr>
               <th scope="row">{fact.label}</th>
-              <td>{fact.value}</td>
+              <td>
+                {isScientificLtrValue(fact.value) ? (
+                  <bdi dir="ltr">{fact.value}</bdi>
+                ) : (
+                  fact.value
+                )}
+              </td>
             </tr>
           ))}
         </tbody>
@@ -42,7 +57,7 @@ const article = buildArticle(element);
   }
 
   <section class="sources">
-    <h3>Sources</h3>
+    <h3>{pack.ui.elementSourcesHeading}</h3>
     <p>{article.sourceNote}</p>
     <ul>
       {

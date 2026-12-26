@@ -9,7 +9,7 @@
     "icons": "node scripts/gen-icons.mjs",
     "dev": "astro dev",
     "build": "npm run build:reference && npm run build:study",
-    "build:reference": "npm run icons && astro build",
+    "build:reference": "npm run icons && astro build && node scripts/build-i18n-sitemap.mjs",
     "build:study": "npm --prefix companion run build -- --config vite.deploy.config.js && node scripts/assemble-study.mjs",
     "verify": "node scripts/verify-build.mjs",
     "preview": "astro preview",

@@ -1,0 +1,163 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import { getElementBySlug } from "../lib/elements";
+import { elementNameFor, trendFacts } from "../lib/article";
+import { breadcrumbList } from "../lib/breadcrumbs";
+import {
+  DEFAULT_LOCALE,
+  bidiLtrText,
+  formatTemplate,
+  getLocalePack,
+  localeAbsUrl,
+  localePath,
+  type LocaleCode,
+} from "../i18n";
+
+interface Props {
+  locale?: LocaleCode;
+}
+const { locale = DEFAULT_LOCALE } = Astro.props;
+const pack = getLocalePack(locale);
+const ui = pack.ui;
+const fl = pack.article.factLabels;
+const b = (s: string) => bidiLtrText(s, locale);
+
+const title = ui.oxsTitle;
+const answer = ui.oxsAnswer;
+const url = localeAbsUrl(locale, "oxygen-and-sulfur/");
+const oxygen = getElementBySlug("oxygen")!;
+const sulfur = getElementBySlug("sulfur")!;
+const oxygenName = elementNameFor(oxygen, pack);
+const sulfurName = elementNameFor(sulfur, pack);
+const oxygenTrends = trendFacts(oxygen);
+const sulfurTrends = trendFacts(sulfur);
+
+const faq = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  inLanguage: locale,
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: title,
+      acceptedAnswer: { "@type": "Answer", text: answer },
+    },
+  ],
+};
+const breadcrumbs = breadcrumbList([
+  { name: ui.breadcrumbHome, url: localeAbsUrl(locale, "") },
+  { name: ui.oxsBreadcrumb, url },
+]);
+
+const trendsPara = formatTemplate(ui.oxsTrendsPara, {
+  oEn: b(String(oxygenTrends.electronegativity)),
+  sEn: b(String(sulfurTrends.electronegativity)),
+  oIe: b(`${oxygenTrends.ionizationEnergy} kJ/mol`),
+  sIe: b(`${sulfurTrends.ionizationEnergy} kJ/mol`),
+  oRad: b(`${oxygenTrends.covalentRadius} pm`),
+  sRad: b(`${sulfurTrends.covalentRadius} pm`),
+});
+---
+
+<BaseLayout title={title} description={answer} locale={locale} jsonLd={[faq, breadcrumbs]}>
+  <article class="container explainer">
+    <Breadcrumbs
+      ariaLabel={ui.breadcrumbLabel}
+      items={[
+        { name: ui.breadcrumbHome, href: localePath(locale, "") },
+        { name: ui.oxsBreadcrumb },
+      ]}
+    />
+    <h1>{title}</h1>
+    <p class="summary"><strong>{ui.oxsShortAnswerLabel}</strong> {answer}</p>
+    <p>
+      {ui.oxsIntroBeforeO}<a href="https://periodic-table.rsc.org/element/8/oxygen">{ui.oxsRscOxygen}</a>{ui.oxsIntroBetween}<a href="https://periodic-table.rsc.org/element/16/sulfur">{ui.oxsRscSulfur}</a>{ui.oxsIntroAfterS}
+    </p>
+
+    <h2>{ui.oxsConfigHeading}</h2>
+    <p>{ui.oxsConfigLead}</p>
+    <table class="facts">
+      <caption>{ui.oxsTableCaption}</caption>
+      <thead>
+        <tr>
+          <th scope="col">{ui.oxsColProperty}</th>
+          <th scope="col">
+            <a href={localePath(locale, "element/oxygen/")}>{oxygenName}</a>
+          </th>
+          <th scope="col">
+            <a href={localePath(locale, "element/sulfur/")}>{sulfurName}</a>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">{fl.atomicNumber}</th><td><bdi dir="ltr">8</bdi></td><td><bdi dir="ltr">16</bdi></td></tr>
+        <tr><th scope="row">{fl.group}</th><td><bdi dir="ltr">16</bdi></td><td><bdi dir="ltr">16</bdi></td></tr>
+        <tr><th scope="row">{fl.period}</th><td><bdi dir="ltr">2</bdi></td><td><bdi dir="ltr">3</bdi></td></tr>
+        <tr><th scope="row">{fl.electronConfiguration}</th><td><bdi dir="ltr">[He] 2s² 2p⁴</bdi></td><td><bdi dir="ltr">[Ne] 3s² 3p⁴</bdi></td></tr>
+        <tr><th scope="row">{ui.oxsRowShells}</th><td><bdi dir="ltr">2, 6</bdi></td><td><bdi dir="ltr">2, 8, 6</bdi></td></tr>
+        <tr><th scope="row">{fl.paulingElectronegativity}</th><td><bdi dir="ltr">{oxygenTrends.electronegativity}</bdi></td><td><bdi dir="ltr">{sulfurTrends.electronegativity}</bdi></td></tr>
+        <tr><th scope="row">{fl.firstIonizationEnergy}</th><td><bdi dir="ltr">{oxygenTrends.ionizationEnergy} kJ/mol</bdi></td><td><bdi dir="ltr">{sulfurTrends.ionizationEnergy} kJ/mol</bdi></td></tr>
+        <tr><th scope="row">{fl.covalentRadius}</th><td><bdi dir="ltr">{oxygenTrends.covalentRadius} pm</bdi></td><td><bdi dir="ltr">{sulfurTrends.covalentRadius} pm</bdi></td></tr>
+      </tbody>
+    </table>
+    <p>{trendsPara}</p>
+    <p>{ui.oxsBracketPara}</p>
+
+    <h2>{ui.oxsIdenticalHeading}</h2>
+    <p>{ui.oxsIdenticalPara}</p>
+
+    <h2>{ui.oxsTryHeading}</h2>
+    <p>
+      <a href={`${localePath(locale, "compare/")}?ids=oxygen,sulfur`}>{ui.oxsTryCompareLink}</a>{ui.oxsTryBetween1}<a href="/study/#/element/oxygen">{ui.oxsTryOxygenViews}</a>{ui.oxsTryBetween2}<a href="/study/#/element/sulfur">{ui.oxsTrySulfurViews}</a>{ui.oxsTryAfter}
+    </p>
+    <div class="toolbar">
+      <button
+        class="icon-btn js-share"
+        type="button"
+        data-share-title={title}
+        data-share-text={answer}
+        data-share-url={url}
+      >
+        {ui.oxsShareButton}
+      </button>
+      <a class="icon-btn" href={localePath(locale, "elements/")}>
+        {ui.compareBrowseElements}
+      </a>
+    </div>
+    <p class="source-note">
+      {ui.oxsSourcePrefix}<a href="https://periodic-table.rsc.org/element/8/oxygen">{oxygenName}</a>{ui.oxsSourceAnd}<a href="https://periodic-table.rsc.org/element/16/sulfur">{sulfurName}</a>{ui.oxsSourceSuffix}
+    </p>
+  </article>
+  <div
+    class="toast js-toast"
+    role="status"
+    aria-live="polite"
+    data-msg-shared={ui.shareToastShared}
+    data-msg-copied={ui.shareToastCopied}
+    data-msg-unavailable={ui.shareToastUnavailable}
+  ></div>
+</BaseLayout>
+
+<style>
+  .explainer { max-width: 820px; padding-bottom: 2rem; }
+  .explainer h1 { font-size: clamp(1.9rem, 5vw, 2.8rem); line-height: 1.15; }
+  .explainer h2 { margin-top: 2rem; }
+  .explainer p { line-height: 1.7; }
+  .explainer caption { text-align: start; padding-bottom: .6rem; }
+  .explainer .facts { width: 100%; }
+  .source-note { font-size: .9rem; }
+</style>
+
+<script>
+  import { wireStandaloneShareButtons } from "../scripts/table-ui";
+  const toast = document.querySelector<HTMLElement>(".js-toast");
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  wireStandaloneShareButtons((message) => {
+    if (!toast) return;
+    toast.textContent = message;
+    toast.classList.add("show");
+    clearTimeout(timer);
+    timer = setTimeout(() => toast.classList.remove("show"), 2600);
+  });
+</script>

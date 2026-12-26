@@ -1,0 +1,222 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ArticleBody from "../components/ArticleBody.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import ShareButton from "../components/ShareButton.astro";
+import {
+  CATEGORY_META,
+  adjacentElements,
+  sameGroupElements,
+  type Element,
+} from "../lib/elements";
+import {
+  buildArticle,
+  categoryLabelFor,
+  elementNameFor,
+  elementPageTitle,
+  formatMass,
+} from "../lib/article";
+import { breadcrumbList } from "../lib/breadcrumbs";
+import {
+  DEFAULT_LOCALE,
+  formatTemplate,
+  getLocalePack,
+  localeAbsUrl,
+  localePath,
+  type LocaleCode,
+} from "../i18n";
+
+interface Props {
+  element: Element;
+  locale?: LocaleCode;
+}
+const { element, locale = DEFAULT_LOCALE } = Astro.props;
+const pack = getLocalePack(locale);
+const ui = pack.ui;
+const displayName = elementNameFor(element, pack);
+const catLabel = categoryLabelFor(element.category, pack);
+const article = buildArticle(element, pack);
+const canonical = localeAbsUrl(locale, `element/${element.slug}/`);
+const accent = CATEGORY_META[element.category].cssVar;
+const { prev, next } = adjacentElements(element.number);
+const groupMates = sameGroupElements(element);
+
+const groupText =
+  element.group !== null
+    ? formatTemplate(ui.elementGroupNumber, { group: element.group })
+    : ui.elementFBlockLabel;
+const periodText = formatTemplate(ui.elementPeriodNumber, {
+  period: element.period,
+});
+const groupPeriodLine = formatTemplate(ui.elementGroupPeriodMeta, {
+  category: catLabel,
+  group: groupText,
+  period: periodText,
+});
+
+const groupHeading =
+  element.group !== null
+    ? formatTemplate(ui.elementOtherInGroup, { group: element.group })
+    : element.category === "lanthanide"
+      ? ui.elementOtherLanthanides
+      : ui.elementOtherActinides;
+
+const chemical = {
+  "@context": "https://schema.org",
+  "@type": "ChemicalSubstance",
+  name: displayName,
+  alternateName: element.symbol,
+  identifier: String(element.number),
+  inLanguage: locale,
+  description: article.metaDescription,
+  url: canonical,
+  ...(element.discoveredBy && element.discoveredBy !== "Ancient"
+    ? { discoverer: { "@type": "Person", name: element.discoveredBy } }
+    : {}),
+};
+
+const breadcrumbs = breadcrumbList([
+  { name: ui.breadcrumbHome, url: localeAbsUrl(locale, "") },
+  { name: ui.breadcrumbElements, url: localeAbsUrl(locale, "elements/") },
+  { name: displayName, url: canonical },
+]);
+
+const compareIds = [prev, element, next]
+  .filter(Boolean)
+  .map((e) => e!.slug)
+  .join(",");
+
+const ogAlt = formatTemplate(ui.elementOgImageAltTemplate, {
+  name: displayName,
+  symbol: element.symbol,
+  number: element.number,
+});
+---
+
+<BaseLayout
+  title={elementPageTitle(element, pack)}
+  description={article.metaDescription}
+  locale={locale}
+  jsonLd={[chemical, breadcrumbs]}
+  ogImagePath={`/og/${element.slug}.png`}
+  ogImageAlt={ogAlt}
+>
+  <div class="container">
+    <Breadcrumbs
+      ariaLabel={ui.breadcrumbLabel}
+      items={[
+        { name: ui.breadcrumbHome, href: localePath(locale, "") },
+        { name: ui.breadcrumbElements, href: localePath(locale, "elements/") },
+        { name: displayName },
+      ]}
+    />
+
+    <div class="element-hero">
+      <div class="element-tile" style={`--tile-accent:var(${accent});`}>
+        <span class="num">{element.number}</span>
+        <span class="sym">{element.symbol}</span>
+        <span class="mass">{formatMass(element)}</span>
+      </div>
+      <div class="meta">
+        <h1>{displayName}</h1>
+        <p class="cat">{groupPeriodLine}</p>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <ShareButton element={element} locale={locale} />
+      <a
+        class="icon-btn"
+        href={`${localePath(locale, "compare/")}?ids=${compareIds}`}
+      >
+        {ui.elementCompareNeighbours}
+      </a>
+      <a class="icon-btn" href={`/study/#/element/${element.slug}`}>
+        {ui.elementExploreShells}
+      </a>
+      <a class="icon-btn" href={`/study/#/practice?element=${element.slug}`}>
+        {formatTemplate(ui.elementQuizOn, { name: displayName })}
+      </a>
+      <a class="icon-btn toolbar-end" href={localePath(locale, "")}>
+        <span class="ix" aria-hidden="true">←</span> {ui.elementBackToTable}
+      </a>
+    </div>
+
+    <ArticleBody element={element} locale={locale} />
+    {
+      ["oxygen", "sulfur"].includes(element.slug) && (
+        <p>
+          <a href={localePath(locale, "oxygen-and-sulfur/")}>
+            {ui.elementOxygenSulfurLink}
+          </a>
+        </p>
+      )
+    }
+
+    <nav class="related-elements" aria-label={groupHeading}>
+      <h2>{groupHeading}</h2>
+      <ul>
+        {
+          groupMates.map((mate) => (
+            <li>
+              <a href={localePath(locale, `element/${mate.slug}/`)}>
+                {elementNameFor(mate, pack)} (<bdi dir="ltr">{mate.symbol}</bdi>)
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <nav class="prevnext" aria-label={ui.elementNavAria}>
+      {
+        prev ? (
+          <a
+            class="icon-btn"
+            href={localePath(locale, `element/${prev.slug}/`)}
+          >
+            <span class="ix" aria-hidden="true">←</span> {prev.number}{" "}
+            {elementNameFor(prev, pack)}
+          </a>
+        ) : (
+          <span></span>
+        )
+      }
+      {
+        next ? (
+          <a
+            class="icon-btn"
+            href={localePath(locale, `element/${next.slug}/`)}
+          >
+            {next.number} {elementNameFor(next, pack)}{" "}
+            <span class="ix" aria-hidden="true">→</span>
+          </a>
+        ) : (
+          <span></span>
+        )
+      }
+    </nav>
+  </div>
+
+  <div
+    class="toast js-toast"
+    role="status"
+    aria-live="polite"
+    data-msg-shared={ui.shareToastShared}
+    data-msg-copied={ui.shareToastCopied}
+    data-msg-unavailable={ui.shareToastUnavailable}
+  ></div>
+</BaseLayout>
+
+<script>
+  import { wireStandaloneShareButtons } from "../scripts/table-ui";
+  const toast = document.querySelector<HTMLElement>(".js-toast");
+  let t: ReturnType<typeof setTimeout> | undefined;
+  wireStandaloneShareButtons((msg) => {
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(t);
+    t = setTimeout(() => toast.classList.remove("show"), 2600);
+  });
+</script>

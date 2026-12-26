@@ -1,0 +1,42 @@
+---
+import InformationLayout from "../layouts/InformationLayout.astro";
+import {
+  DEFAULT_LOCALE,
+  formatTemplate,
+  getLocalePack,
+  localePath,
+  type LocaleCode,
+} from "../i18n";
+
+interface Props {
+  locale?: LocaleCode;
+}
+const { locale = DEFAULT_LOCALE } = Astro.props;
+const pack = getLocalePack(locale);
+const ui = pack.ui;
+
+const introHtml = formatTemplate(ui.aboutIntroHtml, {
+  elementsHref: localePath(locale, "elements/"),
+  compareHref: localePath(locale, "compare/"),
+  studyHref: "/study/",
+});
+const progressHtml = formatTemplate(ui.aboutProgressParaHtml, {
+  savedHref: "/study/#/saved",
+  privacyHref: localePath(locale, "privacy/"),
+});
+---
+
+<InformationLayout
+  title={ui.aboutTitle}
+  description={ui.aboutMetaDesc}
+  locale={locale}
+>
+  <p set:html={introHtml} />
+  <h2>{ui.aboutModelsHeading}</h2>
+  <p set:html={ui.aboutModelsPara1Html} />
+  <p>{ui.aboutModelsPara2}</p>
+  <h2>{ui.aboutProgressHeading}</h2>
+  <p set:html={progressHtml} />
+  <h2>{ui.aboutSourceHeading}</h2>
+  <p set:html={ui.aboutSourceParaHtml} />
+</InformationLayout>
