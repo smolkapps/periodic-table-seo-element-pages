@@ -56,7 +56,7 @@ export const JA_PACK = defineLocalePack({
     videoLead: "Google DeepMindのデモ映像では、3D周期表と電子アニメーション、発光スペクトルが連動します。",
     videoCreditPrefix: "映像:",
     videoCreditLink: "X上のGoogle DeepMind",
-    videoCreditMiddle: "Antigravity上でGemini 4 Argonにより制作。",
+    videoCreditMiddle: "",
     videoCreditSong: "楽曲: トム・レーラー「The Elements」。",
     videoPlayLabel: "動画を再生",
     videoDurationMeta: "88秒 · Google DeepMind",

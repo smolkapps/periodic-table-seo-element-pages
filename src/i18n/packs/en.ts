@@ -84,7 +84,7 @@ export const EN_PACK: LocalePack = {
       "Google DeepMind’s demo pairs a 3D periodic table with electron animations and light spectra.",
     videoCreditPrefix: "Video:",
     videoCreditLink: "Google DeepMind on X",
-    videoCreditMiddle: "Built with Gemini 4 Argon in Antigravity.",
+    videoCreditMiddle: "",
     videoCreditSong: "Song: “The Elements” by Tom Lehrer.",
     videoPlayLabel: "Play video",
     videoDurationMeta: "88 seconds · Google DeepMind",

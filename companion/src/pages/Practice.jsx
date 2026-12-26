@@ -47,6 +47,17 @@ const TREND_DEFAULT_SLUGS = [
   "zinc",
 ];
 
+function practiceRouteKey(params) {
+  return JSON.stringify([
+    params.get("focus"),
+    params.get("element"),
+    params.get("ids"),
+    params.get("difficulty"),
+    Number(params.get("count")),
+    params.get("worksheet") === "1",
+  ]);
+}
+
 const HARD_DEFAULT_SLUGS = [
   "chromium",
   "copper",
@@ -77,6 +88,7 @@ export default function Practice() {
   const focusParam = searchParams.get("focus");
   const difficultyParam = searchParams.get("difficulty");
   const countParam = Number(searchParams.get("count"));
+  const worksheetParam = searchParams.get("worksheet") === "1";
 
   const focusedElement = useMemo(
     () => (focusElementSlug ? getElementBySlug(focusElementSlug) || null : null),
@@ -128,14 +140,15 @@ export default function Practice() {
   const [answers, setAnswers] = useState([]);
   const [completedSession, setCompletedSession] = useState(null);
   const [completedReview, setCompletedReview] = useState([]);
-  const [showWorksheet, setShowWorksheet] = useState(false);
+  const [showWorksheet, setShowWorksheet] = useState(worksheetParam);
+  const [showAnswerKey, setShowAnswerKey] = useState(false);
 
   const firstOptionRef = useRef(null);
   const nextButtonRef = useRef(null);
   const summaryHeadingRef = useRef(null);
   const shouldFocusQuestionRef = useRef(false);
   const internalUrlSyncRef = useRef(null);
-  const routeKey = JSON.stringify([focusParam, focusElementSlug, focusIdsParam, difficultyParam, countParam]);
+  const routeKey = practiceRouteKey(searchParams);
   const hasMountedRouteEffectRef = useRef(false);
 
   // Sync quiz mode, difficulty, and count if external route search params change after mount.
@@ -173,7 +186,9 @@ export default function Practice() {
     setAnswers([]);
     setCompletedSession(null);
     setCompletedReview([]);
-  }, [focusParam, focusElementSlug, focusIdsParam, difficultyParam, countParam]);
+    setShowWorksheet(worksheetParam);
+    setShowAnswerKey(false);
+  }, [focusParam, focusElementSlug, focusIdsParam, difficultyParam, countParam, worksheetParam]);
 
   // Keep deckSnapshotSlugs synced whenever not actively mid-question in deck mode.
   useEffect(() => {
@@ -277,7 +292,8 @@ export default function Practice() {
     newMode = quizMode,
     newDifficulty = difficulty,
     newCount = questionCount,
-    nextRoundOffset = 0
+    nextRoundOffset = 0,
+    keepWorksheet = false
   ) => {
     shouldFocusQuestionRef.current = true;
     setDeckSnapshotSlugs([...savedSlugs]);
@@ -290,7 +306,8 @@ export default function Practice() {
     setAnswers([]);
     setCompletedSession(null);
     setCompletedReview([]);
-    setShowWorksheet(false);
+    setShowWorksheet(keepWorksheet);
+    setShowAnswerKey(false);
 
     writeQuizPrefs({ mode: newMode, difficulty: newDifficulty, count: newCount, nextRound: nextRoundOffset });
 
@@ -303,12 +320,22 @@ export default function Practice() {
     }
     nextParams.set("difficulty", newDifficulty);
     nextParams.set("count", String(newCount));
-    const nextRouteKey = JSON.stringify([
-      nextParams.get("focus"), nextParams.get("element"), nextParams.get("ids"),
-      nextParams.get("difficulty"), Number(nextParams.get("count")),
-    ]);
+    if (keepWorksheet) nextParams.set("worksheet", "1");
+    else nextParams.delete("worksheet");
+    const nextRouteKey = practiceRouteKey(nextParams);
     internalUrlSyncRef.current = nextRouteKey !== routeKey ? nextRouteKey : null;
     setSearchParams(nextParams, { replace: true });
+  };
+
+  const printWorksheet = (includeAnswers) => {
+    if (includeAnswers) document.body.classList.remove("print-student-only");
+    else document.body.classList.add("print-student-only");
+    const cleanup = () => {
+      document.body.classList.remove("print-student-only");
+      window.removeEventListener("afterprint", cleanup);
+    };
+    window.addEventListener("afterprint", cleanup);
+    window.print();
   };
 
   const handlePracticeAgain = () => {
@@ -327,9 +354,11 @@ export default function Practice() {
     setCompletedSession(null);
     setCompletedReview([]);
     setShowWorksheet(false);
+    setShowAnswerKey(false);
 
     const nextParams = new URLSearchParams(searchParams);
     nextParams.delete("focus");
+    nextParams.delete("worksheet");
     if (missedSlugs.length === 1) {
       nextParams.set("element", missedSlugs[0]);
       nextParams.delete("ids");
@@ -339,20 +368,19 @@ export default function Practice() {
     }
     nextParams.set("difficulty", difficulty);
     nextParams.set("count", String(questionCount));
-    const nextRouteKey = JSON.stringify([
-      nextParams.get("focus"), nextParams.get("element"), nextParams.get("ids"),
-      nextParams.get("difficulty"), Number(nextParams.get("count")),
-    ]);
+    const nextRouteKey = practiceRouteKey(nextParams);
     internalUrlSyncRef.current = nextRouteKey !== routeKey ? nextRouteKey : null;
     setSearchParams(nextParams, { replace: true });
   };
 
   return (
-    <div className="min-h-screen bg-[#0b0e14] text-[#e9edf2] flex flex-col">
-      <Navbar />
+    <div className="practice-page min-h-screen bg-[#0b0e14] text-[#e9edf2] flex flex-col">
+      <div className="print-hide">
+        <Navbar />
+      </div>
 
       <main className="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="print-hide flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h1 className="text-2xl sm:text-3xl font-extrabold text-white flex items-center gap-2.5">
               <BrainCircuit className="w-7 h-7 text-[#69db7c]" />
@@ -369,7 +397,15 @@ export default function Practice() {
               if (!showWorksheet && isEmptyDeckMode) {
                 setQuizMode("trends");
               }
-              setShowWorksheet((v) => !v);
+              const nextWorksheet = !showWorksheet;
+              setShowWorksheet(nextWorksheet);
+              setShowAnswerKey(false);
+              const nextParams = new URLSearchParams(searchParams);
+              if (nextWorksheet) nextParams.set("worksheet", "1");
+              else nextParams.delete("worksheet");
+              const nextRouteKey = practiceRouteKey(nextParams);
+              internalUrlSyncRef.current = nextRouteKey !== routeKey ? nextRouteKey : null;
+              setSearchParams(nextParams, { replace: true });
             }}
             className="px-3.5 py-2 rounded-lg bg-[#161b22] border border-[#ffd43b]/40 text-[#ffd43b] hover:bg-[#ffd43b]/10 text-xs font-semibold flex items-center gap-1.5 shrink-0"
           >
@@ -379,7 +415,7 @@ export default function Practice() {
         </div>
 
         {/* Mode, Difficulty & Length Controls */}
-        <div className="rounded-xl bg-[#131822] border border-[#242c38] p-4 space-y-3.5">
+        <div className="print-hide rounded-xl bg-[#131822] border border-[#242c38] p-4 space-y-3.5">
           {questions.length > 0 && questions.length < questionCount && !completedSession && !showWorksheet && (
             <div className="text-xs text-[#ffd43b] bg-[#ffd43b]/10 border border-[#ffd43b]/30 p-2.5 rounded-lg">
               Showing all {questions.length} unique questions available for your selection (no repeated concepts).
@@ -409,7 +445,15 @@ export default function Practice() {
               <button
                 key={m.id}
                 type="button"
-                onClick={() => resetQuiz(m.id, difficulty, questionCount)}
+                onClick={() =>
+                  resetQuiz(
+                    m.id,
+                    difficulty,
+                    questionCount,
+                    0,
+                    showWorksheet && !(m.id === "deck" && savedSlugs.length === 0)
+                  )
+                }
                 className={`min-h-[38px] px-3.5 py-1.5 rounded-lg text-xs font-semibold border transition-all ${
                   quizMode === m.id
                     ? "bg-[#4f9dff] text-[#07121f] border-[#4f9dff]"
@@ -430,7 +474,7 @@ export default function Practice() {
                   key={lvl.id}
                   type="button"
                   aria-pressed={difficulty === lvl.id}
-                  onClick={() => resetQuiz(quizMode, lvl.id, questionCount)}
+                  onClick={() => resetQuiz(quizMode, lvl.id, questionCount, 0, showWorksheet)}
                   className={`min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all ${
                     difficulty === lvl.id
                       ? "bg-[#69db7c]/20 border-[#69db7c] text-white"
@@ -453,7 +497,7 @@ export default function Practice() {
                   key={len}
                   type="button"
                   aria-pressed={questionCount === len}
-                  onClick={() => resetQuiz(quizMode, difficulty, len)}
+                  onClick={() => resetQuiz(quizMode, difficulty, len, 0, showWorksheet)}
                   className={`min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-mono font-semibold border transition-all ${
                     questionCount === len
                       ? "bg-[#ffd43b]/20 border-[#ffd43b] text-[#ffd43b]"
@@ -467,9 +511,7 @@ export default function Practice() {
                 <button
                   type="button"
                   onClick={() => {
-                    const keepWorksheet = showWorksheet;
-                    resetQuiz(quizMode, difficulty, questionCount, roundOffset + 1);
-                    if (keepWorksheet) setShowWorksheet(true);
+                    resetQuiz(quizMode, difficulty, questionCount, roundOffset + 1, showWorksheet);
                   }}
                   aria-label={`New Set: load next question set (currently Set ${roundOffset + 1})`}
                   className="min-h-[38px] ml-1 px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-[#0e121a] border border-[#2a323d] text-[#7bb6ff] hover:border-[#4f9dff] hover:text-white inline-flex items-center gap-1.5 transition-colors motion-reduce:transition-none"
@@ -524,43 +566,79 @@ export default function Practice() {
           </div>
         ) : showWorksheet ? (
           /* Teacher / Student Printable Worksheet + Answer Key */
-          <div className="rounded-2xl bg-[#131822] border border-[#242c38] p-6 space-y-5">
-            <div className="flex items-center justify-between border-b border-[#242c38] pb-4">
+          <div className="worksheet-print rounded-2xl bg-[#131822] border border-[#242c38] p-6 space-y-5">
+            <div className="flex items-center justify-between border-b border-[#242c38] pb-4 gap-3">
               <div>
-                <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-[#ffd43b]/15 text-[#ffd43b]">
-                  Classroom &amp; Self-Study Worksheet
+                <span className="print-hide text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-[#ffd43b]/15 text-[#ffd43b]">
+                  Classroom worksheet
                 </span>
                 <h2 className="text-lg font-bold text-white mt-1">
-                  Printable Chemistry Quiz &amp; Answer Key ({questions.length}{" "}
+                  Printable Chemistry Quiz ({questions.length}{" "}
                   {questions.length === 1 ? "Question" : "Questions"})
                 </h2>
+                <p className="print-hide text-xs text-[#aeb8c4] mt-1">
+                  Print student pages leaves the answer key off. Print with answer key, or the browser Print
+                  command, puts the key on a later page. If the student pages end on an odd-numbered page,
+                  two-sided printing can put the first answer page on the back of the last student page.
+                </p>
               </div>
-              <button
-                type="button"
-                onClick={() => window.print()}
-                className="px-3.5 py-2 rounded-lg bg-[#4f9dff] text-[#07121f] font-semibold text-xs flex items-center gap-1.5"
-              >
-                <Printer className="w-3.5 h-3.5" />
-                <span>Print / Save PDF</span>
-              </button>
+              <div className="print-hide flex flex-col sm:flex-row gap-2">
+                <button
+                  type="button"
+                  aria-expanded={showAnswerKey}
+                  aria-controls="worksheet-answer-key"
+                  onClick={() => setShowAnswerKey((v) => !v)}
+                  className="px-3.5 py-2 rounded-lg bg-[#161b22] border border-[#2a323d] text-xs font-semibold text-white"
+                >
+                  {showAnswerKey ? "Hide answer key" : "Show answer key"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => printWorksheet(false)}
+                  className="px-3.5 py-2 rounded-lg bg-[#4f9dff] text-[#07121f] font-semibold text-xs flex items-center gap-1.5"
+                >
+                  <Printer className="w-3.5 h-3.5" />
+                  <span>Print student pages</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => printWorksheet(true)}
+                  className="px-3.5 py-2 rounded-lg bg-[#161b22] border border-[#2a323d] text-xs font-semibold text-white flex items-center gap-1.5"
+                >
+                  <Printer className="w-3.5 h-3.5" />
+                  <span>Print with answer key</span>
+                </button>
+              </div>
             </div>
             <div className="space-y-4">
               {questions.map((q, idx) => (
-                <div key={q.id} className="p-4 rounded-xl bg-[#0e121a] border border-[#242c38] space-y-2">
+                <div key={q.id} className="worksheet-question p-4 rounded-xl bg-[#0e121a] border border-[#242c38] space-y-2">
                   <p className="text-sm font-semibold text-white">
                     {idx + 1}. {q.prompt}
                   </p>
-                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-[#aeb8c4] pl-4 list-disc">
+                  <ol className="worksheet-options grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-[#aeb8c4] pl-5 list-[upper-alpha]">
                     {q.options.map((opt) => (
                       <li key={opt.slug}>{opt.label}</li>
                     ))}
-                  </ul>
-                  <p className="text-xs font-mono text-[#69db7c] pt-1 border-t border-[#1c232d]">
-                    Answer Key: {q.target.name} ({q.target.symbol}): {q.explanation}
-                  </p>
+                  </ol>
                 </div>
               ))}
             </div>
+            <section
+              id="worksheet-answer-key"
+              className={`worksheet-answers space-y-3 ${showAnswerKey ? "" : "screen-hide-answers"}`}
+            >
+              <h3 className="text-base font-bold text-white">Answer key</h3>
+              {questions.map((q, idx) => {
+                const correctIdx = q.options.findIndex((opt) => opt.slug === q.correctSlug);
+                const letter = correctIdx >= 0 ? String.fromCharCode(65 + correctIdx) : "?";
+                return (
+                  <p key={`${q.id}-answer`} className="text-xs text-[#d5dde6]">
+                    {idx + 1}. {letter}. {q.target.name} ({q.target.symbol}): {q.explanation}
+                  </p>
+                );
+              })}
+            </section>
           </div>
         ) : completedSession ? (
           /* Quiz Summary, Actionable Chemistry Review & Next-Set Progression */
@@ -728,7 +806,9 @@ export default function Practice() {
         )}
       </main>
 
-      <Footer />
+      <div className="print-hide">
+        <Footer />
+      </div>
     </div>
   );
 }
