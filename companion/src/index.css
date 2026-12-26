@@ -100,3 +100,68 @@
     @apply bg-background text-foreground font-body;
   }
 }
+
+@media print {
+  body {
+    background: #fff !important;
+    color: #111 !important;
+  }
+
+  .print-hide,
+  .practice-page header,
+  .practice-page footer {
+    display: none !important;
+  }
+
+  .practice-page,
+  .practice-page main {
+    display: block !important;
+    min-height: 0 !important;
+  }
+
+  .practice-page,
+  .worksheet-print,
+  .worksheet-question {
+    background: #fff !important;
+    color: #111 !important;
+    border-color: #ccc !important;
+    box-shadow: none !important;
+  }
+
+  .worksheet-question {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .worksheet-options {
+    display: block !important;
+    grid-template-columns: none !important;
+  }
+
+  .worksheet-options li {
+    break-inside: avoid;
+    margin: 0.15rem 0;
+  }
+
+  .worksheet-print h2,
+  .worksheet-print h3,
+  .worksheet-print p,
+  .worksheet-print li {
+    color: #111 !important;
+  }
+
+  .worksheet-answers,
+  .screen-hide-answers {
+    break-before: page;
+    display: block !important;
+  }
+
+  body.print-student-only .worksheet-answers,
+  body.print-student-only .screen-hide-answers {
+    display: none !important;
+  }
+}
+
+.screen-hide-answers {
+  display: none;
+}

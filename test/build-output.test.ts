@@ -129,6 +129,11 @@ d("static build output", () => {
     expect(home).toContain('"@type":"WebSite"');
   });
 
+  it("home practice card opens the printable worksheet, not only the quiz", () => {
+    const home = readFileSync(join(DIST, "index.html"), "utf8");
+    expect(home).toContain('href="/study/#/practice?worksheet=1"');
+  });
+
   it("home page has an ordinary crawlable link to every element page", () => {
     const home = readFileSync(join(DIST, "index.html"), "utf8");
     // Real anchors, rather than URLs in structured data, preserve the original

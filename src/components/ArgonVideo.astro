@@ -33,7 +33,7 @@ const videoSource = "https://video.twimg.com/amplify_video/2112556446218862593/v
     <p class="video-credit">
       {ui.videoCreditPrefix}{" "}
       <a href={originalPost} target="_blank" rel="noopener noreferrer">{ui.videoCreditLink}</a>.{" "}
-      {ui.videoCreditMiddle} {ui.videoCreditSong}
+      {ui.videoCreditMiddle ? `${ui.videoCreditMiddle} ` : ""}{ui.videoCreditSong}
     </p>
   </div>
 

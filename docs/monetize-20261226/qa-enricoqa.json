@@ -1,0 +1,27 @@
+{
+  "base": "http://127.0.0.1:8765",
+  "results": [
+    {
+      "persona": "impatient",
+      "first_success": true
+    },
+    {
+      "persona": "skeptic",
+      "first_success": true
+    },
+    {
+      "persona": "mobile",
+      "first_success": true,
+      "slow3g": true
+    },
+    {
+      "persona": "literal",
+      "first_success": true
+    },
+    {
+      "persona": "breaker",
+      "first_success": true
+    }
+  ],
+  "findings": []
+}

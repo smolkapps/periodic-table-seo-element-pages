@@ -1,5 +1,67 @@
 # Worklog
 
+## December 26, 2026: Make Elementa findable, usable, and honest about money
+
+Goal: get elementalearn.com to the point where a stranger can find it, use it, understand it, and pay only if a real paid offer exists. Finish and release what already exists before building anything new.
+
+Worktree: `/Volumes/Studio 10TB/Builds/monetize-elementa` on branch `monetize/elementa-20261226`, from `origin/main` `4c7436e`. Primary checkout `/Users/michael/Documents/projects/2026/periodic-table-seo-element-pages` left untouched. Canonical main checkout `/Users/michael/Documents/projects/elementa-domain-launch-20261030` is clean and matches origin/main.
+
+### Measured starting state (2026-12-26 ~05:27 UTC)
+
+- Live `https://elementalearn.com/release.json` reports `source_revision` `4c7436e00b08ee8f2679a8f84e574b2d23a37fd6`, matching origin/main.
+- Umami 28-day table dated 2026-12-25: 405 sessions, 570 views, 64 US sessions.
+- No App Store listing for `org.smolkapps.elementa`. This campaign does not start Xcode.
+- About page states the product is free. Printable worksheets are advertised. `/worksheets/` returns 404; worksheet UI lives in the study lab.
+- No Stripe checkout is wired. CHANNELS.md has no Elementa brand account.
+
+### First-time visitor findings (live 4c7436e)
+
+Worked: homepage to oxygen drawer to full article; compare iron/gold/oxygen; oxygen quiz with explanation; atom shells; 375px homepage.
+
+P1: Teacher Worksheet Generator printed the answer key on the student page, with no print stylesheet.
+
+P2: Homepage print-worksheets card opened `/study/#/practice`, not the worksheet view.
+
+Money: stay free. Worksheets already exist as a free classroom tool. No checkout. Reusing another product's Stripe link would sell the wrong thing.
+
+### Fix in this branch
+
+- Worksheet questions no longer show answers inline. Teachers can reveal the key on screen. Print CSS hides chrome and starts the answer key on a later page.
+- Homepage practice card now links to `/study/#/practice?worksheet=1`.
+- Checks on alienware: astro check 0/0/0; root tests 159; verify-build 2877 HTML / 158186 links; companion 49/49; lint/typecheck clean; promote-elementa 7/7.
+- EnricoQA five personas on the staged build: all five reached first success, no P0/P1 findings.
+
+### Measurement baseline (2026-12-26)
+
+Umami hostname `elementalearn.com`, window 2026-12-12T00:00Z to 2026-12-26T00:00Z: 381 pageviews, 339 visitors, 359 visits, 355 bounces. Custom events: `element-open` 1. Prior 28 days: 608 pageviews, 414 visitors, 560 visits. Details in `docs/monetize-20261226/umami-baseline.md`.
+
+Live site still reports `source_revision` `4c7436e`. Homepage practice card still links to `/study/#/practice` without `worksheet=1`.
+
+### Independent review block (2026-12-26)
+
+[Elementa independent claims and patch review](t3-thread://v2/0b42d97b-511d-4c22-a9e5-a8f488b37be3/thread:delegated-task:command%3Amcp%3A06e032cb-3bb4-482f-ac53-be2ac71094c1%3Adelegate-task%3Ab688c9ef-1cbf-4983-ae09-d6af9abf11e2) returned BLOCK.
+
+Fixes in this worktree, not yet released:
+- Print CSS sets `.practice-page` and `main` to `display:block` so WebKit does not keep answers on a student page.
+- `worksheet` is part of the practice route key. New Set, topic, level, and length keep `worksheet=1` when the worksheet is open.
+- Teachers can print student pages without the answer key, or print with the key on a later page.
+- Homepage video credit no longer names Gemini or Antigravity. DeepMind and Tom Lehrer credits stay.
+
+Retest on alienware after the blocker fixes: astro check 0/0/0; root tests 159; verify-build 2877 HTML / 158186 links; companion 49/49; lint/typecheck clean; promote-elementa 7/7. Chromium 20-question worksheet: student PDF 3 pages with no answer key; keyed PDF answer key starts on page 4. New Set kept the worksheet and `worksheet=1`. EnricoQA five personas: first success, no findings. Linux WebKit could not launch (missing system libraries). Safari print is still unverified.
+
+### Re-review (2026-12-26)
+
+[Elementa re-review after worksheet blockers](t3-thread://v2/0b42d97b-511d-4c22-a9e5-a8f488b37be3/thread:delegated-task:command%3Amcp%3A5eb4f6be-3ed9-4465-8f90-842ae1f2ec5b%3Adelegate-task%3A21d0cb22-4999-4ddd-836c-6c6045680788) returned NO BLOCK. System WebKit print of the staged build kept student pages free of answers. New Set kept the worksheet.
+
+Follow-up before release:
+- Print options use one column so long answers do not collide.
+- Answer key includes the A-D letter.
+- Copy warns that the browser Print command includes the key, and that two-sided printing can put answers on the back only when student pages end on an odd page.
+- Choosing an empty Study Deck leaves the worksheet.
+
+Retest after that follow-up: same check/test/verify counts. Chromium 20-question hard sheet with one-column options: student PDF 4 pages, no key; keyed PDF key starts on page 5. EnricoQA still clean.
+
+
 ## November 25, 2026: Persistent `/llms.txt` endpoint and AI crawler rules
 
 Goal: ship a persistent `/llms.txt` index for answer engines and agentic browsers on `elementalearn.com`, explicitly allow AI search/training crawlers in `robots.txt`, and wire `llms.txt` into the post-build verification and atomic release manifest gates so future CI or `auto-release-elementa` promotions never delete it.
