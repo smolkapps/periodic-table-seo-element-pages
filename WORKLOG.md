@@ -61,6 +61,14 @@ Follow-up before release:
 
 Retest after that follow-up: same check/test/verify counts. Chromium 20-question hard sheet with one-column options: student PDF 4 pages, no key; keyed PDF key starts on page 5. EnricoQA still clean.
 
+### Release (2026-12-26)
+
+PR 31 merged to main as `2fd91e6a8af948dca3aef5283c543c95fc10a4b5`. Auto-release published CI run `51907169350` at 2026-12-26T06:13:17Z. Remote backup: `/var/backups/elementa-auto-20261226T061317Z-2fd91e6a8af9`. Local restore copy of the previous live site: `/Volumes/Studio 10TB/Builds/monetize-elementa-live-backup-20261226`.
+
+Live outside check: `https://elementalearn.com/release.json` reports `2fd91e6`; homepage card links to `/study/#/practice?worksheet=1`; homepage no longer names Gemini or Antigravity; study JS includes Print student pages and Print with answer key; About still says the product is free.
+
+Money: stay free. No checkout. No Elementa social account, so the eight posts stay drafts.
+
 
 ## November 25, 2026: Persistent `/llms.txt` endpoint and AI crawler rules
 
