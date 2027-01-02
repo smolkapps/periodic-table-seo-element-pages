@@ -25,10 +25,15 @@ const displayName = elementNameFor(element, pack);
 const catLabel = categoryLabelFor(element.category, pack);
 const visibleLabel = label ?? pack.ui.elementShareButton;
 const shareTitle = `${elementPageTitle(element, pack)} | ${SITE.name}`;
+const LOWERCASE_SHARE_CAT = new Set([
+  "en", "es", "fr", "it", "pt", "nl", "sv", "ru", "uk", "pl", "tr", "vi", "id",
+]);
 const shareText = formatTemplate(pack.ui.elementShareTextTemplate, {
   name: displayName,
   number: element.number,
-  category: locale === "en" ? catLabel.toLowerCase() : catLabel,
+  category: LOWERCASE_SHARE_CAT.has(locale)
+    ? catLabel.toLocaleLowerCase(locale)
+    : catLabel,
   mass: element.atomicMass,
 });
 const shareUrl = localeAbsUrl(locale, `element/${element.slug}/`);

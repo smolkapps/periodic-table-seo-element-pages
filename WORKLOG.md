@@ -1,5 +1,31 @@
 # Worklog
 
+## January 2, 2027: 22-locale Pass-2 native editorial audit & 9-locale cross-family canary gate
+
+Goal: complete full native-speaker linguistic, scientific-terminology, grammar, bidi, search, and template verification across all 22 non-English locales (`ar`, `de`, `es`, `fr`, `he`, `hi`, `id`, `it`, `ja`, `ko`, `my`, `nl`, `pl`, `pt`, `ru`, `sv`, `th`, `tr`, `uk`, `vi`, `zh-Hans`, `zh-Hant`), run an independent 9-locale cross-family canary audit (`ar`, `de`, `fr`, `he`, `hi`, `ja`, `my`, `ru`, `zh-Hant`), verify all tests/build/browser checks, and deploy atomically to `https://elementalearn.com/`.
+
+### What changed
+
+- **Factual dataset corrections:** updated Silicon (`Si`, Z=14) discovery year from `1823` to `1824` (Jöns Jacob Berzelius) and Indium (`In`, Z=49) co-discoverer spelling to `Hieronymus Theodor Richter` in `src/data/elements.ts` and `companion/src/data/elementsData.js`.
+- **Structural, search, bidi, and UI fixes:**
+  - Locale-aware search normalization (`src/scripts/table-ui.ts`): Turkish dotted/dotless `I`/`ı`, French/European diacritic folding, Arabic alef/ta-marbuta/ya normalization, and Devanagari chandrabindu/anusvara (`तांबा`/`ताँबा`) + nukta (`जिंक`/`ज़िंक`) folding.
+  - RTL bidi isolation (`src/i18n/bidi.ts`, `src/i18n/catalog.ts`): balanced Unicode LTR Isolate (`U+2066`..`U+2069`) on scientific tokens, symbols, masses, and electron configurations across element articles and localized `llms.txt`.
+  - Comparison table alignment (`src/lib/compare.ts`): superheavy (`Z >= 104`) STP phases now use each locale's `predictedPhaseLabel` on both SSR and interactive client updates, matching element pages; Chinese discovery years format consistently with fact cards (`1774 年`).
+  - Progressive localized 404 (`src/pages/404.astro`): preserves static English fallback and HTTP 404 while localizing `<html lang dir>`, title, heading, body, and home/elements links for all 22 non-English path prefixes.
+- **22-locale Pass-2 native editorial audit:** applied 2,796 key refinements + 4 manual Aufbau notes + 159 prose-template fixes across all 22 non-English packs (grammatical gender/case agreement in `es`/`pt`/`fr`/`de`/`ru`/`uk`/`pl`/`he`/`ar`, Slavic plurals including Polish Z=21, French mute/aspirated `h` elision and NBSP typography, Korean batchim particle inflection and KCS terminology, Taiwan NAER vs Mainland CCS terminology separation, Thai/Vietnamese/Indonesian/Turkish/Swedish/Dutch/Italian/Burmese idiomatic chemistry phrasing).
+- **9-locale cross-family canary pass (`ar`, `de`, `fr`, `he`, `hi`, `ja`, `my`, `ru`, `zh-Hant`):** applied 1,203 additional key refinements plus localized discoverer institutes (`JINR`, `LBNL`, `GSI`, `LLNL`, `ORNL`, `RIKEN`) and `et al.` phrasing, Arabic tanwin normalization (`ـًا`), Hebrew dual proton/electron agreement and superscript isotope notation, Hindi masculine `-ā` oblique case before postpositions, German compound nouns and institute prepositions, French superscript isotopes and full meta ionization-energy phrasing, Burmese spelling standardization and present/missing trend sentences, Russian `Intl.PluralRules` and predicted superheavy noble-gas/halogen phrasing, and Taiwan Traditional Chinese disambiguated `placeBody`/`structureBody`/`discoveryBody` sentences.
+- **Regression tests:** expanded `test/i18n.test.ts` to assert Pass-2 and canary invariants across all `23 × 118 = 2,714` rendered element articles.
+
+### Verification
+
+- `npm run check`: 0 errors, 0 warnings, 0 hints (`100` files).
+- `npm run build`: 2,876 Astro pages + `/study/` = 2,877 HTML pages; `sitemap.xml` + `sitemap-0.xml` emitted 2,922 URLs across 23 locales.
+- `npm test`: 13/13 files, 161/161 tests pass.
+- `npm run verify`: OK — 2,877 HTML pages across 23 locales, 158,186 internal links checked, all finishing and mirror assets valid.
+- `companion`: 49/49 tests pass; `eslint` and `tsc` clean.
+- `python3 test/promote-elementa.test.py`: 7/7 pass.
+- Headless Chrome CDP QA against `dist/`: 68/68 checks pass (desktop-light `1440×900` & mobile-dark `390×844` across 21 routes, 0 horizontal overflow, 0 console/runtime/network errors, multilingual search, async drawer loads, `/zh-Hant/compare/` predicted phase, and progressive localized 404).
+
 ## December 26, 2026: Make Elementa findable, usable, and honest about money
 
 Goal: get elementalearn.com to the point where a stranger can find it, use it, understand it, and pay only if a real paid offer exists. Finish and release what already exists before building anything new.

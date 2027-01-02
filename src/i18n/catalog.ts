@@ -16,6 +16,7 @@ import { CATEGORY_META, ELEMENTS, type Category } from "../lib/elements";
 import {
   ACTIVE,
   DEFAULT_LOCALE,
+  bidiLtrText,
   byCode,
   getLocalePack,
   localeAbsUrl,
@@ -80,8 +81,24 @@ export function buildLlmsTxt(locale: LocaleCode = DEFAULT_LOCALE): string {
         "{period}",
         String(el.period),
       );
+      const hl = highlightFor(el, pack);
+      const stop =
+        /[.。।။]$/.test(hl) || locale === "th"
+          ? ""
+          : locale === "ja" || locale === "zh-Hans" || locale === "zh-Hant"
+            ? "。"
+            : locale === "hi"
+              ? "।"
+              : locale === "my"
+                ? "။"
+                : ".";
+      const sep = locale === "ar" ? "، " : ", ";
+      const colon = locale === "fr" ? "\u00a0: " : ": ";
+      const symZ = bidiLtrText(`${el.symbol}, Z=${el.number}`, locale);
+      const massBidied = bidiLtrText(massLabel, locale);
+      const cfgBidied = bidiLtrText(el.electronConfig, locale);
       lines.push(
-        `- [${name} (${el.symbol}, Z=${el.number})](${localeAbsUrl(locale, `element/${el.slug}/`)}): ${periodPart}, ${groupPart}, ${massLabel}, ${phaseLabel}, \`${el.electronConfig}\` — ${highlightFor(el, pack)}.`,
+        `- [${name} (${symZ})](${localeAbsUrl(locale, `element/${el.slug}/`)})${colon}${periodPart}${sep}${groupPart}${sep}${massBidied}${sep}${phaseLabel}${sep}\`${cfgBidied}\` – ${hl}${stop}`,
       );
     }
   }

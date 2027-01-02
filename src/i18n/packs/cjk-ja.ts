@@ -1,5 +1,23 @@
 import { defineLocalePack } from "./builder";
 
+function jaFormatDiscoverers(by: string): string {
+  const instMap: Record<string, string> = {
+    RIKEN: "理化学研究所",
+    "Joint Institute for Nuclear Research": "合同原子核研究所（JINR）",
+    "Gesellschaft für Schwerionenforschung": "重イオン研究所（GSI）",
+    "Lawrence Berkeley National Laboratory": "ローレンス・バークレー国立研究所",
+    LLNL: "ローレンス・リバモア国立研究所",
+    ORNL: "オークリッジ国立研究所",
+  };
+  return by
+    .split(/,\s+/)
+    .map((part) => {
+      if (part.endsWith(" et al.")) return `${part.slice(0, -7)}ら`;
+      return instMap[part] ?? part;
+    })
+    .join("、");
+}
+
 export const JA_PACK = defineLocalePack({
   code: "ja",
   categories: {
@@ -16,8 +34,8 @@ export const JA_PACK = defineLocalePack({
   },
   phases: { solid: "固体", liquid: "液体", gas: "気体" },
   ui: {
-    siteTitle: "ElementaLearn：周期表と化学プラクティス",
-    siteDescription: "全118元素の電子配置、性質比較、電子殻・軌道モデル、演習クイズ、印刷可能なワークシートを備えたインタラクティブ周期表です。",
+    siteTitle: "ElementaLearn：周期表と化学演習",
+    siteDescription: "全118元素の電子配置、性質の比較、電子殻・軌道モデル、演習クイズ、印刷用ワークシートを備えたインタラクティブ周期表です。",
     skipToContent: "本文へ移動",
     primaryNavLabel: "メインナビゲーション",
     navAllElements: "全元素一覧",
@@ -26,53 +44,53 @@ export const JA_PACK = defineLocalePack({
     navStudyLab: "学習ラボ",
     langSwitcherLabel: "言語",
     footerCreditPrefix: "© 2025 Smolk Apps.",
-    footerBuiltBy: "制作:",
-    footerSourcesLabel: "参照データ:",
+    footerBuiltBy: "制作：",
+    footerSourcesLabel: "参照データ：",
     footerAnd: "および",
     footerSourceCode: "ソースコード",
     footerLicenseSuffix: "（MITライセンス）",
     footerNavLabel: "ElementaLearnについて",
-    footerAbout: "概要",
-    footerPrivacy: "プライバシー",
+    footerAbout: "サイトについて",
+    footerPrivacy: "プライバシーポリシー",
     footerTerms: "利用規約",
     breadcrumbLabel: "パンくずリスト",
     breadcrumbHome: "ホーム",
     breadcrumbElements: "元素一覧",
-    homeHeroTitle: "元素の仕組みを理解し、演習で定着させる。",
-    homeHeroLead: "全118の化学元素を検索し、電子殻と軌道を確認し、性質を比較してクイズで復習できます。学習デッキやノート、進捗はアカウント不要でお使いの端末内に保存されます。",
+    homeHeroTitle: "元素を理解して、クイズで腕試し。",
+    homeHeroLead: "全118元素を調べて電子殻や軌道を確認し、性質を比較してクイズで復習できます。アカウント登録は不要で、学習デッキや学習ノート、クイズの進捗はお使いの端末内に保存されます。",
     homeExploreLabLabel: "学習ラボを開く",
     homeCtaQuiz: "5問クイズを始める",
     homeCtaAtom: "原子構造を見る",
     homeCtaCompare: "元素を比較する",
-    homeFeaturesLabel: "化学の学習ステップ",
+    homeFeaturesLabel: "化学の学習機能",
     homeFeature1Title: "原子構造を視覚化",
     homeFeature1Desc: "簡略化した電子殻モデルと副殻軌道図を切り替えられます。",
     homeFeature2Title: "演習で理解を深める",
-    homeFeature2Desc: "解答解説を確認し、間違えた元素を復習し、問題シートを印刷できます。",
+    homeFeature2Desc: "解答と解説の確認や間違えた元素の復習ができ、演習用ワークシートも印刷できます。",
     homeFeature3Title: "学習デッキを作成",
-    homeFeature3Desc: "元素と学習メモを保存し、JSON形式でバックアップを書き出せます。",
+    homeFeature3Desc: "元素と学習ノートを保存し、進捗のバックアップをJSON形式で書き出せます。",
     videoEyebrow: "動きで見る元素",
     videoTitle: "見て聴いて楽しむ周期表",
     videoLead: "Google DeepMindのデモ映像では、3D周期表と電子アニメーション、発光スペクトルが連動します。",
-    videoCreditPrefix: "映像:",
-    videoCreditLink: "X上のGoogle DeepMind",
+    videoCreditPrefix: "映像：",
+    videoCreditLink: "Google DeepMind（X）",
     videoCreditMiddle: "",
-    videoCreditSong: "楽曲: トム・レーラー「The Elements」。",
+    videoCreditSong: "楽曲：トム・レーラー「The Elements」。",
     videoPlayLabel: "動画を再生",
     videoDurationMeta: "88秒 · Google DeepMind",
-    videoAriaLabel: "Google DeepMindによる3D周期表ビデオ",
+    videoAriaLabel: "Google DeepMindによる3D周期表動画",
     videoFallbackPrefix: "お使いのブラウザではこの動画を再生できません。",
     videoWatchOnX: "Xで元の投稿を見る",
     videoStatusIdle: "88秒のデモ動画をここで再生できます。",
     videoStatusLoading: "動画を読み込み中…",
-    videoStatusPlaying: "Google DeepMindの88秒周期表動画を再生中。",
-    videoStatusFailed: "埋め込み動画を読み込めませんでした。X上の元の投稿をご覧ください。",
+    videoStatusPlaying: "Google DeepMindの3D周期表動画（88秒）を再生しています。",
+    videoStatusFailed: "埋め込み動画を読み込めませんでした。Xで元の投稿をご覧ください。",
     videoRetryLabel: "動画を再読み込み",
     homeLookupHeading: "元素を調べる",
     searchLabel: "元素を絞り込む",
     searchPlaceholder: "元素名、記号、原子番号、分類で絞り込み…",
-    searchNoMatches: "「{query}」に一致する元素はありません。Escキーで解除します。",
-    searchShownCount: "{total}元素中 {shown}件を表示",
+    searchNoMatches: "「{query}」に一致する元素はありません。Escキーで絞り込みを解除できます。",
+    searchShownCount: "{total}元素中{shown}件を表示",
     periodicTableAria: "元素の周期表",
     cellAriaTemplate: "{name}、元素記号 {symbol}、原子番号 {number}。詳細を開く。",
     legendAria: "分類の凡例",
@@ -85,25 +103,25 @@ export const JA_PACK = defineLocalePack({
     panelCloseAria: "パネルを閉じる",
     panelPlaceholder: "元素を選択すると解説が表示されます。",
     panelLoading: "解説を読み込み中…",
-    panelUnavailable: "解説を表示できません。詳細ページを開いてください。",
-    panelLoadError: "パネル内に読み込めませんでした。「詳細ページ」から開いてください。",
+    panelUnavailable: "解説を表示できません。「詳細ページ」からご覧ください。",
+    panelLoadError: "ここに解説を読み込めませんでした。「詳細ページ」からご覧ください。",
     shareToastShared: "共有しました。",
     shareToastCopied: "リンクをクリップボードにコピーしました。",
     shareToastUnavailable: "共有機能を利用できません。アドレスバーからURLをコピーしてください。",
     elementsMetaTitle: "全元素一覧",
-    elementsMetaDesc: "アルカリ金属、貴ガス、遷移金属、ランタノイド、アクチノイドなど分類別に整理した全118元素の総覧インデックスです。",
+    elementsMetaDesc: "アルカリ金属、貴ガス、遷移金属、ランタノイド、アクチノイドなど、分類別に整理した全118元素の一覧ページです。各元素の個別ページへ移動できます。",
     elementsHeading: "全118元素一覧",
-    elementsLead: "すべての元素を化学分類ごとに掲載しています。各元素名から電子配置や物性データをまとめた個別ページへ移動できます。",
-    elementsItemListName: "分類別の全化学元素一覧",
+    elementsLead: "すべての元素を分類ごとに掲載しています。各元素名から、解説や電子配置、物性データをまとめた個別ページへ移動できます。",
+    elementsItemListName: "分類別の全元素一覧",
     compareMetaTitle: "元素を比較",
-    compareMetaDescTemplate: "化学元素を並べて比較：原子量、分類、族、周期、電子配置、密度、発見年。初期選択：{names}。",
+    compareMetaDescTemplate: "全118元素から2つまたは3つを選び、原子量、分類、族、周期、電子配置、密度、発見年を並べて比較できます。初期選択：{names}。",
     compareHeading: "元素を比較",
-    compareLead: "2つまたは3つの元素を並べて、原子量、分類、族・周期、電子配置、密度、発見年を比較できます。数値行では最大値が強調表示されます。",
+    compareLead: "2つまたは3つの元素を並べて、原子量、分類、族・周期、電子配置、密度、発見年を比較できます。数値の項目では最大値が強調表示されます。",
     compareFormAria: "比較する元素を選択",
     compareSlotLabel: "元素 {n}",
     compareOptionalSuffix: "（任意）",
     compareNoneOption: "なし",
-    compareNoscriptTemplate: "任意の元素を選択するにはJavaScriptが必要です。下表は初期選択（{names}）を表示しています。",
+    compareNoscriptTemplate: "任意の元素を選択するにはJavaScriptが必要です。下の表は初期選択（{names}）を表示しています。JavaScriptを有効にすると、全118元素から自由に選んで共有用リンクを作成できます。",
     compareHintTwoDifferent: "比較するには異なる2つ以上の元素を選択してください。",
     compareHintAtLeastTwo: "比較するには2つ以上の元素を選択してください。",
     compareBackTable: "周期表に戻る",
@@ -130,91 +148,91 @@ export const JA_PACK = defineLocalePack({
     oxsBreadcrumb: "酸素と硫黄",
     oxsTitle: "酸素と硫黄の性質が似ているのはなぜですか？",
     oxsShortAnswerLabel: "要点：",
-    oxsAnswer: "酸素と硫黄はいずれも第16族に属し、最も外側の占有電子殻に6個の価電子を持つため、共通した化学的性質を示します。",
-    oxsIntroBeforeO: "この最外殻電子の配置が結合様式や反応性の共通点を生み出します。電子殻の数が異なるため周期は分かれます。",
+    oxsAnswer: "酸素と硫黄はいずれも第16族に属し、最外殻に6個の価電子を持つため、よく似た化学的性質を示します。",
+    oxsIntroBeforeO: "これらの最外殻電子は、結合や反応性に見られる規則性を理解する手がかりになります。酸素と硫黄は最外殻の電子配置の型が同じなので、周期表では同じ族（縦の列）に並びます。一方、電子が入っている電子殻の数が異なるため、周期（横の行）は異なります。",
     oxsRscOxygen: "英国王立化学会（RSC）の酸素データ",
     oxsIntroBetween: "および",
     oxsRscSulfur: "硫黄データ",
-    oxsIntroAfterS: "で族・周期・基底状態電子配置を確認できます。",
-    oxsConfigHeading: "電子配置はどのように対応していますか？",
-    oxsConfigLead: "中性の酸素原子は8個、硫黄原子は16個の電子を持ちます。酸素の 2s² 2p⁴ と硫黄の 3s² 3p⁴ はどちらも最外殻に6個の電子を含みます。",
+    oxsIntroAfterS: "で、族・周期・基底状態の電子配置を確認できます。",
+    oxsConfigHeading: "電子配置を比べるとどうなりますか？",
+    oxsConfigLead: "中性の酸素原子は8個、硫黄原子は16個の電子を持ちます。最も外側の電子殻（主量子数が最大の殻）の電子を数えると、最外殻電子の数がわかります。酸素の 2s² 2p⁴ にも硫黄の 3s² 3p⁴ にも、それぞれ6個の電子が入っています。",
     oxsTableCaption: "基底状態の中性原子",
     oxsColProperty: "項目",
-    oxsRowShells: "殻ごとの電子数",
-    oxsTrendsPara: "第16族を下にたどると、ポーリングの電気陰性度は酸素の {oEn} から硫黄の {sEn} へ、第一イオン化エネルギーは {oIe} から {sIe} へ低下し、共有結合半径は {oRad} から {sRad} へ増大します。",
-    oxsBracketPara: "角括弧の貴ガス記号は閉殻の内殻電子を表し、[He] は2個、[Ne] は10個の電子に相当します。",
-    oxsIdenticalHeading: "同じ族なら性質は完全に同一ですか？",
-    oxsIdenticalPara: "いいえ。20 °Cで酸素は気体ですが硫黄は固体であり、代表的な酸化数も酸素の −1, −2 に対し硫黄は −2, +2, +4, +6 と幅広くなります。",
+    oxsRowShells: "各電子殻の電子数",
+    oxsTrendsPara: "第16族を下へたどると、ポーリングの電気陰性度は酸素の {oEn} から硫黄の {sEn} へ、第一イオン化エネルギーは {oIe} から {sIe} へと小さくなり、共有結合半径は {oRad} から {sRad} へと大きくなります。これらは各元素ページと同じ学習用の参照値です（ポーリングの電気陰性度、NISTの第一イオン化エネルギー、Corderoらの共有結合半径）。結合の傾向が似ているのは最外殻電子がどちらも6個だからであり、数値が同じにならないのは電子殻が異なるからです。",
+    oxsBracketPara: "角括弧の貴ガス記号は閉殻の内殻電子を表し、[He] は2個、[Ne] は10個の電子に相当します。残りの6個を加えると中性原子の総電子数になります。なお、各電子殻の電子数は配置を要約したものであり、電子の移動経路や軌道の形を示すものではありません。",
+    oxsIdenticalHeading: "同じ族なら性質もまったく同じですか？",
+    oxsIdenticalPara: "いいえ。同じ族の元素には化学的性質の共通点が予想できますが、互いに置き換えられるわけではありません。20 °Cで酸素は気体、硫黄は固体です。RSCの資料では代表的な酸化数も異なり、酸素は −1 と −2、硫黄は −2、+2、+4、+6 とされています。最外殻電子の数が同じことは、両元素の化学を理解するための出発点です。",
     oxsTryHeading: "比較ツールで確認する",
     oxsTryCompareLink: "酸素と硫黄を並べて比較",
     oxsTryBetween1: "し、さらに",
-    oxsTryOxygenViews: "酸素の電子殻・軌道ビュー",
+    oxsTryOxygenViews: "酸素の電子殻・軌道モデル",
     oxsTryBetween2: "と",
-    oxsTrySulfurViews: "硫黄のビュー",
-    oxsTryAfter: "で6個の最外殻電子を確認してみましょう。",
+    oxsTrySulfurViews: "硫黄のモデル",
+    oxsTryAfter: "を開いてみましょう。中性原子の電子の合計が原子番号と一致することを確かめてから、それぞれの電子配置で6個の最外殻電子を見つけてください。",
     oxsShareButton: "この解説を共有",
-    oxsSourcePrefix: "出典: Royal Society of Chemistry（",
+    oxsSourcePrefix: "出典：Royal Society of Chemistry（",
     oxsSourceAnd: "・",
-    oxsSourceSuffix: "）。2026年11月3日確認。",
+    oxsSourceSuffix: "）。基本データ欄と酸化数の表は2026年11月3日に確認しました。",
     aboutTitle: "ElementaLearnについて",
     aboutMetaDesc: "ElementaLearnの機能、化学データの参照元、制作者への連絡方法について説明します。",
-    aboutIntroHtml: 'ElementaLearnはSmolk Appsの<a href="https://www.smolkin.org">Michael Smolkin</a>が制作した無料の化学リファレンス・学習ツールです。アカウント不要で<a href="{elementsHref}">全118元素</a>の閲覧、<a href="{compareHref}">性質の比較</a>、<a href="{studyHref}">学習ラボ</a>を利用できます。',
+    aboutIntroHtml: "ElementaLearnは、Smolk Appsの<a href=\"https://www.smolkin.org\">Michael Smolkin</a>が制作した無料の化学リファレンス・学習ツールです。アカウント登録不要で、<a href=\"{elementsHref}\">全118元素</a>の閲覧や<a href=\"{compareHref}\">性質の比較</a>ができるほか、<a href=\"{studyHref}\">学習ラボ</a>で簡略化した原子図、クイズ、印刷用ワークシート、学習ノート、保存した元素の学習デッキを利用できます。",
     aboutModelsHeading: "学習モデルと参照値について",
-    aboutModelsPara1Html: '電子殻および軌道図は教育用のモデルです。各元素ページは<a href="https://ciaaw.org/atomic-weights.htm">IUPAC CIAAW</a>、<a href="https://www.nist.gov/pml/atomic-spectra-database">NIST</a>、<a href="https://pubchem.ncbi.nlm.nih.gov/periodic-table/">PubChem</a>、<a href="https://periodic-table.rsc.org/">Royal Society of Chemistry</a>の一次資料へリンクしています。',
-    aboutModelsPara2: "実験や試験で重要な数値は必ず一次資料と照合してください。本サイトは実験安全マニュアルではありません。",
+    aboutModelsPara1Html: "電子殻の図と軌道図は教育用のモデルであり、実際の縮尺どおりの原子や電子の移動経路を示すものではありません。各元素ページでは数値の確認や発展学習のために、<a href=\"https://ciaaw.org/atomic-weights.htm\">IUPAC CIAAW</a>、<a href=\"https://www.nist.gov/pml/atomic-spectra-database\">NIST</a>、<a href=\"https://pubchem.ncbi.nlm.nih.gov/periodic-table/\">PubChem</a>、<a href=\"https://periodic-table.rsc.org/\">Royal Society of Chemistry</a>などの参照資料へリンクしています。",
+    aboutModelsPara2: "重要な数値は、引用元の資料と授業の教材で必ず確認してください。ElementaLearnは、実験の安全ガイドや公式の試験資料ではなく、教員の代わりになるものでもありません。また、記載している参照機関が本サイトを推奨・公認しているわけではありません。",
     aboutProgressHeading: "学習データの保存",
-    aboutProgressParaHtml: 'ノート、クイズ履歴、保存した元素はこの端末のブラウザ内に保存されます。<a href="{savedHref}">保存済みページ</a>でJSONバックアップの書き出し・読み込みが可能です。詳細は<a href="{privacyHref}">プライバシーポリシー</a>をご覧ください。',
+    aboutProgressParaHtml: "学習ノート、クイズ履歴、保存した元素は、お使いの端末のこのブラウザ内に保存されます。<a href=\"{savedHref}\">「Saved」（保存済み）ページ</a>では、「Export JSON」でJSON形式のバックアップを書き出し、「Import JSON」で読み込むことができます。端末内の学習データとサイトのアクセス解析の違いについては、<a href=\"{privacyHref}\">プライバシーポリシー</a>をご覧ください。",
     aboutSourceHeading: "ソースコードとフィードバック",
-    aboutSourceParaHtml: '<a href="https://github.com/smolkapps/periodic-table-seo-element-pages">ソースコード</a>はMITライセンスで公開されています。誤りの報告は<a href="mailto:michael@smolkin.org">michael@smolkin.org</a>までお寄せください。',
-    legalGoverningBannerHtml: '本翻訳は便宜上提供されています。解釈に相違がある場合は、<a href="{englishHref}">英語の原文</a>が優先されます。',
+    aboutSourceParaHtml: "<a href=\"https://github.com/smolkapps/periodic-table-seo-element-pages\">ソースコード</a>はMITライセンスで公開されています。誤りの報告や改善のご提案は<a href=\"mailto:michael@smolkin.org\">michael@smolkin.org</a>までお寄せください。ご連絡の際は該当ページまたは元素名を明記し、事実関係の訂正の場合は参照資料も添えてください。",
+    legalGoverningBannerHtml: "この日本語訳は参考のために提供するものです。内容に相違がある場合は、<a href=\"{englishHref}\">英語の原文</a>が優先されます。",
     privacyTitle: "プライバシーポリシー",
-    privacyMetaDesc: "ElementaLearnにおけるブラウザ内学習データの保存、アクセス解析、外部リンクの取り扱いについて。",
+    privacyMetaDesc: "ElementaLearnにおけるブラウザ内での学習データ保存、利用状況の計測、任意の外部動画および参照リンクの取り扱いについて説明します。",
     privacyUpdated: "最終更新日：2026年11月11日",
     privacyLocalHeading: "端末内に保存される学習データ",
-    privacyLocalPara1: "ElementaLearnはアカウント登録、氏名、メールアドレスを必要としません。保存した元素、学習ノート、クイズ履歴はお使いのブラウザ内にのみ保存されます。",
-    privacyLocalPara2Html: 'バックアップには<a href="{savedHref}">保存済みページのJSON書き出し</a>をご利用ください。ブラウザのサイトデータを消去するとローカルの記録は復元できません。',
+    privacyLocalPara1: "ElementaLearnの利用に、学習用アカウントの登録や、氏名・メールアドレス・生年月日・学校名の入力は必要ありません。保存した元素、習得マーク、学習ノート、クイズ履歴は、お使いの端末のこのブラウザ内に保存されます。学習アプリがこれらの進捗をクラウド上のプロフィールへアップロードすることはありません。サイトのアクセス解析は、学習記録とは別のものです。",
+    privacyLocalPara2Html: "バックアップの保存や別のブラウザへの進捗の移行には、<a href=\"{savedHref}\">「Saved」（保存済み）ページの「Export JSON」（JSON書き出し）</a>をご利用ください。バックアップの読み込みは、利用者が操作した場合にのみ行われます。保存した項目はアプリ内で個別に削除でき、端末内の進捗を消去するにはブラウザの設定から本サイトのデータを削除してください。消去されたブラウザデータをSmolk Apps側で復元することはできません。",
     privacyAnalyticsHeading: "アクセス解析と配信",
-    privacyAnalyticsPara1: "当サイトは訪問計測にUmamiを、セキュリティおよび配信にCloudflareを使用しており、標準的なHTTPリクエストの技術情報が処理されます。",
-    privacyAnalyticsPara2Html: '学習メモやクイズの回答内容が解析イベントに送信されることはありません。詳細は<a href="https://umami.is/privacy">Umami</a>および<a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a>のポリシーをご確認ください。',
+    privacyAnalyticsPara1: "本リファレンスサイトでは、ページ訪問数、参照元、元素を開く・演習を始めるといった操作を計測するためにUmamiを使用しています。また、配信とセキュリティおよびパフォーマンス計測にCloudflareを使用しています。これらのサービスは、リクエストされたURL、IPアドレス、ブラウザ情報など、Web通信に必要な技術情報を受信します。このように、本サイトではアクセス解析と第三者への通信が発生します。これらが一切ないサイトとはお考えにならないようご注意ください。",
+    privacyAnalyticsPara2Html: "学習ノート、保存済みデッキ、クイズの回答記録は、本サイトがアクセス解析用に設定しているイベントには含まれません。各サービスの詳細は、<a href=\"https://umami.is/privacy\">Umamiのプライバシー情報</a>および<a href=\"https://www.cloudflare.com/privacypolicy/\">Cloudflareのプライバシーポリシー</a>をご確認ください。",
     privacyExternalHeading: "任意の動画再生と外部リンク",
-    privacyExternalPara: "トップページの動画を再生するとX/Twitterからメディアが読み込まれます。外部参照リンクは各運営元のプライバシーポリシーに従います。",
+    privacyExternalPara: "トップページに掲載しているクレジット付きの動画を再生すると、X/Twitterからメディアが読み込まれます。その際のリクエストは同サービスが受信し、同サービスのポリシーが適用されます。動画を再生しなくても、ElementaLearnは利用できます。また、科学リファレンス、ソースコード、制作者へのリンクを開くと外部サイトへ移動し、各サイトのプライバシーポリシーが適用されます。",
     privacyClassroomHeading: "授業での利用とお問い合わせ",
-    privacyClassroomParaHtml: '教員・生徒ともにアカウントなしで公開ツールを利用できます。ご質問は<a href="mailto:michael@smolkin.org">michael@smolkin.org</a>までご連絡ください。',
+    privacyClassroomParaHtml: "教員・生徒ともに、アカウントを作成せずに公開ツールを利用できます。本ページは、学校向けプライバシー基準の認証を受けていることを示すものではありません。授業でご利用になる前に、所属校の要件をご確認ください。ご質問は<a href=\"mailto:michael@smolkin.org\">michael@smolkin.org</a>までお寄せください。",
     termsTitle: "利用規約",
-    termsMetaDesc: "教育利用のガイドライン、化学モデルの限界、ローカルバックアップ、およびMITライセンスについて。",
+    termsMetaDesc: "教育目的での利用、化学モデルの限界、端末内の進捗のバックアップ、およびElementaLearnのソースコードのライセンスについて説明します。",
     termsUpdated: "最終更新日：2026年11月11日",
     termsEduHeading: "教育目的での利用",
-    termsEduPara: "ElementaLearnは周期表学習のための無料補助ツールであり、教科書や実験安全指針の代替ではありません。",
-    termsDataHeading: "参照データと教育モデル",
-    termsDataPara: "各ページは公開参照値を整理したものであり、実験的に未確定の物性は明記されます。",
+    termsEduPara: "ElementaLearnは周期表を学ぶための無料の学習補助ツールであり、教科書、実験マニュアル、教員、公式の試験資料の代わりになるものではありません。課題、実験、安全上の判断に関わる重要な数値は、必ず一次資料で確認してください。",
+    termsDataHeading: "参照データと教育用モデル",
+    termsDataPara: "各元素ページは、公開されている参照情報を整理し、出典へのリンクを掲載しています。記載の数値は参照データであり、認証された測定値ではありません。データがない物性や、実験的に確定していない物性は掲載されない場合があります。簡略化した電子殻の図と副殻軌道図は、電子の移動経路や実際の縮尺どおりの原子を示すものではありません。クイズのスコアはその回の演習結果を示すものであり、資格の証明でも、科目の習得度を第三者の立場から評価したものでもありません。",
     termsBackupsHeading: "進捗とバックアップ",
-    termsBackupsParaHtml: '学習履歴はブラウザ内に保存されます。データ消去や機種変更の前に<a href="{savedHref}">JSON書き出し</a>をご利用ください。',
+    termsBackupsParaHtml: "学習の進捗は、お使いの端末のブラウザ内に保存されます。ブラウザデータの消去や機種変更の前に、<a href=\"{savedHref}\">「Saved」（保存済み）ページの「Export JSON」（JSON書き出し）</a>をご利用ください。端末から消去された進捗や失われた進捗をSmolk Apps側で復元することはできません。",
     termsSourceHeading: "ソースコードと権利表記",
-    termsSourceParaHtml: '<a href="https://github.com/smolkapps/periodic-table-seo-element-pages">ElementaLearnのソースコード</a>は<a href="https://github.com/smolkapps/periodic-table-seo-element-pages/blob/main/LICENSE">MITライセンス</a>で提供されます。',
+    termsSourceParaHtml: "<a href=\"https://github.com/smolkapps/periodic-table-seo-element-pages\">ElementaLearnのソースコード</a>は<a href=\"https://github.com/smolkapps/periodic-table-seo-element-pages/blob/main/LICENSE\">MITライセンス</a>のもとで提供されており、コードの再利用には同ライセンスが適用されます。リンク先の参照資料およびクレジットを記載した第三者の動画については、それぞれの権利者の利用条件が適用されます。参照機関やその他の権利者による推奨・公認を受けているかのような表現はしないでください。",
     termsWarrantyHeading: "免責事項",
-    termsWarrantyPara: "ElementaLearnは現状有姿で提供され、完全性や特定目的への適合性を保証するものではありません。",
+    termsWarrantyPara: "ElementaLearnは現状有姿で提供されており、内容の完全性、誤りがないこと、または特定目的への適合性を保証するものではありません。保証および責任制限の条件については、ソースコードのライセンスにも規定されています。",
     termsContactHeading: "お問い合わせ",
-    termsContactParaHtml: 'ご質問や修正提案は<a href="mailto:michael@smolkin.org">michael@smolkin.org</a>へお送りください。<a href="{privacyHref}">プライバシーポリシー</a>もあわせてご確認ください。',
+    termsContactParaHtml: "ご質問や訂正のご連絡は<a href=\"mailto:michael@smolkin.org\">michael@smolkin.org</a>までお送りください。データおよびアクセス解析の取り扱いについては、<a href=\"{privacyHref}\">プライバシーポリシー</a>をご確認ください。",
     notFoundTitle: "元素が見つかりません",
-    notFoundMetaDesc: "お探しのページは存在しません。周期表へ戻ってください。",
+    notFoundMetaDesc: "お探しのページは見つかりませんでした。周期表へお戻りください。",
     notFoundHeading: "404：周期表の外側です",
     notFoundBody: "指定された元素またはページは存在しません。まだ合成されていない元素かもしれません。",
-    llmsOverview: "ElementaLearn（https://elementalearn.com/）は、全118のIUPAC化学元素のリファレンスページとオフライン対応の学習ラボを備えた無料のオープンソース周期表アプリケーションです。",
+    llmsOverview: "ElementaLearn（https://elementalearn.com/、別名：Elementa）は、Smolk AppsのMichael Smolkinが制作した無料のオープンソース周期表・化学学習アプリケーションです。IUPAC認定の全118元素について出典を確認した23言語対応の個別リファレンスページと、アカウント登録不要・オフライン対応の学習ラボ（簡略化したボーア電子殻・副殻軌道図、周期的傾向の比較、適応型クイズ、暗記カード、印刷用ワークシート、端末内JSONバックアップ）を備えています。",
     llmsCoreHeading: "主要セクションと学習ツール",
-    llmsSectionTableDesc: "全118元素を名前、記号、原子番号、分類でフィルタリングし詳細パネルで確認。",
-    llmsSectionElementsDesc: "分類別に整理した全118元素の完全ディレクトリ。",
-    llmsSectionCompareDesc: "電子配置、電気陰性度、共有結合半径、イオン化エネルギー、密度の並列比較。",
-    llmsSectionStudyDesc: "ボーア電子殻・副殻軌道の視覚化、周期的傾向クイズ、暗記カード、印刷用シート。",
-    llmsSectionQuizDesc: "登録不要で始められる周期的傾向の5問プラクティス。",
-    llmsSectionOxsDesc: "第16族の酸素（O, Z=8）と硫黄（S, Z=16）の比較解説。",
+    llmsSectionTableDesc: "全118元素を元素名、記号、原子番号、分類で絞り込み、周期的傾向の確認や詳細パネルの表示が可能。",
+    llmsSectionElementsDesc: "原子量、標準状態での相、分類をまとめた全118元素の分類別一覧。",
+    llmsSectionCompareDesc: "2つまたは3つの元素の原子量、分類、族、周期、標準状態の相、密度、電子配置、発見年を並べて比較。",
+    llmsSectionStudyDesc: "ボーア電子殻・副殻軌道の視覚化、周期的傾向クイズ、暗記カード、印刷用ワークシート。",
+    llmsSectionQuizDesc: "登録不要で始められる、原子半径・イオン化エネルギー・電気陰性度の周期的傾向に関する5問演習。",
+    llmsSectionOxsDesc: "第2周期の酸素（O, Z=8）と第3周期の硫黄（S, Z=16）を比較する学習ガイド。",
     llmsSectionAboutDesc: "データ出典と方法論（IUPAC CIAAW、NIST、PubChem、RSC）。",
-    llmsFaqHeading: "Elementaが解説する主な化学の疑問",
+    llmsFaqHeading: "ElementaLearn（Elementa）で解説している化学のよくある質問",
     llmsFaqQ1: "周期表の同じ周期・同じ族では性質がどう変化しますか？",
-    llmsFaqA1: "同一周期で左から右へ進むと有効核電荷が増し、原子半径は縮小して第一イオン化エネルギーと電気陰性度は一般に増大します。同族を下へ進むと電子殻が増えて原子半径が大きくなります。",
+    llmsFaqA1: "同一周期で左から右へ進むと、有効核電荷が増して価電子殻が内側へ引き寄せられるため、原子半径は小さくなり、第一イオン化エネルギーとポーリングの電気陰性度は一般に大きくなります。同じ族を下へ進むと、電子殻が増えて原子半径が大きくなり、価電子は内殻電子によって核電荷から遮蔽されます。",
     llmsFaqQ2: "クロム（Z=24）と銅（Z=29）が例外的な電子配置をとるのはなぜですか？",
-    llmsFaqA2: "クロム（`[Ar] 3d5 4s1`）と銅（`[Ar] 3d10 4s1`）は、半閉殻（`d5`）または閉殻（`d10`）の安定化を得るため4s電子1個が3d副殻へ移ります。",
+    llmsFaqA2: "クロム（`[Ar] 3d5 4s1`）と銅（`[Ar] 3d10 4s1`）は、半閉殻（`d5`）または閉殻（`d10`）による交換安定化を得るため、4s電子1個が3d副殻へ移ります。",
     llmsFaqQ3: "CIAAW標準原子量が定められていない元素はどれですか？",
-    llmsFaqA3: "テクネチウム（Z=43）、プロメチウム（Z=61）、およびトリウム（Z=90）・プロトアクチニウム（Z=91）・ウラン（Z=92）を除くポロニウム（Z=84）以降の元素は代表的な質量数で表記されます。",
+    llmsFaqA3: "テクネチウム（Z=43）、プロメチウム（Z=61）、およびトリウム（Z=90）・プロトアクチニウム（Z=91）・ウラン（Z=92）を除くポロニウム（Z=84）以降の元素には標準原子量が定められておらず、代表的な放射性同位体の質量数で表記されます。",
     llmsElementsHeading: "分類別の全118元素リファレンスページ",
   },
   factLabels: {
@@ -242,61 +260,62 @@ export const JA_PACK = defineLocalePack({
   metaEnPart: (v) => `電気陰性度 ${v}`,
   metaIePart: (v) => `第一イオン化エネルギー ${v}`,
   metaFull: ({ name, symbol, cfg, enPart, iePart }) =>
-    `${[`${name}（${symbol}）：基底状態電子配置 ${cfg}`, enPart, iePart].filter(Boolean).join("、")}。`,
+    `${[`${name}（${symbol}）：基底状態の電子配置 ${cfg}`, enPart, iePart].filter(Boolean).join("、")}。`,
   metaShort: (name, sym, cfg) => `${name}（${sym}）：電子配置 ${cfg}。`,
   summary: (name, hl) => `${name}は、${hl}です。`,
   placeBody: (p) => {
     const phaseSent = p.isPredictedPhase
-      ? `表中の相は${p.phaseLabel}と記載されていますが、原子番号104以上では一度に数原子しか合成されないため周期表上の位置からの理論予測値です。`
+      ? `表中の相は${p.phaseLabel}と記載されていますが、原子番号104以上の元素は一度に数原子しか合成できないため、この相は周期表上の位置に基づく理論上の予測です。`
       : `標準状態（STP）では${p.phaseLabel}です。`;
     const neigh =
       p.prev && p.next
         ? `原子番号順では${p.prev.name}（${p.prev.symbol}）の次、${p.next.name}（${p.next.symbol}）の前に位置します。`
         : p.next
-          ? `周期表の最初の元素であり、すぐ次に${p.next.name}（${p.next.symbol}）が続きます。`
+          ? `周期表の最初の元素で、次は${p.next.name}（${p.next.symbol}）です。`
           : p.prev
-            ? `${p.prev.name}（${p.prev.symbol}）に続き、現在知られている最も重い合成元素です。`
+            ? `${p.prev.name}（${p.prev.symbol}）に続き、これまでに合成された中で最も重い元素です。`
             : "";
     return p.group !== null
       ? `${p.name}は第${p.group}族・第${p.period}周期に属する${p.category}です。${phaseSent}${neigh}`
-      : `${p.name}は第${p.period}周期に属する${p.category}であり、18列周期表では族番号を持たないfブロックに分類されます。${phaseSent}${neigh}`;
+      : `${p.name}は第${p.period}周期に属する${p.category}であり、18族からなる長周期型周期表では族番号を持たないfブロックに分類されます。${phaseSent}${neigh}`;
   },
   structureBody: (p) => {
     const trends = [
-      p.electronegativity !== null ? `ポーリング電気陰性度 ${p.electronegativity}` : "ポーリング電気陰性度は未確定",
-      p.ionizationEnergy !== null ? `第一イオン化エネルギー ${p.ionizationEnergy}` : "第一イオン化エネルギー実測値なし",
+      p.electronegativity !== null ? `ポーリングの電気陰性度 ${p.electronegativity}` : "ポーリングの電気陰性度は未確定",
+      p.ionizationEnergy !== null ? `第一イオン化エネルギー ${p.ionizationEnergy}` : "第一イオン化エネルギーは未確定",
       p.covalentRadius !== null ? `共有結合半径 ${p.covalentRadius}` : "共有結合半径は未確定",
     ].join("、");
     return [
       `中性の${p.name}原子は陽子${p.number}個と電子${p.number}個を持ちます。基底状態の電子配置は ${p.electronConfig} で、最外殻には${p.outerElectrons}個の電子が入ります。`,
       p.aufbauNote,
-      `記録されている周期的性質：${trends}。`,
-    ].filter(Boolean).join(" ");
+      `主な周期的性質：${trends}。`,
+    ].filter(Boolean).join("");
   },
   discoveryBody: (p) => {
-    const disc = p.discoveredBy === "Ancient" || p.discoveredYear === null
+    const disc = !p.discoveredBy || p.discoveredBy === "Ancient" || p.discoveredYear === null
       ? `${p.name}は古代から知られていました。`
-      : `${p.name}は${p.discoveredYear}年に ${p.discoveredBy} によって発見されました。`;
+      : `${p.name}は${p.discoveredYear}年に${jaFormatDiscoverers(p.discoveredBy)}によって発見されました。`;
     let iso: string;
-    if (p.number === 83) iso = `安定同位体は存在しませんが、極めて半減期の長い原始同位体 209Bi が地殻に天然存在するため、IUPAC CIAAWは標準原子量 ${p.mass} を定めています。`;
-    else if (p.number === 90) iso = `安定同位体は持ちませんが、原始同位体 232Th が地殻に存在し、IUPAC CIAAW標準原子量は ${p.mass} です。`;
-    else if (p.number === 91) iso = `安定同位体は持ちませんが、235U壊変系列の天然 231Pa に基づきIUPAC CIAAW標準原子量 ${p.mass} が与えられています。`;
-    else if (p.number === 92) iso = `安定同位体は存在しませんが、天然の 238U・235U・234U によりIUPAC CIAAW標準原子量 ${p.mass} が定められています。`;
-    else if (p.synthetic && p.number >= 95) iso = `${p.name}は安定同位体を持たない人工元素であり、CIAAWの標準原子量はなく ${p.mass} は参照質量数です。`;
-    else if (p.synthetic) iso = `${p.name}の同位体はすべて放射性であり、CIAAWの標準原子量は定められておらず ${p.mass} は参照質量数です。`;
-    else if (p.mononuclidic) iso = `標準原子量 ${p.mass} は唯一の天然安定同位体 ${p.symbol}-${p.massNumber} に由来します。`;
+    if (p.number === 83) iso = `安定同位体は存在しませんが、極めて半減期の長い原始同位体 ²⁰⁹Bi が地殻に天然に存在するため、IUPAC CIAAWは標準原子量 ${p.mass} を定めています。`;
+    else if (p.number === 90) iso = `安定同位体は存在しませんが、原始同位体 ²³²Th が地殻に天然に存在するため、IUPAC CIAAWの標準原子量は ${p.mass} と定められています。`;
+    else if (p.number === 91) iso = `安定同位体は存在しませんが、²³⁵U の壊変系列で生じる天然の ²³¹Pa に基づき、IUPAC CIAAWの標準原子量は ${p.mass} と定められています。`;
+    else if (p.number === 92) iso = `安定同位体は存在しませんが、天然に存在する ²³⁸U・²³⁵U・²³⁴U の同位体組成に基づき、IUPAC CIAAWの標準原子量は ${p.mass} と定められています。`;
+    else if (p.synthetic && p.number >= 95) iso = `安定同位体を持たない人工元素であり、IUPAC CIAAWの標準原子量は定められていないため、${p.mass} は代表的な放射性同位体の質量数を示しています。`;
+    else if (p.synthetic) iso = `${p.name}の同位体はすべて放射性であり、CIAAWの標準原子量は定められていないため、${p.mass} は代表的な放射性同位体の質量数を示しています。`;
+    else if (p.mononuclidic) iso = `標準原子量 ${p.mass} は、天然に存在する唯一の安定同位体 ${p.symbol}-${p.massNumber} の質量に基づいています。`;
     else iso = `標準原子量 ${p.mass} は地球上の天然同位体存在比を反映しています。`;
     return `${disc}${iso}`;
   },
-  syntheticWeightNote: (mass) => `${mass}（参照質量数・CIAAW標準値なし）`,
-  predictedPhaseLabel: (label) => `${label}（予測値）`,
-  countElectrons: (n) => `電子${n}個`,
-  discoveredFactValue: (year, by) => `${year}年（${by}）`,
+  syntheticWeightNote: (mass) => `${mass}（代表的な放射性同位体の質量数・CIAAW標準値なし）`,
+  predictedPhaseLabel: (label) => `${label}（予測）`,
+  countElectrons: (n) => `${n}個`,
+  discoveredFactValue: (year, by) =>
+    by ? `${year}年（${jaFormatDiscoverers(by)}）` : `${year}年`,
   citationTitles: {
     pubchem: (name) => `${name}：原子特性および物理的性質`,
-    rsc: (name, sym) => `${name}（${sym}）Visual Elements リファレンス`,
+    rsc: (name, sym) => `${name}（${sym}）：Visual Elements リファレンス`,
     nist: "中性原子の基底準位およびイオン化エネルギー",
     ciaaw: "元素の標準原子量",
   },
-  sourceNote: "周期的性質の数値はポーリング電気陰性度、NIST第一イオン化エネルギー、Corderoらの共有結合半径、およびCRC/PubChemのSTP密度に基づきます。標準原子量はIUPAC CIAAWに準拠しています。",
+  sourceNote: "周期的性質の数値は、学習ツール向けに整理したポーリングの電気陰性度、NISTの第一イオン化エネルギー、Corderoらの共有結合半径です。密度にはCRCおよびPubChemの標準状態（STP）の値を使用しています。標準原子量はIUPAC CIAAWに準拠しています。データセットに値がない項目は「未確定」と表記しています。",
 });

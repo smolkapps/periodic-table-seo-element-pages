@@ -13,6 +13,20 @@ const pack = getLocalePack(locale);
 const ui = pack.ui;
 const isNonEn = locale !== DEFAULT_LOCALE;
 
+const isCjk = locale === "ja" || locale === "zh-Hans" || locale === "zh-Hant";
+const videoStop = isCjk
+  ? "。"
+  : locale === "hi"
+    ? "।"
+    : locale === "my"
+      ? "။"
+      : locale === "th"
+        ? ""
+        : ".";
+const creditGap = ui.videoCreditPrefix.endsWith("：") ? "" : " ";
+const sentenceGap = isCjk ? "" : " ";
+const fallbackGap = ui.videoFallbackPrefix.endsWith("。") ? "" : " ";
+
 const originalPost = "https://x.com/GoogleDeepMind/status/2112557925264752930";
 const videoSource = "https://video.twimg.com/amplify_video/2112556446218862593/vid/avc1/1280x720/Jg_oHGtDOkoBttrU.mp4";
 ---
@@ -31,9 +45,7 @@ const videoSource = "https://video.twimg.com/amplify_video/2112556446218862593/v
     <h2 id="argon-video-title">{ui.videoTitle}</h2>
     <p>{ui.videoLead}</p>
     <p class="video-credit">
-      {ui.videoCreditPrefix}{" "}
-      <a href={originalPost} target="_blank" rel="noopener noreferrer">{ui.videoCreditLink}</a>.{" "}
-      {ui.videoCreditMiddle ? `${ui.videoCreditMiddle} ` : ""}{ui.videoCreditSong}
+      {ui.videoCreditPrefix}{creditGap}<a href={originalPost} target="_blank" rel="noopener noreferrer">{ui.videoCreditLink}</a>{videoStop}{sentenceGap}{ui.videoCreditMiddle ? `${ui.videoCreditMiddle} ` : ""}{ui.videoCreditSong}
     </p>
   </div>
 
@@ -58,12 +70,12 @@ const videoSource = "https://video.twimg.com/amplify_video/2112556446218862593/v
         tabindex="0"
         hidden
       >
-        <p>{ui.videoFallbackPrefix} <a href={originalPost}>{ui.videoWatchOnX}</a>.</p>
+        <p>{ui.videoFallbackPrefix}{fallbackGap}<a href={originalPost}>{ui.videoWatchOnX}</a>{videoStop}</p>
       </video>
     </div>
     <figcaption>
       <span data-video-status role="status">{ui.videoStatusIdle}</span>
-      <a href={originalPost} target="_blank" rel="noopener noreferrer">{ui.videoWatchOnX} ↗</a>
+      <a href={originalPost} target="_blank" rel="noopener noreferrer">{ui.videoWatchOnX} <span class="ix" aria-hidden="true">↗</span></a>
     </figcaption>
   </figure>
 </section>

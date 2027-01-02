@@ -38,6 +38,7 @@ const catLabel = categoryLabelFor(element.category, pack);
 const article = buildArticle(element, pack);
 const canonical = localeAbsUrl(locale, `element/${element.slug}/`);
 const accent = CATEGORY_META[element.category].cssVar;
+const isCjk = locale === "ja" || locale === "zh-Hans" || locale === "zh-Hant";
 const { prev, next } = adjacentElements(element.number);
 const groupMates = sameGroupElements(element);
 
@@ -131,10 +132,10 @@ const ogAlt = formatTemplate(ui.elementOgImageAltTemplate, {
       >
         {ui.elementCompareNeighbours}
       </a>
-      <a class="icon-btn" href={`/study/#/element/${element.slug}`}>
+      <a class="icon-btn" href={`/study/#/element/${element.slug}`} hreflang={locale !== "en" ? "en" : undefined}>
         {ui.elementExploreShells}
       </a>
-      <a class="icon-btn" href={`/study/#/practice?element=${element.slug}`}>
+      <a class="icon-btn" href={`/study/#/practice?element=${element.slug}`} hreflang={locale !== "en" ? "en" : undefined}>
         {formatTemplate(ui.elementQuizOn, { name: displayName })}
       </a>
       <a class="icon-btn toolbar-end" href={localePath(locale, "")}>
@@ -160,7 +161,11 @@ const ogAlt = formatTemplate(ui.elementOgImageAltTemplate, {
           groupMates.map((mate) => (
             <li>
               <a href={localePath(locale, `element/${mate.slug}/`)}>
-                {elementNameFor(mate, pack)} (<bdi dir="ltr">{mate.symbol}</bdi>)
+                {isCjk ? (
+                  <>{elementNameFor(mate, pack)}（{mate.symbol}）</>
+                ) : (
+                  <>{elementNameFor(mate, pack)} (<bdi dir="ltr">{mate.symbol}</bdi>)</>
+                )}
               </a>
             </li>
           ))

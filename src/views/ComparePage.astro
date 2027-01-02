@@ -34,7 +34,16 @@ const pickers = Array.from({ length: MAX_COMPARE }, (_, i) => ({
   selected: defaults[i]?.slug ?? "",
 }));
 
-const defaultNames = defaults.map((e) => elementNameFor(e, pack)).join(", ");
+const listSep: Partial<Record<LocaleCode, string>> = {
+  ja: "・",
+  "zh-Hans": "、",
+  "zh-Hant": "、",
+  ar: "، ",
+  my: "၊ ",
+};
+const defaultNames = defaults
+  .map((e) => elementNameFor(e, pack))
+  .join(listSep[locale] ?? ", ");
 const clientDataJson = JSON.stringify(
   toClientCompareLocaleData(pack, localePath(locale, "element/")),
 );

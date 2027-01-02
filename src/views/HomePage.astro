@@ -49,13 +49,7 @@ const itemList = {
 };
 
 const shareTitleTpl = `${pack.article.pageTitle("{name}", "{symbol}")} | ${SITE.name}`;
-const shareTextTpl = ui.elementShareTextTemplate
-  .replace(", {category}", "")
-  .replace("، {category}", "")
-  .replace("、{category}", "")
-  .replace(", atomic mass {mass}", "")
-  .replace(/\{mass\}|\{category\}/g, "")
-  .trim();
+const shareTextTpl = ui.elementShareTextTemplate;
 ---
 
 <BaseLayout
@@ -73,23 +67,24 @@ const shareTextTpl = ui.elementShareTextTemplate
         <a
           class="icon-btn study-primary"
           href="/study/#/practice?focus=trends&count=5"
+          hreflang={locale !== "en" ? "en" : undefined}
           data-umami-event="practice-open"
         >{ui.homeCtaQuiz} <span class="ix" aria-hidden="true">→</span></a>
-        <a class="icon-btn" href="/study/#/?element=oxygen">{ui.homeCtaAtom}</a>
-        <a class="icon-btn" href="/study/#/compare?ids=iron,gold,oxygen">{ui.homeCtaCompare}</a>
+        <a class="icon-btn" href="/study/#/?element=oxygen" hreflang={locale !== "en" ? "en" : undefined}>{ui.homeCtaAtom}</a>
+        <a class="icon-btn" href="/study/#/compare?ids=iron,gold,oxygen" hreflang={locale !== "en" ? "en" : undefined}>{ui.homeCtaCompare}</a>
       </div>
     </div>
 
     <section class="study-features" aria-label={ui.homeFeaturesLabel}>
-      <a href="/study/#/?element=oxygen">
+      <a href="/study/#/?element=oxygen" hreflang={locale !== "en" ? "en" : undefined}>
         <strong>{ui.homeFeature1Title}</strong>
         <span>{ui.homeFeature1Desc}</span>
       </a>
-      <a href="/study/#/practice?worksheet=1">
+      <a href="/study/#/practice?worksheet=1" hreflang={locale !== "en" ? "en" : undefined}>
         <strong>{ui.homeFeature2Title}</strong>
         <span>{ui.homeFeature2Desc}</span>
       </a>
-      <a href="/study/#/saved">
+      <a href="/study/#/saved" hreflang={locale !== "en" ? "en" : undefined}>
         <strong>{ui.homeFeature3Title}</strong>
         <span>{ui.homeFeature3Desc}</span>
       </a>
@@ -139,7 +134,7 @@ const shareTextTpl = ui.elementShareTextTemplate
     data-msg-unavailable={ui.panelUnavailable}
     data-msg-load-error={ui.panelLoadError}
     data-share-title-tpl={shareTitleTpl}
-    data-share-text-tpl={locale === "en" ? "{name}: element {number} on the periodic table." : shareTextTpl}
+    data-share-text-tpl={shareTextTpl}
     inert
   >
     <div class="panel-head">

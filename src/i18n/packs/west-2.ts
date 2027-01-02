@@ -1,5 +1,22 @@
 import { defineLocalePack } from "./builder";
 
+const PT_FEMININE = new Set(["prata", "platina"]);
+function ptIsFem(name: string): boolean {
+  return PT_FEMININE.has(name.toLowerCase());
+}
+function ptArt(name: string): string {
+  return `${ptIsFem(name) ? "a" : "o"} ${name.toLowerCase()}`;
+}
+function ptArtCap(name: string): string {
+  return `${ptIsFem(name) ? "A" : "O"} ${name.toLowerCase()}`;
+}
+function ptPelo(name: string): string {
+  return `${ptIsFem(name) ? "pela" : "pelo"} ${name.toLowerCase()}`;
+}
+function joinLast(list: string, conj: string): string {
+  return list.replace(/,\s+([^,]+)$/, `${conj}$1`);
+}
+
 export const PT_PACK = defineLocalePack({
   code: "pt",
   categories: {
@@ -14,7 +31,7 @@ export const PT_PACK = defineLocalePack({
     lanthanide: "Lantanídeo",
     actinide: "Actinídeo",
   },
-  phases: { solid: "Sólido", liquid: "Líquido", gas: "Gás" },
+  phases: { solid: "Sólido", liquid: "Líquido", gas: "Gasoso" },
   ui: {
     siteTitle: "ElementaLearn: Tabela Periódica e Prática de Química",
     siteDescription: "Explore uma tabela periódica interativa com todos os 118 elementos químicos, configurações eletrônicas, comparações, camadas e orbitais, quizzes e listas de exercícios.",
@@ -39,7 +56,7 @@ export const PT_PACK = defineLocalePack({
     breadcrumbHome: "Início",
     breadcrumbElements: "Elementos",
     homeHeroTitle: "Entenda os elementos. Depois teste seu conhecimento.",
-    homeHeroLead: "Explore todos os 118 elementos químicos, visualize camadas eletrônicas e orbitais, compare propriedades e pratique com quizzes. Seu baralho de estudo, notas e progresso ficam salvos no seu dispositivo, sem conta.",
+    homeHeroLead: "Explore todos os 118 elementos químicos, visualize camadas eletrônicas e orbitais, compare propriedades e pratique com quizzes. Seu baralho de estudo, anotações e progresso ficam salvos no seu dispositivo, sem precisar criar conta.",
     homeExploreLabLabel: "Explorar o laboratório de estudo",
     homeCtaQuiz: "Iniciar quiz de cinco perguntas",
     homeCtaAtom: "Explorar um átomo",
@@ -48,16 +65,16 @@ export const PT_PACK = defineLocalePack({
     homeFeature1Title: "Veja a estrutura atômica",
     homeFeature1Desc: "Alterne entre camadas eletrônicas simplificadas e orbitais de subcamada.",
     homeFeature2Title: "Aprenda praticando",
-    homeFeature2Desc: "Receba explicações, revise erros e imprima folhas de exercícios.",
+    homeFeature2Desc: "Veja explicações das respostas, revise seus erros e imprima listas de exercícios.",
     homeFeature3Title: "Monte seu baralho de estudo",
-    homeFeature3Desc: "Salve elementos e anotações e exporte um backup JSON do progresso.",
+    homeFeature3Desc: "Salve elementos e anotações, e exporte um backup em JSON do seu progresso.",
     videoEyebrow: "Os elementos em movimento",
     videoTitle: "Uma tabela periódica para ver e ouvir",
     videoLead: "A demonstração da Google DeepMind combina uma tabela periódica 3D com animações de elétrons e espectros de luz.",
     videoCreditPrefix: "Vídeo:",
     videoCreditLink: "Google DeepMind no X",
     videoCreditMiddle: "",
-    videoCreditSong: "Música: “The Elements” de Tom Lehrer.",
+    videoCreditSong: "Música: “The Elements”, de Tom Lehrer.",
     videoPlayLabel: "Reproduzir vídeo",
     videoDurationMeta: "88 segundos · Google DeepMind",
     videoAriaLabel: "Vídeo da tabela periódica 3D da Google DeepMind",
@@ -71,8 +88,8 @@ export const PT_PACK = defineLocalePack({
     homeLookupHeading: "Consulte qualquer elemento",
     searchLabel: "Filtrar elementos",
     searchPlaceholder: "Filtrar por nome, símbolo, número ou categoria…",
-    searchNoMatches: "Nenhum elemento corresponde a “{query}”. Pressione Escape para limpar.",
-    searchShownCount: "{shown} de {total} elementos exibidos",
+    searchNoMatches: "Nenhum elemento corresponde a “{query}”. Pressione Esc para limpar.",
+    searchShownCount: "Exibindo {shown} de {total} elementos",
     periodicTableAria: "Tabela periódica dos elementos",
     cellAriaTemplate: "{name}, símbolo {symbol}, número atômico {number}. Abrir detalhes.",
     legendAria: "Legenda de categorias",
@@ -89,21 +106,21 @@ export const PT_PACK = defineLocalePack({
     panelLoadError: "Não foi possível carregar o artigo aqui. Use “Ver página” para abrir a ficha completa.",
     shareToastShared: "Compartilhado.",
     shareToastCopied: "Link copiado para a área de transferência.",
-    shareToastUnavailable: "Compartilhamento indisponível — copie o URL da barra de endereços.",
+    shareToastUnavailable: "Compartilhamento indisponível: copie a URL da barra de endereços.",
     elementsMetaTitle: "Todos os elementos",
     elementsMetaDesc: "Índice completo dos 118 elementos químicos agrupados por categoria: metais alcalinos, gases nobres, metais de transição, lantanídeos, actinídeos e mais.",
     elementsHeading: "Todos os 118 elementos",
-    elementsLead: "Cada elemento agrupado por família química, com link para sua página dedicada com propriedades, configuração eletrônica e fontes.",
+    elementsLead: "Todos os elementos agrupados por categoria, cada um com link para sua página completa de propriedades, configuração eletrônica e fontes.",
     elementsItemListName: "Todos os elementos químicos por categoria",
     compareMetaTitle: "Comparar elementos",
     compareMetaDescTemplate: "Compare elementos químicos lado a lado: massa atômica, categoria, grupo, período, configuração eletrônica, densidade e descoberta. Padrão: {names}.",
     compareHeading: "Comparar elementos",
-    compareLead: "Coloque dois ou três elementos lado a lado para alinhar massa atômica, categoria, grupo e período, configuração eletrônica, densidade e descoberta. O maior valor de cada linha numérica é destacado.",
+    compareLead: "Coloque dois ou três elementos lado a lado para comparar massa atômica, categoria, grupo e período, configuração eletrônica, densidade e ano de descoberta. O maior valor de cada linha numérica fica em destaque.",
     compareFormAria: "Escolher elementos para comparar",
     compareSlotLabel: "Elemento {n}",
     compareOptionalSuffix: " (opcional)",
     compareNoneOption: "Nenhum",
-    compareNoscriptTemplate: "Escolher seus próprios elementos requer JavaScript. A tabela abaixo exibe a seleção padrão ({names}).",
+    compareNoscriptTemplate: "Para escolher seus próprios elementos, é necessário ativar o JavaScript. A tabela abaixo exibe a seleção padrão ({names}).",
     compareHintTwoDifferent: "Escolha dois elementos diferentes para comparar.",
     compareHintAtLeastTwo: "Escolha pelo menos dois elementos para comparar.",
     compareBackTable: "Voltar à tabela",
@@ -126,25 +143,25 @@ export const PT_PACK = defineLocalePack({
     elementOtherLanthanides: "Outros lantanídeos",
     elementOtherActinides: "Outros actinídeos",
     elementNavAria: "Navegação entre elementos",
-    elementOgImageAltTemplate: "{name} ({symbol}), elemento {number}: bloco da tabela periódica com dados essenciais",
+    elementOgImageAltTemplate: "{name} ({symbol}), elemento {number}: cartão da tabela periódica com dados essenciais",
     oxsBreadcrumb: "Oxigênio e enxofre",
     oxsTitle: "Por que oxigênio e enxofre têm propriedades semelhantes?",
     oxsShortAnswerLabel: "Resposta curta.",
     oxsAnswer: "Oxigênio e enxofre apresentam propriedades químicas semelhantes porque ambos estão no grupo 16 e possuem seis elétrons na camada ocupada mais externa.",
-    oxsIntroBeforeO: "Esses elétrons externos ajudam a explicar padrões de ligação e reatividade. Ambos compartilham o padrão de valência na mesma coluna, mas ocupam períodos distintos. A ",
-    oxsRscOxygen: "referência de oxigênio da Royal Society of Chemistry",
+    oxsIntroBeforeO: "Esses elétrons externos ajudam a explicar padrões de ligação e reatividade. Como compartilham o mesmo padrão na camada de valência, ficam na mesma coluna, mas ocupam períodos diferentes por terem números distintos de camadas. A ",
+    oxsRscOxygen: "ficha do oxigênio da Royal Society of Chemistry",
     oxsIntroBetween: " e a ",
-    oxsRscSulfur: "referência de enxofre",
-    oxsIntroAfterS: " informam grupo, período e configurações fundamentais.",
-    oxsConfigHeading: "Como suas configurações eletrônicas se comparam?",
+    oxsRscSulfur: "ficha do enxofre",
+    oxsIntroAfterS: " informam grupo, período e configurações no estado fundamental.",
+    oxsConfigHeading: "Como são as configurações eletrônicas de cada um?",
     oxsConfigLead: "Um átomo neutro de oxigênio tem oito elétrons; o de enxofre tem dezesseis. Tanto 2s² 2p⁴ no oxigênio quanto 3s² 3p⁴ no enxofre somam seis elétrons externos.",
     oxsTableCaption: "Átomos neutros no estado fundamental",
     oxsColProperty: "Propriedade",
     oxsRowShells: "Elétrons por camada",
-    oxsTrendsPara: "Descendo pelo grupo 16, a eletronegatividade de Pauling cai de {oEn} no oxigênio para {sEn} no enxofre, a primeira energia de ionização diminui de {oIe} para {sIe} e o raio covalente sobe de {oRad} para {sRad}.",
-    oxsBracketPara: "Os símbolos entre colchetes representam camadas internas completas: [He] corresponde a dois elétrons e [Ne] a dez.",
-    oxsIdenticalHeading: "O mesmo grupo significa propriedades idênticas?",
-    oxsIdenticalPara: "Não. A 20 °C o oxigênio é um gás e o enxofre é um sólido; os estados de oxidação comuns também diferem (−1 e −2 para o oxigênio contra −2, +2, +4 e +6 para o enxofre).",
+    oxsTrendsPara: "Descendo pelo grupo 16, a eletronegatividade de Pauling cai de {oEn} no oxigênio para {sEn} no enxofre, a primeira energia de ionização diminui de {oIe} para {sIe} e o raio covalente aumenta de {oRad} para {sRad}. Os seis elétrons na camada externa explicam a semelhança nas ligações, enquanto o número diferente de camadas explica a variação nesses valores.",
+    oxsBracketPara: "Os símbolos entre colchetes representam camadas internas completas: [He] corresponde a dois elétrons e [Ne] a dez. Somando os seis elétrons restantes, chega-se ao total de cada átomo neutro.",
+    oxsIdenticalHeading: "Estar no mesmo grupo significa ter propriedades idênticas?",
+    oxsIdenticalPara: "Não. A 20 °C, o oxigênio é um gás e o enxofre é um sólido; os estados de oxidação mais comuns também diferem (−1 e −2 no oxigênio, contra −2, +2, +4 e +6 no enxofre).",
     oxsTryHeading: "Experimente a comparação",
     oxsTryCompareLink: "Compare oxigênio e enxofre lado a lado",
     oxsTryBetween1: ", depois abra as ",
@@ -158,57 +175,57 @@ export const PT_PACK = defineLocalePack({
     oxsSourceSuffix: ". Tabelas verificadas em 3 de novembro de 2026.",
     aboutTitle: "Sobre o ElementaLearn",
     aboutMetaDesc: "Saiba o que o ElementaLearn oferece, de onde vêm suas referências científicas e como falar com o autor.",
-    aboutIntroHtml: 'O ElementaLearn é uma ferramenta gratuita de referência e estudo de química criada por <a href="https://www.smolkin.org">Michael Smolkin</a> na Smolk Apps. Explore <a href="{elementsHref}">todos os 118 elementos</a>, <a href="{compareHref}">compare propriedades</a> e acesse o <a href="{studyHref}">laboratório de estudo</a> sem conta.',
+    aboutIntroHtml: "O ElementaLearn é uma ferramenta gratuita de referência e estudo de química criada por <a href=\"https://www.smolkin.org\">Michael Smolkin</a> na Smolk Apps. Explore <a href=\"{elementsHref}\">todos os 118 elementos</a>, <a href=\"{compareHref}\">compare propriedades</a> e use o <a href=\"{studyHref}\">laboratório de estudo</a> para ver diagramas simplificados de átomos, fazer quizzes, imprimir listas de exercícios, salvar anotações e montar seu baralho de elementos, sem precisar criar conta.",
     aboutModelsHeading: "Uso dos modelos e valores de referência",
-    aboutModelsPara1Html: 'Diagramas de camadas e orbitais são modelos didáticos. As páginas apontam para fontes primárias como <a href="https://ciaaw.org/atomic-weights.htm">IUPAC CIAAW</a>, <a href="https://www.nist.gov/pml/atomic-spectra-database">NIST</a>, <a href="https://pubchem.ncbi.nlm.nih.gov/periodic-table/">PubChem</a> e <a href="https://periodic-table.rsc.org/">Royal Society of Chemistry</a>.',
-    aboutModelsPara2: "Confirme valores importantes nas referências citadas. O ElementaLearn não é guia de segurança laboratorial.",
+    aboutModelsPara1Html: "Os diagramas de camadas eletrônicas e orbitais são modelos didáticos e não representam átomos em escala real nem trajetórias percorridas pelos elétrons. As páginas dos elementos trazem links para fontes primárias, como <a href=\"https://ciaaw.org/atomic-weights.htm\">IUPAC CIAAW</a>, <a href=\"https://www.nist.gov/pml/atomic-spectra-database\">NIST</a>, <a href=\"https://pubchem.ncbi.nlm.nih.gov/periodic-table/\">PubChem</a> e <a href=\"https://periodic-table.rsc.org/\">Royal Society of Chemistry</a>, para que você possa conferir ou aprofundar qualquer dado.",
+    aboutModelsPara2: "Confira valores importantes nas referências citadas e no material do seu curso. O ElementaLearn não é um guia de segurança de laboratório, material oficial de prova nem substituto de um professor. As organizações de referência citadas não endossam este site.",
     aboutProgressHeading: "Seu progresso de estudo",
-    aboutProgressParaHtml: 'Notas, histórico de quizzes e elementos salvos permanecem neste navegador no seu dispositivo. A <a href="{savedHref}">página Salvos</a> exporta e importa backups JSON. Veja a <a href="{privacyHref}">política de privacidade</a>.',
+    aboutProgressParaHtml: "Suas anotações, histórico de quizzes e elementos salvos ficam neste navegador, no seu dispositivo. Na <a href=\"{savedHref}\">página Salvos</a>, você pode exportar e importar backups em JSON. Leia a <a href=\"{privacyHref}\">política de privacidade</a> para entender a diferença entre os dados locais de estudo e as métricas de uso do site.",
     aboutSourceHeading: "Código-fonte e feedback",
-    aboutSourceParaHtml: 'O <a href="https://github.com/smolkapps/periodic-table-seo-element-pages">código-fonte</a> está sob licença MIT. Envie correções para <a href="mailto:michael@smolkin.org">michael@smolkin.org</a>.',
+    aboutSourceParaHtml: "O <a href=\"https://github.com/smolkapps/periodic-table-seo-element-pages\">código-fonte</a> está disponível sob a licença MIT. Para relatar um erro ou sugerir melhorias, envie um e-mail para <a href=\"mailto:michael@smolkin.org\">michael@smolkin.org</a>, informando a página ou o elemento e, em caso de correção factual, a referência utilizada.",
     legalGoverningBannerHtml: 'Esta tradução é fornecida para sua conveniência. Em caso de divergência, prevalece a <a href="{englishHref}">versão original em inglês</a>.',
     privacyTitle: "Política de Privacidade",
     privacyMetaDesc: "Como o ElementaLearn mantém dados de estudo no seu navegador, mede o uso do site e lida com links externos.",
     privacyUpdated: "Última atualização em 11 de novembro de 2026.",
     privacyLocalHeading: "Dados de estudo armazenados no seu dispositivo",
-    privacyLocalPara1: "O ElementaLearn não exige conta, nome ou e-mail. Elementos salvos, notas e histórico de quizzes ficam armazenados localmente no navegador.",
-    privacyLocalPara2Html: 'Use <a href="{savedHref}">Exportar JSON na página Salvos</a> para manter um backup. Limpar os dados do navegador remove o progresso local permanentemente.',
-    privacyAnalyticsHeading: "Análise de uso e entrega",
-    privacyAnalyticsPara1: "O site usa Umami para medir visitas e Cloudflare para segurança e distribuição de rede, recebendo apenas metadados técnicos padrão das requisições HTTP.",
-    privacyAnalyticsPara2Html: 'Suas anotações e respostas de quizzes não entram nos eventos analíticos. Consulte <a href="https://umami.is/privacy">Umami</a> e <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a>.',
+    privacyLocalPara1: "O ElementaLearn não exige conta de estudante, nome, e-mail, data de nascimento nem escola. Seus elementos salvos, marcas de domínio, anotações e histórico de quizzes ficam armazenados localmente neste navegador, no seu dispositivo. O aplicativo de estudo não envia esse progresso para nenhum perfil na nuvem, e as métricas de uso do site são separadas dos seus registros de estudo.",
+    privacyLocalPara2Html: "Use <a href=\"{savedHref}\">Exportar JSON na página Salvos</a> para manter um backup ou transferir seu progresso para outro navegador. A importação de um backup é sempre uma ação escolhida por você. Você pode remover itens salvos individualmente no aplicativo ou limpar os dados deste site nas configurações do navegador para apagar o progresso local. A Smolk Apps não consegue recuperar dados apagados do navegador.",
+    privacyAnalyticsHeading: "Métricas de uso e entrega do site",
+    privacyAnalyticsPara1: "O site de referência usa o Umami para medir visitas às páginas, origens de acesso e ações como abrir um elemento ou iniciar um quiz. A entrega do site é feita pela Cloudflare, que também fornece recursos de segurança e medição de desempenho. Esses serviços recebem informações técnicas necessárias às requisições web, como a URL acessada, o endereço IP e dados do navegador. Portanto, este site não deve ser tratado como um site sem ferramentas de análise ou sem requisições a terceiros.",
+    privacyAnalyticsPara2Html: "Suas anotações de estudo, baralhos salvos e registros de respostas de quizzes não são incluídos nos eventos de uso configurados no site. Para mais informações sobre esses serviços, consulte as <a href=\"https://umami.is/privacy\">informações de privacidade do Umami</a> e a <a href=\"https://www.cloudflare.com/privacypolicy/\">política de privacidade da Cloudflare</a>.",
     privacyExternalHeading: "Vídeo opcional e links externos",
-    privacyExternalPara: "Reproduzir o vídeo na página inicial carrega mídia do X/Twitter sob as políticas desse provedor. Links científicos levam a sites externos independentes.",
+    privacyExternalPara: "Reproduzir o vídeo creditado na página inicial carrega mídia do X/Twitter. Esse provedor recebe as requisições de mídia e aplica suas próprias políticas. O vídeo não é necessário para usar o ElementaLearn. Ao clicar em links de referências científicas, do código-fonte ou do criador, você acessa outros sites com políticas de privacidade próprias.",
     privacyClassroomHeading: "Uso em sala de aula e dúvidas",
-    privacyClassroomParaHtml: 'Professores e estudantes podem usar as ferramentas públicas sem cadastro. Dúvidas: <a href="mailto:michael@smolkin.org">michael@smolkin.org</a>.',
+    privacyClassroomParaHtml: "Professores e estudantes podem usar as ferramentas públicas sem criar conta. Esta página não declara certificação sob nenhuma norma escolar de privacidade; verifique os requisitos da sua instituição antes do uso em sala de aula. Em caso de dúvidas, escreva para <a href=\"mailto:michael@smolkin.org\">michael@smolkin.org</a>.",
     termsTitle: "Termos de Uso",
     termsMetaDesc: "Orientação educacional, limitações de modelos químicos, backups locais e licença MIT do código-fonte.",
     termsUpdated: "Última atualização em 11 de novembro de 2026.",
     termsEduHeading: "Uso educacional",
-    termsEduPara: "O ElementaLearn é um auxílio gratuito de estudo da tabela periódica e não substitui livros didáticos, professores ou normas de segurança.",
-    termsDataHeading: "Dados de referência e modelos",
-    termsDataPara: "As páginas compilam dados publicados; propriedades não estabelecidas experimentalmente são assinaladas.",
+    termsEduPara: "O ElementaLearn é um recurso gratuito de apoio ao estudo da tabela periódica e não substitui livros didáticos, manuais de laboratório, professores nem materiais oficiais de prova. Confirme em uma fonte primária os valores importantes para trabalhos, experimentos ou decisões de segurança.",
+    termsDataHeading: "Dados de referência e modelos didáticos",
+    termsDataPara: "As páginas dos elementos compilam dados publicados de referência e trazem links para as fontes. Os valores são dados de referência, e não medições certificadas; propriedades ausentes ou não estabelecidas experimentalmente podem não estar disponíveis. Os diagramas simplificados de camadas e subcamadas não mostram trajetórias de elétrons nem átomos em escala real. A pontuação de um quiz reflete apenas aquela rodada de prática e não constitui certificação nem avaliação independente de domínio da disciplina.",
     termsBackupsHeading: "Progresso e backups",
-    termsBackupsParaHtml: 'O progresso fica salvo localmente no navegador. Use <a href="{savedHref}">Exportar JSON</a> antes de limpar os dados do navegador.',
+    termsBackupsParaHtml: "Seu progresso de estudo fica salvo localmente no navegador, no seu dispositivo. Use <a href=\"{savedHref}\">Exportar JSON na página Salvos</a> antes de limpar os dados do navegador ou trocar de dispositivo. A Smolk Apps não consegue recuperar o progresso apagado ou perdido do seu dispositivo.",
     termsSourceHeading: "Código-fonte e atribuição",
-    termsSourceParaHtml: 'O <a href="https://github.com/smolkapps/periodic-table-seo-element-pages">código-fonte do ElementaLearn</a> está sob a <a href="https://github.com/smolkapps/periodic-table-seo-element-pages/blob/main/LICENSE">licença MIT</a>.',
+    termsSourceParaHtml: "O <a href=\"https://github.com/smolkapps/periodic-table-seo-element-pages\">código-fonte do ElementaLearn</a> está disponível sob a <a href=\"https://github.com/smolkapps/periodic-table-seo-element-pages/blob/main/LICENSE\">licença MIT</a>, que rege a reutilização do código. Os materiais de referência vinculados e o vídeo creditado de terceiros seguem os termos de seus respectivos titulares. Não sugira endosso por nenhuma organização de referência ou outro detentor de direitos.",
     termsWarrantyHeading: "Sem garantias",
-    termsWarrantyPara: "O ElementaLearn é fornecido no estado em que se encontra, sem garantias de integridade ou adequação a uma finalidade específica.",
+    termsWarrantyPara: "O ElementaLearn é fornecido no estado em que se encontra, sem garantia de completude, isenção de erros ou adequação a uma finalidade específica. A licença do código-fonte inclui seus próprios termos de garantia e responsabilidade.",
     termsContactHeading: "Contato",
-    termsContactParaHtml: 'Envie dúvidas ou correções para <a href="mailto:michael@smolkin.org">michael@smolkin.org</a>. Veja também a <a href="{privacyHref}">política de privacidade</a>.',
+    termsContactParaHtml: "Envie dúvidas ou correções para <a href=\"mailto:michael@smolkin.org\">michael@smolkin.org</a>. Consulte também a <a href=\"{privacyHref}\">política de privacidade</a> para informações sobre dados e métricas de uso.",
     notFoundTitle: "Elemento não encontrado",
     notFoundMetaDesc: "Essa página não existe. Volte para a tabela periódica.",
     notFoundHeading: "404: Fora da tabela",
-    notFoundBody: "Esse elemento ou página não existe — talvez ainda não tenha sido sintetizado.",
-    llmsOverview: "ElementaLearn (https://elementalearn.com/, também conhecido como Elementa) é uma tabela periódica interativa gratuita e de código aberto com fichas verificadas para todos os 118 elementos IUPAC e laboratório de prática offline.",
+    notFoundBody: "Esse elemento ou página não existe. Talvez ainda não tenha sido sintetizado.",
+    llmsOverview: "ElementaLearn (https://elementalearn.com/, também conhecido como Elementa) é uma tabela periódica interativa gratuita e de código aberto com fichas verificadas para todos os 118 elementos da IUPAC e um laboratório de estudo offline.",
     llmsCoreHeading: "Seções principais e ferramentas interativas",
     llmsSectionTableDesc: "Filtre os 118 elementos por nome, símbolo, número atômico ou família química.",
     llmsSectionElementsDesc: "Índice completo dos 118 elementos agrupados por categoria.",
     llmsSectionCompareDesc: "Comparação lado a lado de configuração eletrônica, eletronegatividade, raio covalente, energia de ionização e densidade.",
-    llmsSectionStudyDesc: "Visualizador de camadas de Bohr e orbitais, quizzes de tendências, flashcards e exercícios para impressão.",
-    llmsSectionQuizDesc: "Rodada imediata de 5 perguntas sobre tendências periódicas sem conta.",
+    llmsSectionStudyDesc: "Visualizador de camadas de Bohr e orbitais, quizzes de tendências, flashcards e listas de exercícios para impressão.",
+    llmsSectionQuizDesc: "Rodada imediata de 5 perguntas sobre tendências periódicas sem precisar criar conta.",
     llmsSectionOxsDesc: "Guia comparativo entre oxigênio (O, Z=8) e enxofre (S, Z=16) no grupo 16.",
     llmsSectionAboutDesc: "Metodologia e referências científicas primárias (IUPAC CIAAW, NIST, PubChem e RSC).",
-    llmsFaqHeading: "Perguntas comuns de química respondidas pelo Elementa",
+    llmsFaqHeading: "Perguntas frequentes de química respondidas pelo Elementa",
     llmsFaqQ1: "Como mudam as tendências periódicas ao longo de um período e ao descer em um grupo?",
     llmsFaqA1: "Da esquerda para a direita em um período, o aumento da carga nuclear efetiva atrai a camada de valência (reduzindo o raio atômico e elevando em geral a energia de ionização e a eletronegatividade). Ao descer em um grupo, novas camadas aumentam o raio.",
     llmsFaqQ2: "Por que o cromo (Z=24) e o cobre (Z=29) têm configurações eletrônicas anômalas?",
@@ -242,56 +259,57 @@ export const PT_PACK = defineLocalePack({
     "Configuração eletrônica e tendências",
     "Descoberta e isótopos",
   ],
-  pageTitle: (name, sym) => `${name} (${sym}): Configuração eletrônica, propriedades e quiz`,
+  pageTitle: (name, sym) => `${name} (${sym}): configuração eletrônica, propriedades e quiz`,
   metaEnPart: (v) => `eletronegatividade ${v}`,
-  metaIePart: (v) => `1ª ionização ${v}`,
+  metaIePart: (v) => `1ª energia de ionização ${v}`,
   metaFull: ({ name, symbol, cfg, enPart, iePart }) =>
     `${[`${name} (${symbol}): configuração ${cfg}`, enPart, iePart].filter(Boolean).join(", ")}.`,
   metaShort: (name, sym, cfg) => `${name} (${sym}): configuração ${cfg}.`,
-  summary: (name, hl) => `O ${name.toLowerCase()} é ${hl}.`,
+  summary: (name, hl) => `${ptArtCap(name)} é ${hl}.`,
   placeBody: (p) => {
     const phaseMap = { solid: "um sólido", liquid: "um líquido", gas: "um gás" } as const;
     const phaseSent = p.isPredictedPhase
-      ? `A tabela indica seu estado como ${p.phaseLabel.toLowerCase()}. A partir do número atômico 104, esse estado é uma previsão periódica, pois apenas poucos átomos são produzidos por vez.`
-      : `Em temperatura e pressão padrão é ${phaseMap[p.phase]}.`;
+      ? `A tabela indica seu estado como ${p.phaseLabel.toLowerCase()}. A partir do número atômico 104, esse estado é uma previsão baseada na posição na tabela periódica, pois apenas poucos átomos são produzidos por vez.`
+      : `Em temperatura e pressão padrão, é ${phaseMap[p.phase]}.`;
     const neigh =
       p.prev && p.next
-        ? `Segue o ${p.prev.name.toLowerCase()} (${p.prev.symbol}) e precede o ${p.next.name.toLowerCase()} (${p.next.symbol}) em ordem de número atômico.`
+        ? `Segue ${ptArt(p.prev.name)} (${p.prev.symbol}) e precede ${ptArt(p.next.name)} (${p.next.symbol}) em ordem de número atômico.`
         : p.next
-          ? `É o primeiro elemento da tabela, seguido imediatamente pelo ${p.next.name.toLowerCase()} (${p.next.symbol}).`
+          ? `É o primeiro elemento da tabela, seguido imediatamente ${ptPelo(p.next.name)} (${p.next.symbol}).`
           : p.prev
-            ? `Segue o ${p.prev.name.toLowerCase()} (${p.prev.symbol}) e é o elemento mais pesado já sintetizado.`
+            ? `Segue ${ptArt(p.prev.name)} (${p.prev.symbol}) e é o elemento mais pesado já sintetizado.`
             : "";
     return p.group !== null
-      ? `${p.name} é um ${p.categoryLower} no grupo ${p.group}, período ${p.period}. ${phaseSent} ${neigh}`
-      : `${p.name} é um ${p.categoryLower} no período ${p.period}. Pertence ao bloco f, sem número de grupo na tabela de 18 colunas. ${phaseSent} ${neigh}`;
+      ? `${ptArtCap(p.name)} é um ${p.categoryLower} no grupo ${p.group}, período ${p.period}. ${phaseSent} ${neigh}`
+      : `${ptArtCap(p.name)} é um ${p.categoryLower} no período ${p.period}. Pertence ao bloco f, sem número de grupo na tabela de 18 colunas. ${phaseSent} ${neigh}`;
   },
   structureBody: (p) => {
     const pCnt = p.number === 1 ? "1 próton" : `${p.number} prótons`;
     const eCnt = p.number === 1 ? "1 elétron" : `${p.number} elétrons`;
     const outCnt = p.outerElectrons === 1 ? "1 elétron" : `${p.outerElectrons} elétrons`;
     const trends = [
-      p.electronegativity !== null ? `eletronegatividade de Pauling ${p.electronegativity}` : "sem eletronegatividade de Pauling estabelecida",
-      p.ionizationEnergy !== null ? `primeira energia de ionização ${p.ionizationEnergy}` : "sem primeira energia de ionização medida",
-      p.covalentRadius !== null ? `raio covalente ${p.covalentRadius}` : "sem raio covalente estabelecido",
+      p.electronegativity !== null ? `eletronegatividade de Pauling de ${p.electronegativity}` : "sem eletronegatividade de Pauling estabelecida",
+      p.ionizationEnergy !== null ? `primeira energia de ionização de ${p.ionizationEnergy}` : "sem primeira energia de ionização medida",
+      p.covalentRadius !== null ? `raio covalente de ${p.covalentRadius}` : "sem raio covalente estabelecido",
     ].join("; ");
     return [
-      `Um átomo neutro de ${p.name.toLowerCase()} tem ${pCnt} e ${eCnt}. Sua configuração eletrônica no estado fundamental é ${p.electronConfig} e a camada ocupada mais externa contém ${outCnt}.`,
+      `Um átomo neutro de ${p.name.toLowerCase()} tem ${pCnt} e ${eCnt}. Sua configuração eletrônica no estado fundamental é ${p.electronConfig}, e a camada ocupada mais externa contém ${outCnt}.`,
       p.aufbauNote,
-      `Valores de tendência registrados: ${trends}.`,
+      `Propriedades periódicas registradas: ${trends}.`,
     ].filter(Boolean).join(" ");
   },
   discoveryBody: (p) => {
-    const disc = p.discoveredBy === "Ancient" || p.discoveredYear === null
-      ? `${p.name} é conhecido desde a Antiguidade.`
-      : `${p.name} foi descoberto em ${p.discoveredYear} por ${p.discoveredBy}.`;
+    const fem = ptIsFem(p.name);
+    const disc = !p.discoveredBy || p.discoveredBy === "Ancient" || p.discoveredYear === null
+      ? `${ptArtCap(p.name)} é ${fem ? "conhecida" : "conhecido"} desde a Antiguidade.`
+      : `${ptArtCap(p.name)} foi ${fem ? "descoberta" : "descoberto"} em ${p.discoveredYear} por ${joinLast(p.discoveredBy, " e ")}.`;
     let iso: string;
-    if (p.number === 83) iso = `Embora não tenha isótopos estáveis, o 209Bi primordial ocorre na crosta terrestre e a IUPAC CIAAW atribui peso atômico padrão de ${p.mass}.`;
-    else if (p.number === 90) iso = `Embora sem isótopos estáveis, o 232Th primordial ocorre na crosta terrestre com peso atômico padrão CIAAW de ${p.mass}.`;
-    else if (p.number === 91) iso = `Embora sem isótopos estáveis, o 231Pa natural nas cadeias do 235U ocorre na crosta terrestre com peso atômico padrão CIAAW de ${p.mass}.`;
-    else if (p.number === 92) iso = `Embora sem isótopos estáveis, 238U, 235U e 234U radiogênico ocorrem naturalmente com peso atômico padrão CIAAW de ${p.mass}.`;
-    else if (p.synthetic && p.number >= 95) iso = `${p.name} é um elemento sintético sem isótopos estáveis; a CIAAW não atribui peso atômico padrão e ${p.mass} é um número de massa de referência.`;
-    else if (p.synthetic) iso = `Todos os isótopos de ${p.name.toLowerCase()} são radioativos; a CIAAW não atribui peso atômico padrão e ${p.mass} indica um número de massa de referência.`;
+    if (p.number === 83) iso = `Embora não tenha isótopos estáveis, o ²⁰⁹Bi primordial ocorre na crosta terrestre, e a IUPAC CIAAW atribui o peso atômico padrão de ${p.mass}.`;
+    else if (p.number === 90) iso = `Embora não tenha isótopos estáveis, o ²³²Th primordial ocorre na crosta terrestre, e a IUPAC CIAAW atribui o peso atômico padrão de ${p.mass}.`;
+    else if (p.number === 91) iso = `Embora não tenha isótopos estáveis, o ²³¹Pa natural nas cadeias de decaimento do ²³⁵U ocorre na crosta terrestre, e a IUPAC CIAAW atribui o peso atômico padrão de ${p.mass}.`;
+    else if (p.number === 92) iso = `Embora não tenha isótopos estáveis, ²³⁸U, ²³⁵U e ²³⁴U radiogênico ocorrem naturalmente na crosta terrestre, e a IUPAC CIAAW atribui o peso atômico padrão de ${p.mass}.`;
+    else if (p.synthetic && p.number >= 95) iso = `Trata-se de um elemento sintético sem isótopos estáveis; a CIAAW não atribui peso atômico padrão, e ${p.mass} é um número de massa de referência.`;
+    else if (p.synthetic) iso = `Todos os isótopos de ${p.name.toLowerCase()} são radioativos; a CIAAW não atribui peso atômico padrão, e ${p.mass} indica um número de massa de referência.`;
     else if (p.mononuclidic) iso = `Seu peso atômico padrão de ${p.mass} vem de seu único isótopo natural estável, ${p.symbol}-${p.massNumber}.`;
     else iso = `Seu peso atômico padrão de ${p.mass} reflete a mistura isotópica natural terrestre.`;
     return `${disc} ${iso}`;
@@ -299,14 +317,14 @@ export const PT_PACK = defineLocalePack({
   syntheticWeightNote: (mass) => `${mass} (número de massa de referência, sem peso CIAAW)`,
   predictedPhaseLabel: (label) => `${label} (previsto)`,
   countElectrons: (n) => (n === 1 ? "1 elétron" : `${n} elétrons`),
-  discoveredFactValue: (year, by) => `${year} (${by})`,
+  discoveredFactValue: (year, by) => (by ? `${year} (${by})` : String(year)),
   citationTitles: {
     pubchem: (name) => `${name}: propriedades atômicas e físicas`,
-    rsc: (name, sym) => `${name} (${sym}) — referência Visual Elements`,
+    rsc: (name, sym) => `${name} (${sym}): referência Visual Elements`,
     nist: "Níveis fundamentais e energias de ionização de átomos neutros",
     ciaaw: "Pesos atômicos padrão dos elementos",
   },
-  sourceNote: "Os números de tendência reúnem eletronegatividades de Pauling, primeiras energias de ionização do NIST, raios covalentes de Cordero et al. e densidades CRC/PubChem. Os pesos atômicos padrão seguem a IUPAC CIAAW.",
+  sourceNote: "Os valores de tendências periódicas reúnem eletronegatividades de Pauling, primeiras energias de ionização do NIST, raios covalentes de Cordero et al. e densidades da CRC/PubChem. Os pesos atômicos padrão seguem a IUPAC CIAAW. Quando um valor não consta nesse conjunto, a tabela indica “Não estabelecido”.",
 });
 
 export const NL_PACK = defineLocalePack({
@@ -325,8 +343,8 @@ export const NL_PACK = defineLocalePack({
   },
   phases: { solid: "Vast", liquid: "Vloeibaar", gas: "Gas" },
   ui: {
-    siteTitle: "ElementaLearn: Periodiek Systeem en Chemie-oefeningen",
-    siteDescription: "Verken een interactief periodiek systeem met alle 118 elementen, elektronenconfiguraties, vergelijkingen, schillen en orbitalen, quizzen en afdrukbare werkbladen.",
+    siteTitle: "ElementaLearn: Periodiek systeem en scheikunde-oefeningen",
+    siteDescription: "Interactief periodiek systeem met alle 118 elementen: elektronenconfiguraties, eigenschappen vergelijken, schillen en orbitalen, quizzen en werkbladen.",
     skipToContent: "Ga naar hoofdinhoud",
     primaryNavLabel: "Hoofdnavigatie",
     navAllElements: "Alle elementen",
@@ -348,66 +366,66 @@ export const NL_PACK = defineLocalePack({
     breadcrumbHome: "Home",
     breadcrumbElements: "Elementen",
     homeHeroTitle: "Begrijp de elementen. Test daarna je kennis.",
-    homeHeroLead: "Ontdek alle 118 chemische elementen, bekijk elektronenschillen en orbitalen, vergelijk eigenschappen en oefen wat je leert. Je studiekaarten, notities en voortgang blijven op je eigen apparaat zonder account.",
+    homeHeroLead: "Ontdek alle 118 chemische elementen, bekijk elektronenschillen en orbitalen, vergelijk eigenschappen en oefen wat je leert. Je studiekaarten, notities en quizvoortgang blijven op je eigen apparaat; een account is niet nodig.",
     homeExploreLabLabel: "Verken het studielab",
     homeCtaQuiz: "Start een quiz van vijf vragen",
     homeCtaAtom: "Verken een atoom",
-    homeCtaCompare: "Elementen vergelijken",
+    homeCtaCompare: "Vergelijk elementen",
     homeFeaturesLabel: "Manieren om scheikunde te leren",
-    homeFeature1Title: "Bekijk atoombouw",
-    homeFeature1Desc: "Schakel tussen vereenvoudigde elektronenschillen en subschil-orbitalen.",
+    homeFeature1Title: "Bekijk de atoombouw",
+    homeFeature1Desc: "Schakel tussen vereenvoudigde elektronenschillen en subschilorbitalen.",
     homeFeature2Title: "Leer door te oefenen",
-    homeFeature2Desc: "Krijg uitleg bij elk antwoord, herhaal fouten en druk werkbladen af.",
-    homeFeature3Title: "Bouw je eigen studiedeck",
+    homeFeature2Desc: "Krijg uitleg bij elk antwoord, oefen gemiste elementen opnieuw en druk werkbladen af.",
+    homeFeature3Title: "Maak je eigen studiekaarten",
     homeFeature3Desc: "Bewaar elementen en notities en exporteer een JSON-back-up.",
     videoEyebrow: "De elementen in beweging",
     videoTitle: "Een periodiek systeem dat je kunt zien en horen",
-    videoLead: "De demo van Google DeepMind combineert een 3D-periodiek systeem met elektronenanimaties en lichtspectra.",
+    videoLead: "De demo van Google DeepMind combineert een periodiek systeem in 3D met elektronenanimaties en lichtspectra.",
     videoCreditPrefix: "Video:",
     videoCreditLink: "Google DeepMind op X",
     videoCreditMiddle: "",
     videoCreditSong: "Lied: “The Elements” van Tom Lehrer.",
     videoPlayLabel: "Video afspelen",
     videoDurationMeta: "88 seconden · Google DeepMind",
-    videoAriaLabel: "3D-periodiek-systeemvideo van Google DeepMind",
+    videoAriaLabel: "Video van Google DeepMind over het periodiek systeem in 3D",
     videoFallbackPrefix: "Je browser kan deze video niet afspelen.",
     videoWatchOnX: "Bekijk het origineel op X",
     videoStatusIdle: "Speel de video van 88 seconden hier af.",
     videoStatusLoading: "Video laden…",
-    videoStatusPlaying: "De 88-secondenvideo van Google DeepMind wordt afgespeeld.",
+    videoStatusPlaying: "De video van 88 seconden van Google DeepMind wordt afgespeeld.",
     videoStatusFailed: "De ingesloten video kon niet worden geladen. Bekijk het originele bericht op X.",
     videoRetryLabel: "Video opnieuw laden",
-    homeLookupHeading: "Zoek elk element op",
+    homeLookupHeading: "Zoek een element op",
     searchLabel: "Elementen filteren",
     searchPlaceholder: "Filter op naam, symbool, atoomnummer of categorie…",
     searchNoMatches: "Geen elementen gevonden voor “{query}”. Druk op Escape om te wissen.",
     searchShownCount: "{shown} van {total} elementen getoond",
     periodicTableAria: "Periodiek systeem der elementen",
-    cellAriaTemplate: "{name}, symbool {symbol}, atoomnummer {number}. Open details.",
+    cellAriaTemplate: "{name}, symbool {symbol}, atoomnummer {number}. Bekijk details.",
     legendAria: "Categorielegenda",
     panelDefaultTitle: "Element",
     panelElementSub: "Element {number}",
     panelShareAria: "Deel dit element",
     panelShareLabel: "Deel",
     panelShowMoreAria: "Volledige elementpagina openen",
-    panelShowMoreLabel: "Meer tonen",
+    panelShowMoreLabel: "Toon meer",
     panelCloseAria: "Paneel sluiten",
     panelPlaceholder: "Kies een element om het artikel te laden.",
     panelLoading: "Artikel laden…",
     panelUnavailable: "Artikel niet beschikbaar. Open de volledige pagina.",
-    panelLoadError: "Kon het artikel hier niet laden. Gebruik “Meer tonen” voor de volledige pagina.",
+    panelLoadError: "Het artikel kon hier niet worden geladen. Gebruik “Toon meer” om de volledige pagina te openen.",
     shareToastShared: "Gedeeld.",
-    shareToastCopied: "Link gekopieerd naar klembord.",
-    shareToastUnavailable: "Delen niet beschikbaar — kopieer de URL uit de adresbalk.",
+    shareToastCopied: "Link gekopieerd naar het klembord.",
+    shareToastUnavailable: "Delen is niet beschikbaar. Kopieer de URL uit de adresbalk.",
     elementsMetaTitle: "Alle elementen",
-    elementsMetaDesc: "Compleet overzicht van alle 118 chemische elementen per categorie: alkalimetallen, edelgassen, overgangsmetallen, lanthaniden, actiniden en meer.",
+    elementsMetaDesc: "Compleet overzicht van alle 118 chemische elementen per categorie: alkalimetalen, edelgassen, overgangsmetalen, lanthaniden, actiniden en meer.",
     elementsHeading: "Alle 118 elementen",
     elementsLead: "Elk element gegroepeerd per categorie met een directe link naar zijn eigen overzichtspagina met eigenschappen en elektronenconfiguratie.",
     elementsItemListName: "Alle chemische elementen per categorie",
     compareMetaTitle: "Elementen vergelijken",
     compareMetaDescTemplate: "Vergelijk chemische elementen naast elkaar: atoommassa, categorie, groep, periode, elektronenconfiguratie, dichtheid en ontdekking. Standaard: {names}.",
     compareHeading: "Elementen vergelijken",
-    compareLead: "Zet twee of drie elementen naast elkaar en vergelijk atoommassa, categorie, groep en periode, elektronenconfiguratie, dichtheid en ontdekking. De hoogste waarde per rij wordt gemarkeerd.",
+    compareLead: "Zet twee of drie elementen naast elkaar en vergelijk atoommassa, categorie, groep en periode, elektronenconfiguratie, dichtheid en ontdekking. De hoogste waarde in elke numerieke rij wordt gemarkeerd.",
     compareFormAria: "Kies elementen om te vergelijken",
     compareSlotLabel: "Element {n}",
     compareOptionalSuffix: " (optioneel)",
@@ -415,7 +433,7 @@ export const NL_PACK = defineLocalePack({
     compareNoscriptTemplate: "Eigen elementen kiezen vereist JavaScript. Hieronder staat de standaardselectie ({names}).",
     compareHintTwoDifferent: "Kies twee verschillende elementen om te vergelijken.",
     compareHintAtLeastTwo: "Kies minstens twee elementen om te vergelijken.",
-    compareBackTable: "Terug naar het systeem",
+    compareBackTable: "Terug naar het periodiek systeem",
     compareBrowseElements: "Alle elementen bekijken",
     elementGroupPeriodMeta: "{category} · {group} · {period}",
     elementGroupNumber: "Groep {group}",
@@ -425,9 +443,9 @@ export const NL_PACK = defineLocalePack({
     elementShareAria: "{name} delen",
     elementShareTextTemplate: "{name}: element {number}, {category}, atoommassa {mass}.",
     elementCompareNeighbours: "Vergelijk met buren",
-    elementExploreShells: "Schillen & orbitalen",
+    elementExploreShells: "Schillen en orbitalen",
     elementQuizOn: "Quiz over {name}",
-    elementBackToTable: "Terug naar tabel",
+    elementBackToTable: "Terug naar de tabel",
     elementFactsCaption: "Kerneigenschappen van {name}",
     elementSourcesHeading: "Bronnen",
     elementOxygenSulfurLink: "Waarom hebben zuurstof en zwavel vergelijkbare eigenschappen?",
@@ -435,26 +453,26 @@ export const NL_PACK = defineLocalePack({
     elementOtherLanthanides: "Andere lanthaniden",
     elementOtherActinides: "Andere actiniden",
     elementNavAria: "Elementnavigatie",
-    elementOgImageAltTemplate: "{name} ({symbol}), element {number}: tegel uit het periodiek systeem met kernfeiten",
+    elementOgImageAltTemplate: "{name} ({symbol}), element {number}: tegel uit het periodiek systeem met kerngegevens",
     oxsBreadcrumb: "Zuurstof en zwavel",
     oxsTitle: "Waarom hebben zuurstof en zwavel vergelijkbare eigenschappen?",
-    oxsShortAnswerLabel: "Kort antwoord.",
+    oxsShortAnswerLabel: "Kort antwoord:",
     oxsAnswer: "Zuurstof en zwavel hebben vergelijkbare chemische eigenschappen omdat ze allebei in groep 16 staan en zes elektronen in hun buitenste bezette schil hebben.",
     oxsIntroBeforeO: "Die buitenelektronen verklaren patronen in binding en reactiviteit. Ze delen hetzelfde valentieschilpatroon in dezelfde kolom, maar staan door hun aantal schillen in verschillende perioden. De ",
-    oxsRscOxygen: "zuurstofreferentie van de Royal Society of Chemistry",
+    oxsRscOxygen: "referentiepagina voor zuurstof van de Royal Society of Chemistry",
     oxsIntroBetween: " en de ",
-    oxsRscSulfur: "zwavelreferentie",
+    oxsRscSulfur: "referentiepagina voor zwavel",
     oxsIntroAfterS: " vermelden hun groep, periode en grondtoestand.",
-    oxsConfigHeading: "Hoe verhouden hun elektronenconfiguraties zich?",
-    oxsConfigLead: "Een neutraal zuurstofatoom telt acht elektronen en zwavel zestien. Zowel 2s² 2p⁴ bij zuurstof als 3s² 3p⁴ bij zwavel bevat zes elektronen in de buitenste schil.",
+    oxsConfigHeading: "Hoe verhouden hun elektronenconfiguraties zich tot elkaar?",
+    oxsConfigLead: "Een neutraal zuurstofatoom heeft acht elektronen en een neutraal zwavelatoom zestien. Zowel 2s² 2p⁴ bij zuurstof als 3s² 3p⁴ bij zwavel bevat zes elektronen in de buitenste schil.",
     oxsTableCaption: "Neutrale atomen in de grondtoestand",
     oxsColProperty: "Eigenschap",
     oxsRowShells: "Elektronen per schil",
-    oxsTrendsPara: "Omlaag in groep 16 daalt de Pauling-elektronegativiteit van {oEn} naar {sEn}, zakt de eerste ionisatie-energie van {oIe} naar {sIe} en stijgt de covalente straal van {oRad} naar {sRad}.",
-    oxsBracketPara: "De edelgassymbolen tussen haken staan voor gevulde binnenschillen: [He] telt twee elektronen en [Ne] tien.",
+    oxsTrendsPara: "Omlaag in groep 16 daalt de Pauling-elektronegativiteit van {oEn} naar {sEn}, neemt de eerste ionisatie-energie af van {oIe} naar {sIe} en neemt de covalente straal toe van {oRad} naar {sRad}.",
+    oxsBracketPara: "De edelgassymbolen tussen vierkante haken staan voor gevulde binnenschillen: [He] staat voor twee elektronen en [Ne] voor tien. De aantallen per schil vatten die indeling samen; ze tonen geen elektronenbanen of orbitaalvormen.",
     oxsIdenticalHeading: "Betekent dezelfde groep identieke eigenschappen?",
     oxsIdenticalPara: "Nee. Bij 20 °C is zuurstof een gas en zwavel een vaste stof; ook de gangbare oxidatietoestanden verschillen (−1 en −2 voor zuurstof tegenover −2, +2, +4 en +6 voor zwavel).",
-    oxsTryHeading: "Probeer de vergelijking",
+    oxsTryHeading: "Vergelijk ze zelf",
     oxsTryCompareLink: "Vergelijk zuurstof en zwavel naast elkaar",
     oxsTryBetween1: ", en open daarna de ",
     oxsTryOxygenViews: "schil- en orbitaalweergave van zuurstof",
@@ -464,13 +482,13 @@ export const NL_PACK = defineLocalePack({
     oxsShareButton: "Deel deze uitleg",
     oxsSourcePrefix: "Bronnen: Royal Society of Chemistry, ",
     oxsSourceAnd: " en ",
-    oxsSourceSuffix: ". Feitentabellen gecontroleerd op 3 november 2026.",
+    oxsSourceSuffix: ". Gegevenstabellen en oxidatietoestanden gecontroleerd op 3 november 2026.",
     aboutTitle: "Over ElementaLearn",
     aboutMetaDesc: "Lees wat ElementaLearn biedt, uit welke wetenschappelijke bronnen de gegevens komen en hoe je contact opneemt.",
     aboutIntroHtml: 'ElementaLearn is een gratis scheikundig naslagwerk en leerhulpmiddel van <a href="https://www.smolkin.org">Michael Smolkin</a> (Smolk Apps). Bekijk <a href="{elementsHref}">alle 118 elementen</a>, <a href="{compareHref}">vergelijk eigenschappen</a> en oefen in het <a href="{studyHref}">studielab</a> zonder account.',
     aboutModelsHeading: "Modellen en referentiewaarden",
-    aboutModelsPara1Html: 'Schil- en orbitaaldiagrammen zijn onderwijsmodellen. Elke elementpagina verwijst naar bronnen zoals <a href="https://ciaaw.org/atomic-weights.htm">IUPAC CIAAW</a>, <a href="https://www.nist.gov/pml/atomic-spectra-database">NIST</a>, <a href="https://pubchem.ncbi.nlm.nih.gov/periodic-table/">PubChem</a> en de <a href="https://periodic-table.rsc.org/">Royal Society of Chemistry</a>.',
-    aboutModelsPara2: "Controleer belangrijke waarden altijd aan de hand van primaire literatuur. ElementaLearn is geen veiligheidsgids voor laboratoria.",
+    aboutModelsPara1Html: "Schil- en orbitaaldiagrammen zijn onderwijsmodellen; ze tonen geen atomen op schaal en geen elektronenbanen. Elke elementpagina verwijst naar bronnen zoals <a href=\"https://ciaaw.org/atomic-weights.htm\">IUPAC CIAAW</a>, <a href=\"https://www.nist.gov/pml/atomic-spectra-database\">NIST</a>, <a href=\"https://pubchem.ncbi.nlm.nih.gov/periodic-table/\">PubChem</a> en de <a href=\"https://periodic-table.rsc.org/\">Royal Society of Chemistry</a>.",
+    aboutModelsPara2: "Controleer belangrijke waarden altijd aan de hand van de aangehaalde bronnen en je lesmateriaal. ElementaLearn is geen veiligheidsgids voor laboratoria, geen officiële examenbron en geen vervanging voor een docent. De genoemde referentieorganisaties ondersteunen of onderschrijven deze website niet.",
     aboutProgressHeading: "Je studievoortgang",
     aboutProgressParaHtml: 'Notities, quizgeschiedenis en opgeslagen elementen blijven lokaal in deze browser op je apparaat. Via de <a href="{savedHref}">pagina Opgeslagen</a> kun je een JSON-back-up exporteren en importeren. Lees het <a href="{privacyHref}">privacybeleid</a>.',
     aboutSourceHeading: "Broncode en feedback",
@@ -480,40 +498,40 @@ export const NL_PACK = defineLocalePack({
     privacyMetaDesc: "Hoe ElementaLearn studiegegevens lokaal in je browser bewaart, websitegebruik meet en externe links afhandelt.",
     privacyUpdated: "Laatst bijgewerkt op 11 november 2026.",
     privacyLocalHeading: "Studiegegevens op je eigen apparaat",
-    privacyLocalPara1: "ElementaLearn vraagt geen account, naam of e-mailadres. Je opgeslagen elementen, notities en quizscores blijven lokaal in deze browser opgeslagen.",
-    privacyLocalPara2Html: 'Gebruik <a href="{savedHref}">Exporteer JSON op de pagina Opgeslagen</a> voor een back-up. Gewiste browsergegevens kunnen niet door Smolk Apps worden hersteld.',
+    privacyLocalPara1: "ElementaLearn vraagt geen leerlingaccount, naam, e-mailadres, geboortedatum of school. Je opgeslagen elementen, voortgangsmarkeringen, notities en quizgeschiedenis blijven lokaal in deze browser op je apparaat en worden niet geüpload naar een cloudprofiel. Website-analyse staat los van je studiegegevens.",
+    privacyLocalPara2Html: "Gebruik <a href=\"{savedHref}\">Exporteer JSON op de pagina Opgeslagen</a> voor een back-up of om je voortgang naar een andere browser over te zetten. Je kunt losse opgeslagen items in de app verwijderen of je lokale voortgang wissen via de browserinstellingen. Gewiste browsergegevens kunnen niet door Smolk Apps worden hersteld.",
     privacyAnalyticsHeading: "Website-analyse en levering",
-    privacyAnalyticsPara1: "De website gebruikt Umami voor bezoekstatistieken en Cloudflare voor beveiliging en netwerklevering, waarbij standaard technische verzoekgegevens worden verwerkt.",
-    privacyAnalyticsPara2Html: 'Studienotities en quizantwoorden worden niet meegestuurd in analyse-events. Zie het beleid van <a href="https://umami.is/privacy">Umami</a> en <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a>.',
+    privacyAnalyticsPara1: "De naslagwebsite gebruikt Umami om paginabezoeken, verwijzingen en acties te meten, en Cloudflare voor levering, beveiliging en prestatiemeting. Deze diensten ontvangen technische gegevens die nodig zijn voor webverzoeken, zoals de opgevraagde URL, het IP-adres en browsergegevens. Beschouw deze site daarom niet als een website zonder analyse of verzoeken aan derden.",
+    privacyAnalyticsPara2Html: "Studienotities, opgeslagen sets en quizantwoorden worden niet meegestuurd in de ingestelde gebruiksmetingen. Zie voor meer informatie het privacybeleid van <a href=\"https://umami.is/privacy\">Umami</a> en <a href=\"https://www.cloudflare.com/privacypolicy/\">Cloudflare</a>.",
     privacyExternalHeading: "Optionele video en externe links",
-    privacyExternalPara: "Pas wanneer je de video op de startpagina start, laadt de speler media van X/Twitter. Externe bronlinks leiden naar onafhankelijke websites.",
+    privacyExternalPara: "Pas wanneer je de video op de startpagina afspeelt, laadt de speler media van X/Twitter; die aanbieder ontvangt dan het mediaverzoek en hanteert zijn eigen beleid. De video is niet nodig om ElementaLearn te gebruiken. Externe bron-, broncode- en makerslinks leiden naar andere websites met een eigen privacybeleid.",
     privacyClassroomHeading: "Gebruik in de klas en vragen",
-    privacyClassroomParaHtml: 'Docenten en leerlingen kunnen de publieke tools zonder account gebruiken. Vragen: <a href="mailto:michael@smolkin.org">michael@smolkin.org</a>.',
+    privacyClassroomParaHtml: "Docenten en leerlingen kunnen de openbare tools zonder account gebruiken. Deze pagina claimt geen certificering onder een privacy- of onderwijsnorm; controleer voor gebruik in de klas altijd de eisen van je school. Voor vragen kun je mailen naar <a href=\"mailto:michael@smolkin.org\">michael@smolkin.org</a>.",
     termsTitle: "Gebruiksvoorwaarden",
     termsMetaDesc: "Richtlijnen voor educatief gebruik, beperkingen van atoommodellen, lokale back-ups en de MIT-broncodelicentie.",
     termsUpdated: "Laatst bijgewerkt op 11 november 2026.",
     termsEduHeading: "Educatief gebruik",
-    termsEduPara: "ElementaLearn is een gratis studiehulp voor het periodiek systeem en vervangt geen leerboek, docent of laboratoriumvoorschrift.",
+    termsEduPara: "ElementaLearn is een gratis studiehulp voor het periodiek systeem en vervangt geen leerboek, practicumhandleiding, docent of officieel examenmateriaal. Controleer waarden die van belang zijn voor een opdracht, experiment of veiligheidsbeslissing altijd aan de hand van een primaire bron.",
     termsDataHeading: "Referentiegegevens en lesmodellen",
-    termsDataPara: "Elementpagina’s bundelen gepubliceerde referentiedata; niet-vastgestelde eigenschappen worden expliciet vermeld.",
+    termsDataPara: "Elementpagina’s bundelen gepubliceerde referentiegegevens met bronverwijzingen; het zijn naslagwaarden en geen gecertificeerde metingen. Ontbrekende of experimenteel niet-vastgestelde eigenschappen kunnen afwezig zijn. Vereenvoudigde schil- en subschildiagrammen tonen geen elektronenbanen of atomen op schaal, en een quizscore is geen kwalificatie of officiële beoordeling.",
     termsBackupsHeading: "Voortgang en back-ups",
-    termsBackupsParaHtml: 'Studievoortgang staat lokaal in je browser. Gebruik <a href="{savedHref}">Exporteer JSON</a> voordat je browserdata wist.',
+    termsBackupsParaHtml: "Je studievoortgang staat lokaal in je browser op je apparaat. Gebruik <a href=\"{savedHref}\">Exporteer JSON op de pagina Opgeslagen</a> voordat je browsergegevens wist of van apparaat wisselt. Smolk Apps kan gewiste of verloren voortgang niet herstellen.",
     termsSourceHeading: "Broncode en naamsvermelding",
-    termsSourceParaHtml: 'De <a href="https://github.com/smolkapps/periodic-table-seo-element-pages">broncode van ElementaLearn</a> is beschikbaar onder de <a href="https://github.com/smolkapps/periodic-table-seo-element-pages/blob/main/LICENSE">MIT-licentie</a>.',
+    termsSourceParaHtml: "De <a href=\"https://github.com/smolkapps/periodic-table-seo-element-pages\">broncode van ElementaLearn</a> is beschikbaar onder de <a href=\"https://github.com/smolkapps/periodic-table-seo-element-pages/blob/main/LICENSE\">MIT-licentie</a>. Voor gelinkte bronnen en de genoemde video van derden gelden de voorwaarden van hun rechthebbenden; wek geen indruk van ondersteuning door deze organisaties.",
     termsWarrantyHeading: "Geen garantie",
-    termsWarrantyPara: "ElementaLearn wordt geleverd zoals het is, zonder garantie op volledigheid of geschiktheid voor een bepaald doel.",
+    termsWarrantyPara: "ElementaLearn wordt geleverd in de huidige staat, zonder garantie op volledigheid, foutloosheid of geschiktheid voor een bepaald doel. De broncodelicentie bevat de bijbehorende garantie- en aansprakelijkheidsbepalingen.",
     termsContactHeading: "Contact",
     termsContactParaHtml: 'Stuur vragen of correcties naar <a href="mailto:michael@smolkin.org">michael@smolkin.org</a>. Zie ook het <a href="{privacyHref}">privacybeleid</a>.',
     notFoundTitle: "Element niet gevonden",
     notFoundMetaDesc: "Deze pagina bestaat niet. Keer terug naar het periodiek systeem.",
     notFoundHeading: "404: Buiten het systeem",
-    notFoundBody: "Dit element of deze pagina bestaat niet — misschien is het nog niet gesynthetiseerd.",
+    notFoundBody: "Dit element of deze pagina bestaat niet. Misschien is het nog niet gesynthetiseerd.",
     llmsOverview: "ElementaLearn (https://elementalearn.com/, ook bekend als Elementa) is een gratis open-source interactief periodiek systeem en scheikunde-oefenplatform met referentiepagina’s voor alle 118 IUPAC-elementen.",
-    llmsCoreHeading: "Kernonderdelen & Interactieve tools",
+    llmsCoreHeading: "Kernonderdelen en interactieve tools",
     llmsSectionTableDesc: "Filter alle 118 elementen op naam, symbool, atoomnummer of chemische groep.",
     llmsSectionElementsDesc: "Volledig overzicht van alle 118 elementen per categorie.",
     llmsSectionCompareDesc: "Vergelijk elektronenconfiguratie, elektronegativiteit, atoomstraal, ionisatie-energie en dichtheid naast elkaar.",
-    llmsSectionStudyDesc: "Interactieve Bohr-schillen en orbitalen, trendquizzen, flashcards en werkbladen.",
+    llmsSectionStudyDesc: "Interactieve Bohr-schillen en orbitalen, trendquizzen, studiekaarten en afdrukbare werkbladen.",
     llmsSectionQuizDesc: "Directe oefenronde van 5 vragen over periodieke trends zonder account.",
     llmsSectionOxsDesc: "Vergelijking tussen zuurstof (O, Z=8) en zwavel (S, Z=16) in groep 16.",
     llmsSectionAboutDesc: "Methodologie en primaire bronnen (IUPAC CIAAW, NIST, PubChem en RSC).",
@@ -522,14 +540,14 @@ export const NL_PACK = defineLocalePack({
     llmsFaqA1: "Van links naar rechts in een periode trekt de toenemende effectieve kernlading de valentieschil naar binnen (kleinere straal, doorgaans hogere ionisatie-energie en elektronegativiteit). Omlaag in een groep vergroten extra schillen de straal.",
     llmsFaqQ2: "Waarom hebben chroom (Z=24) en koper (Z=29) afwijkende elektronenconfiguraties?",
     llmsFaqA2: "Chroom (`[Ar] 3d5 4s1`) en koper (`[Ar] 3d10 4s1`) verplaatsen een 4s-elektron naar 3d voor de lagere energie van een halfgevulde (`d5`) of volle (`d10`) subschil.",
-    llmsFaqQ3: "Welke elementen hebben geen standaard atoomgewicht van CIAAW?",
+    llmsFaqQ3: "Welke elementen hebben geen standaardatoomgewicht van CIAAW?",
     llmsFaqA3: "Technetium (Z=43), promethium (Z=61) en alle elementen vanaf polonium (Z=84) behalve thorium (Z=90), protactinium (Z=91) en uranium (Z=92) worden aangeduid met een referentiemassagetal.",
     llmsElementsHeading: "Alle 118 elementpagina’s per categorie",
   },
   factLabels: {
     atomicNumber: "Atoomnummer",
     symbol: "Symbool",
-    standardAtomicWeight: "Standaard atoomgewicht",
+    standardAtomicWeight: "Standaardatoomgewicht",
     atomicMass: "Atoommassa",
     category: "Categorie",
     group: "Groep",
@@ -551,7 +569,7 @@ export const NL_PACK = defineLocalePack({
     "Elektronenconfiguratie en trends",
     "Ontdekking en isotopen",
   ],
-  pageTitle: (name, sym) => `${name} (${sym}): Elektronenconfiguratie, eigenschappen & quiz`,
+  pageTitle: (name, sym) => `${name} (${sym}): elektronenconfiguratie, eigenschappen en quiz`,
   metaEnPart: (v) => `elektronegativiteit ${v}`,
   metaIePart: (v) => `eerste ionisatie-energie ${v}`,
   metaFull: ({ name, symbol, cfg, enPart, iePart }) =>
@@ -561,7 +579,7 @@ export const NL_PACK = defineLocalePack({
   placeBody: (p) => {
     const phaseMap = { solid: "een vaste stof", liquid: "een vloeistof", gas: "een gas" } as const;
     const phaseSent = p.isPredictedPhase
-      ? `De tabel vermeldt als fase ${p.phaseLabel.toLowerCase()}. Vanaf atoomnummer 104 is die fase een voorspelling op basis van periodieke plaatsing omdat slechts enkele atomen tegelijk worden geproduceerd.`
+      ? `De tabel vermeldt de fase ‘${p.phaseLabel.toLowerCase()}’. Vanaf atoomnummer 104 is die fase een voorspelling op basis van de plaats in het periodiek systeem, omdat er slechts enkele atomen tegelijk worden geproduceerd.`
       : `Bij standaardtemperatuur en -druk is het ${phaseMap[p.phase]}.`;
     const neigh =
       p.prev && p.next
@@ -573,49 +591,51 @@ export const NL_PACK = defineLocalePack({
             : "";
     return p.group !== null
       ? `${p.name} is een ${p.categoryLower} in groep ${p.group}, periode ${p.period}. ${phaseSent} ${neigh}`
-      : `${p.name} is een ${p.categoryLower} in periode ${p.period} en behoort tot het f-blok zonder groepsnummer in de 18-kolomstabel. ${phaseSent} ${neigh}`;
+      : `${p.name} is een ${p.categoryLower} in periode ${p.period} en behoort tot het f-blok, dat in de tabel met 18 kolommen geen groepsnummer heeft. ${phaseSent} ${neigh}`;
   },
   structureBody: (p) => {
     const pCnt = p.number === 1 ? "1 proton" : `${p.number} protonen`;
     const eCnt = p.number === 1 ? "1 elektron" : `${p.number} elektronen`;
     const outCnt = p.outerElectrons === 1 ? "1 elektron" : `${p.outerElectrons} elektronen`;
+    const lower = p.name.toLowerCase();
+    const atomWord = /[aeiou]$/.test(lower) ? `${lower}-atoom` : `${lower}atoom`;
     const trends = [
       p.electronegativity !== null ? `Pauling-elektronegativiteit ${p.electronegativity}` : "geen vastgestelde Pauling-elektronegativiteit",
       p.ionizationEnergy !== null ? `eerste ionisatie-energie ${p.ionizationEnergy}` : "geen gemeten eerste ionisatie-energie",
       p.covalentRadius !== null ? `covalente straal ${p.covalentRadius}` : "geen vastgestelde covalente straal",
     ].join("; ");
     return [
-      `Een neutraal ${p.name.toLowerCase()}-atoom heeft ${pCnt} en ${eCnt}. De elektronenconfiguratie in de grondtoestand is ${p.electronConfig} en de buitenste bezette schil telt ${outCnt}.`,
+      `Een neutraal ${atomWord} heeft ${pCnt} en ${eCnt}. De elektronenconfiguratie in de grondtoestand is ${p.electronConfig} en de buitenste bezette schil telt ${outCnt}.`,
       p.aufbauNote,
-      `Vastgelegde trendwaarden: ${trends}.`,
+      `Trendwaarden: ${trends}.`,
     ].filter(Boolean).join(" ");
   },
   discoveryBody: (p) => {
-    const disc = p.discoveredBy === "Ancient" || p.discoveredYear === null
-      ? `${p.name} is al sinds de Oudheid bekend.`
-      : `${p.name} werd in ${p.discoveredYear} ontdekt door ${p.discoveredBy}.`;
+    const disc = !p.discoveredBy || p.discoveredBy === "Ancient" || p.discoveredYear === null
+      ? `${p.name} is al sinds de oudheid bekend.`
+      : `${p.name} werd in ${p.discoveredYear} ontdekt door ${joinLast(p.discoveredBy, " en ")}.`;
     let iso: string;
-    if (p.number === 83) iso = `Hoewel ${p.name.toLowerCase()} geen stabiele isotopen heeft, komt primordiaal 209Bi voor in de aardkorst met een CIAAW-standaardatoomgewicht van ${p.mass}.`;
-    else if (p.number === 90) iso = `Hoewel ${p.name.toLowerCase()} geen stabiele isotopen bezit, komt primordiaal 232Th in de aardkorst voor met een CIAAW-standaardatoomgewicht van ${p.mass}.`;
-    else if (p.number === 91) iso = `Hoewel ${p.name.toLowerCase()} geen stabiele isotopen heeft, komt natuurlijk 231Pa voor in 235U-vervalreeksen met een CIAAW-standaardatoomgewicht van ${p.mass}.`;
-    else if (p.number === 92) iso = `Hoewel ${p.name.toLowerCase()} geen stabiele isotopen bezit, komen 238U, 235U en radiogeen 234U natuurlijk voor met een CIAAW-standaardatoomgewicht van ${p.mass}.`;
-    else if (p.synthetic && p.number >= 95) iso = `${p.name} is een synthetisch element zonder stabiele isotopen; CIAAW kent geen standaardatoomgewicht toe en ${p.mass} is een referentiemassagetal.`;
+    if (p.number === 83) iso = `Hoewel ${p.name.toLowerCase()} geen stabiele isotopen heeft, komt primordiaal ²⁰⁹Bi voor in de aardkorst met een CIAAW-standaardatoomgewicht van ${p.mass}.`;
+    else if (p.number === 90) iso = `Hoewel ${p.name.toLowerCase()} geen stabiele isotopen heeft, komt primordiaal ²³²Th in de aardkorst voor met een CIAAW-standaardatoomgewicht van ${p.mass}.`;
+    else if (p.number === 91) iso = `Hoewel ${p.name.toLowerCase()} geen stabiele isotopen heeft, komt natuurlijk ²³¹Pa voor in ²³⁵U-vervalreeksen met een CIAAW-standaardatoomgewicht van ${p.mass}.`;
+    else if (p.number === 92) iso = `Hoewel ${p.name.toLowerCase()} geen stabiele isotopen heeft, komen ²³⁸U, ²³⁵U en radiogeen ²³⁴U natuurlijk voor met een CIAAW-standaardatoomgewicht van ${p.mass}.`;
+    else if (p.synthetic && p.number >= 95) iso = `Het is een synthetisch element zonder stabiele isotopen; CIAAW kent geen standaardatoomgewicht toe en ${p.mass} is een referentiemassagetal.`;
     else if (p.synthetic) iso = `Alle isotopen van ${p.name.toLowerCase()} zijn radioactief; CIAAW kent geen standaardatoomgewicht toe en ${p.mass} dient als referentiemassagetal.`;
-    else if (p.mononuclidic) iso = `Het standaardatoomgewicht van ${p.mass} komt voort uit het enige natuurlijke stabiele isotoop, ${p.symbol}-${p.massNumber}.`;
+    else if (p.mononuclidic) iso = `Het standaardatoomgewicht van ${p.mass} wordt bepaald door de enige natuurlijk voorkomende stabiele isotoop, ${p.symbol}-${p.massNumber}.`;
     else iso = `Het standaardatoomgewicht van ${p.mass} weerspiegelt de natuurlijke aardse isotopenverhouding.`;
     return `${disc} ${iso}`;
   },
   syntheticWeightNote: (mass) => `${mass} (referentiemassagetal, geen CIAAW-gewicht)`,
   predictedPhaseLabel: (label) => `${label} (voorspeld)`,
   countElectrons: (n) => (n === 1 ? "1 elektron" : `${n} elektronen`),
-  discoveredFactValue: (year, by) => `${year} (${by})`,
+  discoveredFactValue: (year, by) => (by ? `${year} (${by})` : String(year)),
   citationTitles: {
     pubchem: (name) => `${name}: atomaire en fysische eigenschappen`,
     rsc: (name, sym) => `${name} (${sym}) Visual Elements-referentie`,
     nist: "Grondtoestanden en ionisatie-energieën van neutrale atomen",
-    ciaaw: "Standaard atoomgewichten van de elementen",
+    ciaaw: "Standaardatoomgewichten van de elementen",
   },
-  sourceNote: "De trendcijfers omvatten Pauling-elektronegativiteiten, eerste ionisatie-energieën van NIST, covalente stralen van Cordero et al. en dichtheden uit CRC/PubChem. Standaard atoomgewichten volgen IUPAC CIAAW.",
+  sourceNote: "De trendwaarden omvatten Pauling-elektronegativiteiten, eerste ionisatie-energieën van NIST, covalente stralen van Cordero et al. en dichtheden uit CRC/PubChem. Standaardatoomgewichten volgen IUPAC CIAAW. Wanneer een waarde in die dataset ontbreekt, vermeldt de tabel ‘Niet vastgesteld’.",
 });
 
 export const SV_PACK = defineLocalePack({
@@ -635,7 +655,7 @@ export const SV_PACK = defineLocalePack({
   phases: { solid: "Fast", liquid: "Flytande", gas: "Gas" },
   ui: {
     siteTitle: "ElementaLearn: Periodiska systemet och kemiövningar",
-    siteDescription: "Utforska ett interaktivt periodiskt system med alla 118 grundämnen, elektronkonfigurationer, jämförelser, skal och orbitaler, quiz och utskrivbara övningsblad.",
+    siteDescription: "Utforska ett interaktivt periodiskt system med alla 118 grundämnen, jämförelser, elektronskal och orbitaler, quiz och utskrivbara övningsblad.",
     skipToContent: "Hoppa till innehåll",
     primaryNavLabel: "Huvudnavigering",
     navAllElements: "Alla grundämnen",
@@ -665,10 +685,10 @@ export const SV_PACK = defineLocalePack({
     homeFeaturesLabel: "Sätt att lära sig kemi",
     homeFeature1Title: "Se atomens uppbyggnad",
     homeFeature1Desc: "Växla mellan förenklade elektronskal och underskalens orbitaler.",
-    homeFeature2Title: "Lär genom övning",
-    homeFeature2Desc: "Få svarsförklaringar, repetera missade grundämnen och skriv ut arbetsblad.",
-    homeFeature3Title: "Bygg din egen kortlek",
-    homeFeature3Desc: "Spara grundämnen och anteckningar och exportera en säkerhetskopia i JSON.",
+    homeFeature2Title: "Lär dig genom övning",
+    homeFeature2Desc: "Få svarsförklaringar, repetera det du missat och skriv ut övningsblad.",
+    homeFeature3Title: "Bygg din egen studiekortlek",
+    homeFeature3Desc: "Spara grundämnen och anteckningar, och exportera sedan en säkerhetskopia i JSON.",
     videoEyebrow: "Grundämnena i rörelse",
     videoTitle: "Ett periodiskt system att se och höra",
     videoLead: "Google DeepMinds demo kombinerar ett periodiskt system i 3D med elektronanimationer och ljusspektra.",
@@ -688,11 +708,11 @@ export const SV_PACK = defineLocalePack({
     videoRetryLabel: "Försök ladda videon igen",
     homeLookupHeading: "Slå upp valfritt grundämne",
     searchLabel: "Filtrera grundämnen",
-    searchPlaceholder: "Filtrera på namn, tecken, atomnummer eller kategori…",
+    searchPlaceholder: "Filtrera efter namn, tecken, atomnummer eller kategori…",
     searchNoMatches: "Inga grundämnen matchar ”{query}”. Tryck på Escape för att rensa.",
     searchShownCount: "{shown} av {total} grundämnen visas",
     periodicTableAria: "Periodiska systemet",
-    cellAriaTemplate: "{name}, kemiskt tecken {symbol}, atomnummer {number}. Öppna detaljer.",
+    cellAriaTemplate: "{name}, kemiskt tecken {symbol}, atomnummer {number}. Visa mer information.",
     legendAria: "Kategoriförklaring",
     panelDefaultTitle: "Grundämne",
     panelElementSub: "Grundämne {number}",
@@ -700,23 +720,23 @@ export const SV_PACK = defineLocalePack({
     panelShareLabel: "Dela",
     panelShowMoreAria: "Öppna hela grundämnessidan",
     panelShowMoreLabel: "Visa mer",
-    panelCloseAria: "Stäng panel",
+    panelCloseAria: "Stäng panelen",
     panelPlaceholder: "Välj ett grundämne för att visa dess artikel.",
     panelLoading: "Laddar artikel…",
-    panelUnavailable: "Artikeln är inte tillgänglig. Öppna helsidan i stället.",
+    panelUnavailable: "Artikeln är inte tillgänglig här. Öppna hela sidan i stället.",
     panelLoadError: "Kunde inte ladda artikeln här. Använd ”Visa mer” för att öppna sidan.",
-    shareToastShared: "Delad.",
+    shareToastShared: "Delat.",
     shareToastCopied: "Länk kopierad till urklipp.",
-    shareToastUnavailable: "Delning saknas — kopiera webbadressen ur adressfältet.",
+    shareToastUnavailable: "Delning stöds inte här – kopiera webbadressen från adressfältet.",
     elementsMetaTitle: "Alla grundämnen",
     elementsMetaDesc: "Komplett register över alla 118 kemiska grundämnen grupperade efter ämnesklass: alkalimetaller, ädelgaser, övergångsmetaller, lantanoider, aktinoider med flera.",
     elementsHeading: "Alla 118 grundämnen",
     elementsLead: "Varje grundämne sorterat efter kategori med direktlänk till en egen referenssida med egenskaper och elektronkonfiguration.",
     elementsItemListName: "Alla kemiska grundämnen efter kategori",
     compareMetaTitle: "Jämför grundämnen",
-    compareMetaDescTemplate: "Jämför kemiska grundämnen sida vid sida: atommassa, kategori, grupp, period, elektronkonfiguration, densitet och upptäckt. Förval: {names}.",
+    compareMetaDescTemplate: "Jämför kemiska grundämnen sida vid sida: atommassa, kategori, grupp, period, elektronkonfiguration, densitet och upptäcktsår. Förval: {names}.",
     compareHeading: "Jämför grundämnen",
-    compareLead: "Ställ två eller tre grundämnen sida vid sida och jämför atommassa, kategori, grupp och period, elektronkonfiguration, densitet och upptäcktsår. Det högsta värdet per rad markeras.",
+    compareLead: "Ställ två eller tre grundämnen sida vid sida och jämför atommassa, kategori, grupp och period, elektronkonfiguration, densitet och upptäcktsår. Det högsta värdet på varje numerisk rad markeras.",
     compareFormAria: "Välj grundämnen att jämföra",
     compareSlotLabel: "Grundämne {n}",
     compareOptionalSuffix: " (valfritt)",
@@ -734,7 +754,7 @@ export const SV_PACK = defineLocalePack({
     elementShareAria: "Dela {name}",
     elementShareTextTemplate: "{name}: grundämne {number}, {category}, atommassa {mass}.",
     elementCompareNeighbours: "Jämför med grannar",
-    elementExploreShells: "Skal & orbitaler",
+    elementExploreShells: "Skal och orbitaler",
     elementQuizOn: "Quiz om {name}",
     elementBackToTable: "Tillbaka till tabellen",
     elementFactsCaption: "Viktiga egenskaper för {name}",
@@ -748,18 +768,18 @@ export const SV_PACK = defineLocalePack({
     oxsBreadcrumb: "Syre och svavel",
     oxsTitle: "Varför har syre och svavel liknande egenskaper?",
     oxsShortAnswerLabel: "Kort svar.",
-    oxsAnswer: "Syre och svavel har liknande kemiska egenskaper eftersom båda tillhör grupp 16 och har sex elektroner i sitt yttersta upptagna skal.",
-    oxsIntroBeforeO: "De yttre elektronerna förklarar likheter i kemisk bindning och reaktivitet. De delar valensmönster i samma kolumn men ligger i olika perioder. ",
+    oxsAnswer: "Syre och svavel har liknande kemiska egenskaper eftersom båda tillhör grupp 16 och har sex elektroner i sitt yttersta besatta skal.",
+    oxsIntroBeforeO: "De yttre elektronerna förklarar mönster i kemisk bindning och reaktivitet. Syre och svavel har samma antal elektroner i sitt yttersta skal och står därför i samma kolumn, men olika antal elektronskal placerar dem i olika perioder. ",
     oxsRscOxygen: "Royal Society of Chemistrys referens för syre",
     oxsIntroBetween: " och ",
     oxsRscSulfur: "referens för svavel",
-    oxsIntroAfterS: " anger grupp, period och grundtillstånd.",
-    oxsConfigHeading: "Hur jämförs deras elektronkonfigurationer?",
-    oxsConfigLead: "En neutral syreatom har åtta elektroner och en svavelatom sexton. Både syrets 2s² 2p⁴ och svavlets 3s² 3p⁴ rymmer sex valenselektroner.",
+    oxsIntroAfterS: " anger deras grupp, period och elektronkonfiguration i grundtillståndet.",
+    oxsConfigHeading: "Hur förhåller sig deras elektronkonfigurationer till varandra?",
+    oxsConfigLead: "En neutral syreatom har åtta elektroner och en neutral svavelatom sexton. Både syrets 2s² 2p⁴ och svavlets 3s² 3p⁴ innehåller sex valenselektroner.",
     oxsTableCaption: "Neutrala atomer i grundtillstånd",
     oxsColProperty: "Egenskap",
     oxsRowShells: "Elektroner per skal",
-    oxsTrendsPara: "Nedåt i grupp 16 sjunker Paulings elektronegativitet från {oEn} till {sEn} och första joniseringsenergin från {oIe} till {sIe}, medan kovalenta radien ökar från {oRad} till {sRad}.",
+    oxsTrendsPara: "Nedåt i grupp 16 sjunker Paulings elektronegativitet från {oEn} till {sEn} och den första joniseringsenergin från {oIe} till {sIe}, medan den kovalenta radien ökar från {oRad} till {sRad}.",
     oxsBracketPara: "Symbolerna inom hakparentes anger fyllda inre skal: [He] står för två elektroner och [Ne] för tio.",
     oxsIdenticalHeading: "Innebär samma grupp identiska egenskaper?",
     oxsIdenticalPara: "Nej. Vid 20 °C är syre en gas medan svavel är ett fast ämne, och vanliga oxidationstal är −1 och −2 för syre mot −2, +2, +4 och +6 för svavel.",
@@ -769,61 +789,61 @@ export const SV_PACK = defineLocalePack({
     oxsTryOxygenViews: "skal- och orbitalvyerna för syre",
     oxsTryBetween2: " samt ",
     oxsTrySulfurViews: "vyerna för svavel",
-    oxsTryAfter: " för att se de sex ytterelektronerna.",
+    oxsTryAfter: " för att se de sex valenselektronerna.",
     oxsShareButton: "Dela denna förklaring",
     oxsSourcePrefix: "Källor: Royal Society of Chemistry, ",
     oxsSourceAnd: " och ",
     oxsSourceSuffix: ". Faktatabeller kontrollerade 3 november 2026.",
     aboutTitle: "Om ElementaLearn",
     aboutMetaDesc: "Läs om vad ElementaLearn erbjuder, vilka vetenskapliga referenser som används och hur du kontaktar skaparen.",
-    aboutIntroHtml: 'ElementaLearn är ett kostnadsfritt kemiskt uppslagsverk och studieverktyg av <a href="https://www.smolkin.org">Michael Smolkin</a> på Smolk Apps. Utforska <a href="{elementsHref}">alla 118 grundämnen</a>, <a href="{compareHref}">jämför egenskaper</a> och använd <a href="{studyHref}">studielabbet</a> utan inloggning.',
+    aboutIntroHtml: "ElementaLearn är ett kostnadsfritt uppslagsverk i kemi och studieverktyg av <a href=\"https://www.smolkin.org\">Michael Smolkin</a> på Smolk Apps. Utforska <a href=\"{elementsHref}\">alla 118 grundämnen</a>, <a href=\"{compareHref}\">jämför egenskaper</a> och använd <a href=\"{studyHref}\">studielabbet</a> utan inloggning.",
     aboutModelsHeading: "Modeller och referensvärden",
-    aboutModelsPara1Html: 'Skal- och orbitaldiagram är pedagogiska modeller. Grundämnessidorna hänvisar till <a href="https://ciaaw.org/atomic-weights.htm">IUPAC CIAAW</a>, <a href="https://www.nist.gov/pml/atomic-spectra-database">NIST</a>, <a href="https://pubchem.ncbi.nlm.nih.gov/periodic-table/">PubChem</a> och <a href="https://periodic-table.rsc.org/">Royal Society of Chemistry</a>.',
-    aboutModelsPara2: "Kontrollera alltid kritiska värden mot primärkällor. ElementaLearn ersätter inte säkerhetsdatablad eller kurslitteratur.",
+    aboutModelsPara1Html: "Skal- och orbitaldiagram är pedagogiska modeller som inte visar skalenliga atomer eller elektronbanor. Grundämnessidorna hänvisar till <a href=\"https://ciaaw.org/atomic-weights.htm\">IUPAC CIAAW</a>, <a href=\"https://www.nist.gov/pml/atomic-spectra-database\">NIST</a>, <a href=\"https://pubchem.ncbi.nlm.nih.gov/periodic-table/\">PubChem</a> och <a href=\"https://periodic-table.rsc.org/\">Royal Society of Chemistry</a>.",
+    aboutModelsPara2: "Kontrollera alltid viktiga värden mot primärkällorna och din kurslitteratur. ElementaLearn är inte en säkerhetsguide för laboratoriearbete och ersätter inte kurslitteratur, lärare eller officiellt provmaterial. De angivna referensorganisationerna står inte bakom webbplatsen.",
     aboutProgressHeading: "Dina studieframsteg",
-    aboutProgressParaHtml: 'Anteckningar, quizhistorik och sparade grundämnen lagras lokalt i din webbläsare. På <a href="{savedHref}">sidan Sparat</a> kan du exportera och importera en JSON-kopia. Se även <a href="{privacyHref}">integritetspolicyn</a>.',
+    aboutProgressParaHtml: "Anteckningar, quizhistorik och sparade grundämnen lagras lokalt i din webbläsare på din enhet. På <a href=\"{savedHref}\">sidan Sparat</a> kan du exportera och importera en JSON-säkerhetskopia. Se även <a href=\"{privacyHref}\">integritetspolicyn</a>.",
     aboutSourceHeading: "Källkod och återkoppling",
-    aboutSourceParaHtml: '<a href="https://github.com/smolkapps/periodic-table-seo-element-pages">Källkoden</a> är öppen under MIT-licens. Skicka rättelser till <a href="mailto:michael@smolkin.org">michael@smolkin.org</a>.',
-    legalGoverningBannerHtml: 'Denna översättning tillhandahålls för bekvämlighet. Vid eventuella avvikelser gäller den <a href="{englishHref}">engelska originalversionen</a>.',
+    aboutSourceParaHtml: "<a href=\"https://github.com/smolkapps/periodic-table-seo-element-pages\">Källkoden</a> är öppen under MIT-licens. Skicka gärna felrapporter eller förslag till <a href=\"mailto:michael@smolkin.org\">michael@smolkin.org</a>.",
+    legalGoverningBannerHtml: "Den här översättningen tillhandahålls i informationssyfte. Vid eventuella avvikelser gäller den <a href=\"{englishHref}\">engelska originalversionen</a>.",
     privacyTitle: "Integritetspolicy",
     privacyMetaDesc: "Hur ElementaLearn sparar studiedata i din webbläsare, mäter webbplatsanvändning och hanterar externa länkar.",
     privacyUpdated: "Senast uppdaterad 11 november 2026.",
     privacyLocalHeading: "Studiedata på din egen enhet",
-    privacyLocalPara1: "ElementaLearn kräver inget konto, namn eller e-postadress. Sparade grundämnen, anteckningar och quizhistorik sparas lokalt i webbläsaren.",
-    privacyLocalPara2Html: 'Använd <a href="{savedHref}">Exportera JSON på sidan Sparat</a> för säkerhetskopiering. Rensad webbläsardata kan inte återskapas av Smolk Apps.',
+    privacyLocalPara1: "ElementaLearn kräver varken konto, namn, e-postadress, födelsedatum eller skoluppgifter. Dina sparade grundämnen, kunskapsmarkeringar, anteckningar och din quizhistorik lagras lokalt i den här webbläsaren på din enhet. Studieverktyget laddar inte upp framstegen till någon molnprofil, och webbanalysen hålls åtskild från dina studieuppgifter.",
+    privacyLocalPara2Html: "Använd <a href=\"{savedHref}\">Exportera JSON på sidan Sparat</a> om du vill säkerhetskopiera dina framsteg eller flytta dem till en annan webbläsare. Du väljer själv när du vill importera en säkerhetskopia. Du kan ta bort enskilda sparade objekt i appen eller rensa webbplatsens data i webbläsarens inställningar för att radera lokala framsteg. Smolk Apps kan inte återställa rensad webbläsardata.",
     privacyAnalyticsHeading: "Webbanalys och leverans",
-    privacyAnalyticsPara1: "Webbplatsen använder Umami för besöksstatistik och Cloudflare för säkerhet och leverans, vilket behandlar tekniska standarduppgifter för webbanrop.",
-    privacyAnalyticsPara2Html: 'Studieanteckningar och quizsvar skickas aldrig i analyshändelser. Läs mer hos <a href="https://umami.is/privacy">Umami</a> och <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a>.',
+    privacyAnalyticsPara1: "Webbplatsen använder Umami för att mäta sidbesök, hänvisningar och åtgärder som att öppna ett grundämne eller starta en övning. Leverans, säkerhet och prestandamätning sköts via Cloudflare. Dessa tjänster tar emot tekniska uppgifter som krävs för webbanrop, bland annat begärd webbadress, IP-adress och webbläsarinformation. Webbplatsen bör därför inte betraktas som helt fri från analysverktyg eller tredjepartsanrop.",
+    privacyAnalyticsPara2Html: "Studieanteckningar, sparade studiekort och quizsvar ingår aldrig i webbplatsens analyshändelser. Läs mer i integritetsinformationen hos <a href=\"https://umami.is/privacy\">Umami</a> och i <a href=\"https://www.cloudflare.com/privacypolicy/\">Cloudflares integritetspolicy</a>.",
     privacyExternalHeading: "Valfri video och externa länkar",
-    privacyExternalPara: "Uppspelning av videon på startsidan hämtar media från X/Twitter enligt deras villkor. Externa referenslänkar leder till fristående webbplatser.",
+    privacyExternalPara: "Om du spelar upp videon på startsidan hämtas media från X/Twitter, som då tar emot medieanropen enligt sina egna villkor och sin integritetspolicy. Videon är helt frivillig för att använda ElementaLearn. Länkar till vetenskapliga referenser, källkod och skaparen leder till fristående webbplatser med egna integritetspolicyer.",
     privacyClassroomHeading: "Klassrumsanvändning och frågor",
-    privacyClassroomParaHtml: 'Lärare och elever kan använda verktygen utan konton. Frågor skickas till <a href="mailto:michael@smolkin.org">michael@smolkin.org</a>.',
+    privacyClassroomParaHtml: "Lärare och elever kan använda de öppna verktygen utan att skapa konton. Den här sidan gör inte anspråk på certifiering enligt någon särskild skolstandard för dataskydd – kontrollera alltid skolans egna krav före användning i undervisningen. Har du frågor är du välkommen att mejla <a href=\"mailto:michael@smolkin.org\">michael@smolkin.org</a>.",
     termsTitle: "Användarvillkor",
     termsMetaDesc: "Riktlinjer för utbildningsbruk, modellernas begränsningar, lokala säkerhetskopior och MIT-licensen.",
     termsUpdated: "Senast uppdaterad 11 november 2026.",
     termsEduHeading: "Utbildningsbruk",
-    termsEduPara: "ElementaLearn är ett fritt studiestöd för periodiska systemet och ersätter inte läroböcker, lärare eller laboratorieinstruktioner.",
+    termsEduPara: "ElementaLearn är ett kostnadsfritt studiestöd för att lära sig periodiska systemet. Det ersätter inte läroböcker, laborationshandledningar, lärare eller officiellt provmaterial. Kontrollera alltid värden som har betydelse för inlämningsuppgifter, laborationer eller säkerhetsbeslut mot en primärkälla.",
     termsDataHeading: "Referensdata och undervisningsmodeller",
-    termsDataPara: "Grundämnessidorna sammanställer publicerade referensdata; icke fastställda egenskaper markeras tydligt.",
+    termsDataPara: "Grundämnessidorna sammanställer publicerade referensdata och länkar till källorna. Värdena är referensuppgifter och inte certifierade mätningar, och uppgifter om experimentellt ej fastställda egenskaper kan saknas. Förenklade skal- och underskalsdiagram visar inte elektronbanor eller skalenliga atomer. Ett quizresultat speglar endast den aktuella övningsrundan och utgör ingen betygssättning eller officiell kunskapsbedömning.",
     termsBackupsHeading: "Framsteg och säkerhetskopior",
-    termsBackupsParaHtml: 'Framsteg lagras lokalt i din webbläsare. Använd <a href="{savedHref}">Exportera JSON</a> innan du rensar webbläsardata.',
-    termsSourceHeading: "Källkod och erkännanden",
-    termsSourceParaHtml: '<a href="https://github.com/smolkapps/periodic-table-seo-element-pages">ElementaLearns källkod</a> tillhandahålls under <a href="https://github.com/smolkapps/periodic-table-seo-element-pages/blob/main/LICENSE">MIT-licens</a>.',
+    termsBackupsParaHtml: "Dina studieframsteg lagras lokalt i din webbläsare på din enhet. Använd <a href=\"{savedHref}\">Exportera JSON på sidan Sparat</a> innan du rensar webbläsardata eller byter enhet. Smolk Apps kan inte återställa framsteg som har rensats eller gått förlorade från din enhet.",
+    termsSourceHeading: "Källkod och källhänvisningar",
+    termsSourceParaHtml: "<a href=\"https://github.com/smolkapps/periodic-table-seo-element-pages\">ElementaLearns källkod</a> tillhandahålls under <a href=\"https://github.com/smolkapps/periodic-table-seo-element-pages/blob/main/LICENSE\">MIT-licensen</a>, som reglerar återanvändning av koden. Länkat referensmaterial och den angivna tredjepartsvideon omfattas av respektive rättighetsinnehavares villkor. Antyd inte att någon referensorganisation eller annan rättighetsinnehavare står bakom projektet.",
     termsWarrantyHeading: "Ingen garanti",
-    termsWarrantyPara: "ElementaLearn tillhandahålls i befintligt skick utan garantier för fullständighet eller lämplighet för ett visst syfte.",
+    termsWarrantyPara: "ElementaLearn tillhandahålls i befintligt skick utan garantier för att innehållet är fullständigt, felfritt eller lämpligt för ett visst syfte. Garanti- och ansvarsbegränsningar framgår även av källkodens licens.",
     termsContactHeading: "Kontakt",
     termsContactParaHtml: 'Frågor och rättelser skickas till <a href="mailto:michael@smolkin.org">michael@smolkin.org</a>. Se även <a href="{privacyHref}">integritetspolicyn</a>.',
     notFoundTitle: "Grundämnet hittades inte",
     notFoundMetaDesc: "Sidan finns inte. Gå tillbaka till periodiska systemet.",
     notFoundHeading: "404: Utanför tabellen",
-    notFoundBody: "Det här grundämnet eller sidan finns inte — det kanske inte har syntetiserats ännu.",
+    notFoundBody: "Det här grundämnet eller den här sidan finns inte – kanske har det inte syntetiserats ännu.",
     llmsOverview: "ElementaLearn (https://elementalearn.com/, även kallat Elementa) är ett fritt interaktivt periodiskt system med öppen källkod och faktasidor för alla 118 IUPAC-grundämnen.",
-    llmsCoreHeading: "Huvudavsnitt & Interaktiva verktyg",
+    llmsCoreHeading: "Huvudavsnitt och interaktiva verktyg",
     llmsSectionTableDesc: "Filtrera alla 118 grundämnen efter namn, tecken, atomnummer eller ämnesklass.",
     llmsSectionElementsDesc: "Fullständig förteckning över alla 118 grundämnen efter kategori.",
     llmsSectionCompareDesc: "Jämför elektronkonfiguration, elektronegativitet, kovalent radie, joniseringsenergi och densitet sida vid sida.",
     llmsSectionStudyDesc: "Interaktiv Bohr- och orbitalvy, trendquiz, studiekort och utskrivbara övningsblad.",
-    llmsSectionQuizDesc: "Snabbt 5-frågorsquiz om periodiska trender utan konto.",
+    llmsSectionQuizDesc: "Snabbt quiz med 5 frågor om periodiska trender utan konto.",
     llmsSectionOxsDesc: "Jämförelse av syre (O, Z=8) och svavel (S, Z=16) i grupp 16.",
     llmsSectionAboutDesc: "Metodik och vetenskapliga primärkällor (IUPAC CIAAW, NIST, PubChem och RSC).",
     llmsFaqHeading: "Vanliga kemifrågor som besvaras av Elementa",
@@ -832,7 +852,7 @@ export const SV_PACK = defineLocalePack({
     llmsFaqQ2: "Varför har krom (Z=24) och koppar (Z=29) avvikande elektronkonfigurationer?",
     llmsFaqA2: "Krom (`[Ar] 3d5 4s1`) och koppar (`[Ar] 3d10 4s1`) flyttar en 4s-elektron till 3d för att stabilisera ett halvfyllt (`d5`) respektive helfyllt (`d10`) underskal.",
     llmsFaqQ3: "Vilka grundämnen saknar standardatomvikt hos CIAAW?",
-    llmsFaqA3: "Teknetium (Z=43), prometium (Z=61) och alla grundämnen från polonium (Z=84) utom torium (Z=90), protaktinium (Z=91) och uran (Z=92) anges med ett referensmasstal.",
+    llmsFaqA3: "Teknetium (Z=43), prometium (Z=61) och alla grundämnen från och med polonium (Z=84) utom torium (Z=90), protaktinium (Z=91) och uran (Z=92) saknar standardatomvikt och anges med ett referensmasstal.",
     llmsElementsHeading: "Alla 118 grundämnessidor efter kategori",
   },
   factLabels: {
@@ -844,7 +864,7 @@ export const SV_PACK = defineLocalePack({
     group: "Grupp",
     period: "Period",
     electronConfiguration: "Elektronkonfiguration",
-    highestOccupiedShell: "Yttersta upptagna skal",
+    highestOccupiedShell: "Yttersta besatta skal",
     phaseAtStp: "Aggregationstillstånd (STP)",
     densityAtStp: "Densitet (STP)",
     paulingElectronegativity: "Paulings elektronegativitet",
@@ -860,7 +880,7 @@ export const SV_PACK = defineLocalePack({
     "Elektronkonfiguration och trender",
     "Upptäckt och isotoper",
   ],
-  pageTitle: (name, sym) => `${name} (${sym}): Elektronkonfiguration, egenskaper & quiz`,
+  pageTitle: (name, sym) => `${name} (${sym}): Elektronkonfiguration, egenskaper och quiz`,
   metaEnPart: (v) => `elektronegativitet ${v}`,
   metaIePart: (v) => `första joniseringsenergi ${v}`,
   metaFull: ({ name, symbol, cfg, enPart, iePart }) =>
@@ -870,59 +890,66 @@ export const SV_PACK = defineLocalePack({
   placeBody: (p) => {
     const phaseMap = { solid: "ett fast ämne", liquid: "en vätska", gas: "en gas" } as const;
     const phaseSent = p.isPredictedPhase
-      ? `Tabellen anger fasen som ${p.phaseLabel.toLowerCase()}. Från atomnummer 104 och uppåt är detta en förutsägelse utifrån periodisk placering eftersom endast enstaka atomer framställs åt gången.`
-      : `Vid standardtryck och standardtemperatur är det ${phaseMap[p.phase]}.`;
+      ? `Tabellen anger aggregationstillståndet som ${phaseMap[p.phase]}. Från atomnummer 104 och uppåt är detta en förutsägelse utifrån placeringen i periodiska systemet, eftersom bara enstaka atomer har framställts åt gången.`
+      : `Vid standardtemperatur och standardtryck (STP) är det ${phaseMap[p.phase]}.`;
     const neigh =
       p.prev && p.next
-        ? `I ordning efter atomnummer följer det efter ${p.prev.name.toLowerCase()} (${p.prev.symbol}) och föregår ${p.next.name.toLowerCase()} (${p.next.symbol}).`
+        ? `Sett till atomnummer kommer det efter ${p.prev.name.toLowerCase()} (${p.prev.symbol}) och före ${p.next.name.toLowerCase()} (${p.next.symbol}).`
         : p.next
           ? `Det är det första grundämnet och följs direkt av ${p.next.name.toLowerCase()} (${p.next.symbol}).`
           : p.prev
-            ? `Det följer efter ${p.prev.name.toLowerCase()} (${p.prev.symbol}) och är det tyngsta grundämne som hittills framställts.`
+            ? `Det kommer efter ${p.prev.name.toLowerCase()} (${p.prev.symbol}) och är det tyngsta grundämne som hittills framställts.`
             : "";
-    return p.group !== null
-      ? `${p.name} är en ${p.categoryLower} i grupp ${p.group}, period ${p.period}. ${phaseSent} ${neigh}`
-      : `${p.name} är en ${p.categoryLower} i period ${p.period} och tillhör f-blocket, som saknar gruppnummer i 18-kolumnstabellen. ${phaseSent} ${neigh}`;
+    if (p.group === null) {
+      return `${p.name} är en ${p.categoryLower} i period ${p.period} och tillhör f-blocket, som saknar gruppnummer i 18-kolumnstabellen. ${phaseSent} ${neigh}`;
+    }
+    const lead =
+      p.categoryLower === "övrig metall"
+        ? `${p.name} tillhör gruppen övriga metaller och ligger i grupp ${p.group}, period ${p.period}.`
+        : `${p.name} är en ${p.categoryLower} i grupp ${p.group}, period ${p.period}.`;
+    return `${lead} ${phaseSent} ${neigh}`;
   },
   structureBody: (p) => {
     const pCnt = p.number === 1 ? "1 proton" : `${p.number} protoner`;
     const eCnt = p.number === 1 ? "1 elektron" : `${p.number} elektroner`;
     const outCnt = p.outerElectrons === 1 ? "1 elektron" : `${p.outerElectrons} elektroner`;
+    const lower = p.name.toLowerCase();
+    const atomWord = lower.endsWith("a") ? `${lower}-atom` : `${lower}atom`;
     const trends = [
       p.electronegativity !== null ? `Paulings elektronegativitet ${p.electronegativity}` : "ingen fastställd elektronegativitet",
       p.ionizationEnergy !== null ? `första joniseringsenergi ${p.ionizationEnergy}` : "ingen uppmätt första joniseringsenergi",
       p.covalentRadius !== null ? `kovalent radie ${p.covalentRadius}` : "ingen fastställd kovalent radie",
     ].join("; ");
     return [
-      `En neutral ${p.name.toLowerCase()}atom har ${pCnt} och ${eCnt}. Elektronkonfigurationen i grundtillståndet är ${p.electronConfig} och det yttersta upptagna skalet rymmer ${outCnt}.`,
+      `En neutral ${atomWord} har ${pCnt} och ${eCnt}. Elektronkonfigurationen i grundtillståndet är ${p.electronConfig} och det yttersta besatta skalet innehåller ${outCnt}.`,
       p.aufbauNote,
-      `Registrerade trendvärden: ${trends}.`,
+      `Redovisade trendvärden: ${trends}.`,
     ].filter(Boolean).join(" ");
   },
   discoveryBody: (p) => {
-    const disc = p.discoveredBy === "Ancient" || p.discoveredYear === null
+    const disc = !p.discoveredBy || p.discoveredBy === "Ancient" || p.discoveredYear === null
       ? `${p.name} är känt sedan antiken.`
-      : `${p.name} upptäcktes ${p.discoveredYear} av ${p.discoveredBy}.`;
+      : `${p.name} upptäcktes ${p.discoveredYear} av ${joinLast(p.discoveredBy, " och ")}.`;
     let iso: string;
-    if (p.number === 83) iso = `Trots att ${p.name.toLowerCase()} saknar stabila isotoper förekommer primordialt 209Bi naturligt i jordskorpan, och IUPAC CIAAW anger standardatomvikten ${p.mass}.`;
-    else if (p.number === 90) iso = `Trots att ${p.name.toLowerCase()} saknar stabila isotoper finns primordialt 232Th i jordskorpan med CIAAW-standardatomvikten ${p.mass}.`;
-    else if (p.number === 91) iso = `Trots att ${p.name.toLowerCase()} saknar stabila isotoper förekommer naturligt 231Pa i 235U-sönderfallskedjor med CIAAW-standardatomvikten ${p.mass}.`;
-    else if (p.number === 92) iso = `Trots att ${p.name.toLowerCase()} saknar stabila isotoper förekommer 238U, 235U och radiogent 234U naturligt med CIAAW-standardatomvikten ${p.mass}.`;
-    else if (p.synthetic && p.number >= 95) iso = `${p.name} är ett syntetiskt grundämne utan stabila isotoper; CIAAW anger ingen standardatomvikt och ${p.mass} är ett referensmasstal.`;
+    if (p.number === 83) iso = `Trots att ${p.name.toLowerCase()} saknar stabila isotoper förekommer primordialt ²⁰⁹Bi naturligt i jordskorpan, och IUPAC CIAAW anger standardatomvikten ${p.mass}.`;
+    else if (p.number === 90) iso = `Trots att ${p.name.toLowerCase()} saknar stabila isotoper finns primordialt ²³²Th i jordskorpan med CIAAW-standardatomvikten ${p.mass}.`;
+    else if (p.number === 91) iso = `Trots att ${p.name.toLowerCase()} saknar stabila isotoper förekommer naturligt ²³¹Pa i ²³⁵U-sönderfallskedjor med CIAAW-standardatomvikten ${p.mass}.`;
+    else if (p.number === 92) iso = `Trots att ${p.name.toLowerCase()} saknar stabila isotoper förekommer ²³⁸U, ²³⁵U och radiogent ²³⁴U naturligt med CIAAW-standardatomvikten ${p.mass}.`;
+    else if (p.synthetic && p.number >= 95) iso = `Det är ett syntetiskt grundämne utan stabila isotoper; CIAAW anger ingen standardatomvikt och ${p.mass} är ett referensmasstal.`;
     else if (p.synthetic) iso = `Alla isotoper av ${p.name.toLowerCase()} är radioaktiva; CIAAW anger ingen standardatomvikt och ${p.mass} är ett referensmasstal.`;
-    else if (p.mononuclidic) iso = `Standardatomvikten ${p.mass} kommer från dess enda naturligt förekommande stabila isotop, ${p.symbol}-${p.massNumber}.`;
+    else if (p.mononuclidic) iso = `Standardatomvikten ${p.mass} bestäms av dess enda naturligt förekommande stabila isotop, ${p.symbol}-${p.massNumber}.`;
     else iso = `Standardatomvikten ${p.mass} återspeglar den naturliga isotopsammansättningen på jorden.`;
     return `${disc} ${iso}`;
   },
-  syntheticWeightNote: (mass) => `${mass} (referensmasstal, ingen CIAAW-vikt)`,
-  predictedPhaseLabel: (label) => `${label} (förutsagd)`,
+  syntheticWeightNote: (mass) => `${mass} (referensmasstal, saknar CIAAW-standardatomvikt)`,
+  predictedPhaseLabel: (label) => `${label} (förutsagt)`,
   countElectrons: (n) => (n === 1 ? "1 elektron" : `${n} elektroner`),
-  discoveredFactValue: (year, by) => `${year} (${by})`,
+  discoveredFactValue: (year, by) => (by ? `${year} (${by})` : String(year)),
   citationTitles: {
     pubchem: (name) => `${name}: atomära och fysikaliska egenskaper`,
-    rsc: (name, sym) => `${name} (${sym}) Visual Elements-referens`,
+    rsc: (name, sym) => `${name} (${sym}): Visual Elements-referens`,
     nist: "Grundtillstånd och joniseringsenergier för neutrala atomer",
     ciaaw: "Grundämnenas standardatomvikter",
   },
-  sourceNote: "Trendvärdena omfattar Paulings elektronegativitet, första joniseringsenergier från NIST, kovalenta radier enligt Cordero et al. samt STP-densiteter från CRC/PubChem. Standardatomvikter följer IUPAC CIAAW.",
+  sourceNote: "Trendvärdena omfattar Paulings elektronegativitet, första joniseringsenergier från NIST, kovalenta radier enligt Cordero et al. och STP-densiteter från CRC/PubChem. Standardatomvikter följer IUPAC CIAAW. Där ett värde saknas i underlaget anges ”Ej fastställt” i tabellen.",
 });

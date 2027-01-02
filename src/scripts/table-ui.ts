@@ -26,9 +26,24 @@ interface PanelState {
   symbol: string;
   name: string;
   number: string;
+  category: string;
+  mass: string;
 }
 
 const articleCache = new Map<string, string>();
+
+function normalizeSearch(text: string, lang: string): string {
+  const lowered = lang ? text.toLocaleLowerCase(lang) : text.toLowerCase();
+  const base = lowered
+    .replace(/[A-Za-z\u00C0-\u024F\u1E00-\u1EFF]/g, (ch) =>
+      ch.normalize("NFD").replace(/[\u0300-\u036f]/g, ""),
+    )
+    .replace(/[أإآ]/g, "ا")
+    .replace(/[\u064B-\u065F]/g, "");
+  return lang === "hi"
+    ? base.normalize("NFD").replace(/\u093C/g, "").replace(/\u0901/g, "\u0902")
+    : base;
+}
 
 function tpl(template: string, vars: Record<string, string | number>): string {
   return template.replace(/\{(\w+)\}/g, (m, k: string) =>
@@ -131,7 +146,8 @@ export function initInteractiveTable(): void {
 
   function applyFilter(): void {
     if (!search) return;
-    const q = search.value.trim().toLowerCase();
+    const lang = document.documentElement.lang || "";
+    const q = normalizeSearch(search.value.trim(), lang);
     let shown = 0;
     for (const cell of cells) {
       const hay = cell.dataset.search ?? "";
@@ -180,7 +196,12 @@ export function initInteractiveTable(): void {
     current = state;
     window.umami?.track("element-open", { element: state.slug });
     lastFocused = trigger;
-    if (panelTitle) panelTitle.textContent = `${state.name} (${state.symbol})`;
+    if (panelTitle) {
+      panelTitle.textContent =
+        document.documentElement.dir === "rtl"
+          ? `${state.name} (\u2066${state.symbol}\u2069)`
+          : `${state.name} (${state.symbol})`;
+    }
     if (panelSub) {
       panelSub.textContent = tpl(msgElementSub, { number: state.number });
     }
@@ -277,6 +298,8 @@ export function initInteractiveTable(): void {
           symbol: cell.dataset.symbol ?? "",
           name: cell.dataset.name ?? "",
           number: cell.dataset.number ?? "",
+          category: cell.dataset.shareCategory ?? cell.dataset.category ?? "",
+          mass: cell.dataset.mass ?? "",
         },
         cell,
       );
@@ -295,6 +318,8 @@ export function initInteractiveTable(): void {
         name: current.name,
         symbol: current.symbol,
         number: current.number,
+        category: current.category,
+        mass: current.mass,
       }),
       url: new URL(elementHref(current.slug), window.location.origin).href,
     };

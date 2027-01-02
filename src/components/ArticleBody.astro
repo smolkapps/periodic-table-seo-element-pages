@@ -64,7 +64,7 @@ const displayName = elementNameFor(element, pack);
         article.citations.map((citation) => (
           <li>
             <a href={citation.url}>
-              {citation.source}: {citation.title}
+              <bdi dir="ltr">{citation.source}</bdi>{locale === "fr" ? "\u00a0: " : ": "}{citation.title}
             </a>
           </li>
         ))

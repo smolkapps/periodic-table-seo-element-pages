@@ -70,7 +70,7 @@ const trendsPara = formatTemplate(ui.oxsTrendsPara, {
       ]}
     />
     <h1>{title}</h1>
-    <p class="summary"><strong>{ui.oxsShortAnswerLabel}</strong> {answer}</p>
+    <p class="summary"><strong>{ui.oxsShortAnswerLabel}</strong>{ui.oxsShortAnswerLabel.endsWith("：") ? "" : " "}{answer}</p>
     <p>
       {ui.oxsIntroBeforeO}<a href="https://periodic-table.rsc.org/element/8/oxygen">{ui.oxsRscOxygen}</a>{ui.oxsIntroBetween}<a href="https://periodic-table.rsc.org/element/16/sulfur">{ui.oxsRscSulfur}</a>{ui.oxsIntroAfterS}
     </p>
@@ -109,7 +109,7 @@ const trendsPara = formatTemplate(ui.oxsTrendsPara, {
 
     <h2>{ui.oxsTryHeading}</h2>
     <p>
-      <a href={`${localePath(locale, "compare/")}?ids=oxygen,sulfur`}>{ui.oxsTryCompareLink}</a>{ui.oxsTryBetween1}<a href="/study/#/element/oxygen">{ui.oxsTryOxygenViews}</a>{ui.oxsTryBetween2}<a href="/study/#/element/sulfur">{ui.oxsTrySulfurViews}</a>{ui.oxsTryAfter}
+      <a href={`${localePath(locale, "compare/")}?ids=oxygen,sulfur`}>{ui.oxsTryCompareLink}</a>{ui.oxsTryBetween1}<a href="/study/#/element/oxygen" hreflang={locale !== "en" ? "en" : undefined}>{ui.oxsTryOxygenViews}</a>{ui.oxsTryBetween2}<a href="/study/#/element/sulfur" hreflang={locale !== "en" ? "en" : undefined}>{ui.oxsTrySulfurViews}</a>{ui.oxsTryAfter}
     </p>
     <div class="toolbar">
       <button

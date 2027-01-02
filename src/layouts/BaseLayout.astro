@@ -56,6 +56,21 @@ const fullTitle =
   title === SITE.name ? ui.siteTitle : `${title} | ${SITE.name}`;
 const isDefaultOgCard = ogImagePath === "/og-default.png" || ogImagePath.startsWith("/og/");
 const routeKey = noindex ? "" : stripLocaleFromPathname(Astro.url.pathname);
+const isCjk = locale === "ja" || locale === "zh-Hans" || locale === "zh-Hant";
+const footerStop = isCjk
+  ? "。"
+  : locale === "hi"
+    ? "।"
+    : locale === "my"
+      ? "။"
+      : locale === "th"
+        ? ""
+        : ".";
+const footerGap = isCjk ? "" : " ";
+const builtByGap = ui.footerBuiltBy.endsWith("：") ? "" : " ";
+const sourcesGap = ui.footerSourcesLabel.endsWith("：") ? "" : " ";
+const licenseGap = ui.footerLicenseSuffix.startsWith("（") ? "" : " ";
+const creditGap = ui.footerCreditPrefix.endsWith("。") ? "" : " ";
 ---
 
 <!doctype html>
@@ -154,8 +169,8 @@ const routeKey = noindex ? "" : stripLocaleFromPathname(Astro.url.pathname);
           <nav aria-label={ui.primaryNavLabel}>
             <a href={localePath(locale, "elements/")}>{ui.navAllElements}</a>
             <a href={localePath(locale, "compare/")}>{ui.navCompare}</a>
-            <a href="/study/#/practice">{ui.navPracticeQuizzes}</a>
-            <a href="/study/">{ui.navStudyLab}</a>
+            <a href="/study/#/practice" hreflang={locale !== "en" ? "en" : undefined}>{ui.navPracticeQuizzes}</a>
+            <a href="/study/" hreflang={locale !== "en" ? "en" : undefined}>{ui.navStudyLab}</a>
           </nav>
           <LanguageSwitcher
             locale={locale}
@@ -173,14 +188,7 @@ const routeKey = noindex ? "" : stripLocaleFromPathname(Astro.url.pathname);
     <footer class="site-footer">
       <div class="container">
         <p>
-          {ui.footerCreditPrefix}{" "}
-          {ui.footerBuiltBy} <a href={SITE.authorUrl}>{SITE.author}</a>.{" "}
-          {ui.footerSourcesLabel}{" "}
-          <a href="https://iupac.org/what-we-do/periodic-table-of-elements/">IUPAC</a>{" "}
-          {ui.footerAnd}{" "}
-          <a href="https://www.nist.gov/pml/atomic-spectra-database">NIST</a>.{" "}
-          <a href="https://github.com/smolkapps/periodic-table-seo-element-pages">{ui.footerSourceCode}</a>{" "}
-          {ui.footerLicenseSuffix}
+          {ui.footerCreditPrefix}{creditGap}{ui.footerBuiltBy}{builtByGap}<a href={SITE.authorUrl}>{SITE.author}</a>{footerStop}{footerGap}{ui.footerSourcesLabel}{sourcesGap}<a href="https://iupac.org/what-we-do/periodic-table-of-elements/">IUPAC</a>{" "}{ui.footerAnd}{locale === "ar" || locale === "he" ? "" : " "}<a href="https://www.nist.gov/pml/atomic-spectra-database">NIST</a>{footerStop}{footerGap}<a href="https://github.com/smolkapps/periodic-table-seo-element-pages">{ui.footerSourceCode}</a>{licenseGap}{ui.footerLicenseSuffix}
         </p>
         <nav aria-label={ui.footerNavLabel}>
           <a href={localePath(locale, "about/")}>{ui.footerAbout}</a> ·{" "}

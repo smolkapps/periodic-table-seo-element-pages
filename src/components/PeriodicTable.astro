@@ -1,6 +1,6 @@
 ---
 import { buildGrid, CATEGORY_META, type Element } from "../lib/elements";
-import { categoryLabelFor, elementNameFor } from "../lib/article";
+import { categoryLabelFor, elementNameFor, formatMass } from "../lib/article";
 import {
   DEFAULT_LOCALE,
   formatTemplate,
@@ -23,22 +23,41 @@ function cellStyle(el: Element): string {
   return `--x:${el.xpos};--y:${el.ypos};--cell-accent:var(${accent});`;
 }
 
+const LOWERCASE_SHARE_CAT = new Set([
+  "en", "es", "fr", "it", "pt", "nl", "sv", "ru", "uk", "pl", "tr", "vi", "id",
+]);
+
+function normalizeSearch(text: string, lang: string): string {
+  const base = text
+    .toLocaleLowerCase(lang)
+    .replace(/[A-Za-z\u00C0-\u024F\u1E00-\u1EFF]/g, (ch) =>
+      ch.normalize("NFD").replace(/[\u0300-\u036f]/g, ""),
+    )
+    .replace(/[أإآ]/g, "ا")
+    .replace(/[\u064B-\u065F]/g, "");
+  return lang === "hi"
+    ? base.normalize("NFD").replace(/\u093C/g, "").replace(/\u0901/g, "\u0902")
+    : base;
+}
+
 function searchHaystack(el: Element): string {
   const locName = elementNameFor(el, pack);
   const locCat = categoryLabelFor(el.category, pack);
   const alias = pack.searchAliases?.[el.symbol] ?? "";
-  return [
-    locName,
-    el.name,
-    el.symbol,
-    String(el.number),
-    locCat,
-    CATEGORY_META[el.category].label,
-    alias,
-  ]
-    .filter(Boolean)
-    .join(" ")
-    .toLowerCase();
+  return normalizeSearch(
+    [
+      locName,
+      el.name,
+      el.symbol,
+      String(el.number),
+      locCat,
+      CATEGORY_META[el.category].label,
+      alias,
+    ]
+      .filter(Boolean)
+      .join(" "),
+    locale,
+  );
 }
 ---
 
@@ -53,6 +72,10 @@ function searchHaystack(el: Element): string {
     {
       grid.map(({ element }) => {
         const displayName = elementNameFor(element, pack);
+        const catLabel = categoryLabelFor(element.category, pack);
+        const shareCat = LOWERCASE_SHARE_CAT.has(locale)
+          ? catLabel.toLocaleLowerCase(locale)
+          : catLabel;
         return (
           <a
             href={localePath(locale, `element/${element.slug}/`)}
@@ -62,6 +85,9 @@ function searchHaystack(el: Element): string {
             data-symbol={element.symbol}
             data-number={element.number}
             data-name={displayName}
+            data-category={catLabel}
+            data-share-category={shareCat}
+            data-mass={formatMass(element)}
             data-x={element.xpos}
             data-y={element.ypos}
             data-search={searchHaystack(element)}

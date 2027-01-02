@@ -49,10 +49,15 @@ export function bidiLtrText(token: string, locale: LocaleCode): string {
  * that must render inside `<bdi dir="ltr">` in HTML.
  */
 export function isScientificLtrValue(value: string): boolean {
+  const trimmed = value.trim();
   return (
-    /^\[[A-Za-z0-9]+\]/.test(value) ||
-    /^[0-9+-]/.test(value) ||
-    /^[A-Z][a-z]?$/.test(value) ||
-    /(?:g\/cm³|kJ\/mol|\bpm\b|[spdf][⁰¹²³⁴⁵⁶⁷⁸⁹0-9]+)/.test(value)
+    /^[+\-\u2212]?\d+(?:\.\d+)?(?:\s*(?:g\/cm³|kJ\/mol|pm|u|eV|K|°C))?$/.test(
+      trimmed,
+    ) ||
+    /^\[[0-9]+\]$/.test(trimmed) ||
+    /^[A-Z][a-z]?$/.test(trimmed) ||
+    /^(?:\[[A-Z][a-z]?\]\s*)?(?:\d[spdf][⁰¹²³⁴⁵⁶⁷⁸⁹0-9]+(?:\s+|$))+$/.test(
+      trimmed,
+    )
   );
 }

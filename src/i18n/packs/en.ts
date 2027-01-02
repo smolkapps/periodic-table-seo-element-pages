@@ -288,7 +288,7 @@ export const EN_PACK: LocalePack = {
     llmsSectionElementsDesc:
       "Complete numerical and alphabetical index of all 118 elements with atomic mass, standard state, and category.",
     llmsSectionCompareDesc:
-      "Compare electron configuration, electronegativity, atomic radius, ionization energy, density, and discovery history across elements (e.g., Iron vs. Gold vs. Oxygen).",
+      "Compare atomic mass, category, group, period, STP phase, density, electron configuration, discovery year, and key uses across elements (e.g., Iron vs. Gold vs. Oxygen).",
     llmsSectionStudyDesc:
       "Interactive Bohr shell and subshell orbital visualizer, periodic trend quizzes, saved flashcard deck, and printable practice worksheets.",
     llmsSectionQuizDesc:

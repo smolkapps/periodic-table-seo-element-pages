@@ -1,5 +1,26 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { ACTIVE, getLocalePack, localePath } from "../i18n";
+
+const i18nMap = Object.fromEntries(
+  ACTIVE.filter((m) => m.code !== "en").map((m) => {
+    const ui = getLocalePack(m.code).ui;
+    return [
+      m.code,
+      {
+        dir: m.dir,
+        title: `${ui.notFoundTitle} | ElementaLearn`,
+        heading: ui.notFoundHeading,
+        body: ui.notFoundBody,
+        back: ui.compareBackTable,
+        browse: ui.compareBrowseElements,
+        homeHref: localePath(m.code, ""),
+        elementsHref: localePath(m.code, "elements/"),
+      },
+    ];
+  }),
+);
+const i18nMapJson = JSON.stringify(i18nMap);
 ---
 
 <BaseLayout
@@ -8,13 +29,43 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   noindex={true}
 >
   <div class="container" style="padding-block:4rem;text-align:center;">
-    <h1 style="font-size:var(--step-3);">404: Off the table</h1>
-    <p style="color:var(--ink-soft);max-width:48ch;margin:1rem auto;">
+    <h1 id="nf-heading" style="font-size:var(--step-3);">404: Off the table</h1>
+    <p id="nf-body" style="color:var(--ink-soft);max-width:48ch;margin:1rem auto;">
       That element or page doesn't exist. Maybe it hasn't been synthesized yet.
     </p>
     <p style="margin-top:1.5rem;">
-      <a class="icon-btn" href="/">← Back to the periodic table</a>
-      <a class="icon-btn" href="/elements/">Browse all elements</a>
+      <a id="nf-home" class="icon-btn" href="/"><span class="ix" aria-hidden="true">←</span> <span id="nf-home-text">Back to the periodic table</span></a>
+      <a id="nf-elements" class="icon-btn" href="/elements/">Browse all elements</a>
     </p>
   </div>
+  <script is:inline type="application/json" id="nf-i18n-data" set:html={i18nMapJson} />
+  <script is:inline>
+    (() => {
+      try {
+        const seg = window.location.pathname.split("/").filter(Boolean)[0];
+        if (!seg) return;
+        const raw = document.getElementById("nf-i18n-data");
+        if (!raw || !raw.textContent) return;
+        const map = JSON.parse(raw.textContent);
+        const loc = map[seg];
+        if (!loc) return;
+        document.documentElement.lang = seg;
+        document.documentElement.dir = loc.dir;
+        document.title = loc.title;
+        const h1 = document.getElementById("nf-heading");
+        const body = document.getElementById("nf-body");
+        const home = document.getElementById("nf-home");
+        const homeText = document.getElementById("nf-home-text");
+        const els = document.getElementById("nf-elements");
+        if (h1) h1.textContent = loc.heading;
+        if (body) body.textContent = loc.body;
+        if (home) home.setAttribute("href", loc.homeHref);
+        if (homeText) homeText.textContent = loc.back;
+        if (els) {
+          els.setAttribute("href", loc.elementsHref);
+          els.textContent = loc.browse;
+        }
+      } catch {}
+    })();
+  </script>
 </BaseLayout>

@@ -175,7 +175,7 @@ export function buildArticle(
     symbol: element.symbol,
     number: element.number,
     category: cat,
-    categoryLower: cat.toLowerCase(),
+    categoryLower: cat.toLocaleLowerCase(pack.code),
     group: element.group,
     period: element.period,
     phase: element.phase,
@@ -212,17 +212,19 @@ export function buildArticle(
     density: denStr,
   });
 
-  const discovery = pack.article.discoveryBody({
-    name,
-    symbol: element.symbol,
-    number: element.number,
-    mass: b(mass),
-    synthetic: element.synthetic,
-    mononuclidic: MONONUCLIDIC_STABLE.has(element.number),
-    massNumber: Math.round(element.atomicMass),
-    discoveredYear: element.discoveredYear,
-    discoveredBy: element.discoveredBy,
-  });
+  const discovery = pack.article
+    .discoveryBody({
+      name,
+      symbol: element.symbol,
+      number: element.number,
+      mass: b(mass),
+      synthetic: element.synthetic,
+      mononuclidic: MONONUCLIDIC_STABLE.has(element.number),
+      massNumber: Math.round(element.atomicMass),
+      discoveredYear: element.discoveredYear,
+      discoveredBy: element.discoveredBy,
+    })
+    .replace(/et al\.(\u2069?)\./g, "et al.$1");
 
   const [h1, h2, h3] = pack.article.sectionHeadings;
   const sections: ArticleSection[] = [

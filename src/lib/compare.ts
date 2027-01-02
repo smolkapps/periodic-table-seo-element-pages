@@ -55,6 +55,7 @@ export interface ClientCompareLocaleData {
   names: Record<string, string>;
   categories: Record<string, string>;
   phases: Record<string, string>;
+  predictedPhases?: Record<string, string>;
   highlights: Record<string, string>;
   factLabels: {
     atomicNumber: string;
@@ -88,8 +89,8 @@ function sentenceCaseForLocale(s: string, code: string): string {
   if (!s) return s;
   const first = s[0]!;
   const cased =
-    first.toLowerCase() !== first.toUpperCase()
-      ? first.toUpperCase() + s.slice(1)
+    first.toLocaleLowerCase(code) !== first.toLocaleUpperCase(code)
+      ? first.toLocaleUpperCase(code) + s.slice(1)
       : s;
   if (/[.。।။]$/.test(cased) || NO_TRAILING_PERIOD_CODES.has(code)) {
     return cased;
@@ -155,7 +156,15 @@ function rowSpecsFor(pack: LocalePack | ClientCompareLocaleData): RowSpec[] {
     { label: fl.period, value: (e) => String(e.period), numeric: null },
     {
       label: fl.phaseAtStp,
-      value: (e) => pack.phases[e.phase] ?? e.phase,
+      value: (e) => {
+        const base = pack.phases[e.phase] ?? e.phase;
+        if (e.number >= 104) {
+          return isPack
+            ? pack.article.predictedPhaseLabel(base)
+            : (pack.predictedPhases?.[e.phase] ?? base);
+        }
+        return base;
+      },
       numeric: null,
     },
     {
@@ -171,8 +180,15 @@ function rowSpecsFor(pack: LocalePack | ClientCompareLocaleData): RowSpec[] {
     },
     {
       label: fl.discovered,
-      value: (e) =>
-        e.discoveredYear !== null ? String(e.discoveredYear) : antiq,
+      value: (e) => {
+        if (e.discoveredYear === null) return antiq;
+        if (code === "zh-Hans" || code === "zh-Hant") {
+          return `${e.discoveredYear} 年`;
+        }
+        if (code === "ja") return `${e.discoveredYear}年`;
+        if (code === "ko") return `${e.discoveredYear}년`;
+        return String(e.discoveredYear);
+      },
       numeric: (e) => e.discoveredYear ?? -Infinity,
     },
     {
@@ -221,6 +237,11 @@ export function toClientCompareLocaleData(
     names: { ...pack.names },
     categories: { ...pack.categories },
     phases: { ...pack.phases },
+    predictedPhases: {
+      solid: pack.article.predictedPhaseLabel(pack.phases.solid),
+      liquid: pack.article.predictedPhaseLabel(pack.phases.liquid),
+      gas: pack.article.predictedPhaseLabel(pack.phases.gas),
+    },
     highlights: { ...pack.highlights },
     factLabels: {
       atomicNumber: fl.atomicNumber,
